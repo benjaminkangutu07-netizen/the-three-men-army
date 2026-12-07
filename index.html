@@ -3041,6 +3041,61 @@ and password. New accounts require administrator approval.
           <div class="form-message" id="loginMessage" role="status" aria-live="polite"></div>
 
         </form>
+        
+<!-- CREATE PARTNER ACCOUNT -->
+<div class="register-section">
+
+    <h3>New Partner?</h3>
+    <p>Create an account and submit your partner application.</p>
+
+<form id="partnerRegisterForm" style="display: block !important; width: 100%;">
+
+    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+        <label for="registerFullName">Full Name</label>
+        <input type="text" id="registerFullName" name="full_name"
+            placeholder="Enter your full name" required
+            style="display: block !important; width: 100%; box-sizing: border-box;">
+    </div>
+
+    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+        <label for="registerEmail">Email Address</label>
+        <input type="email" id="registerEmail" name="email"
+            placeholder="you@example.com" required
+            style="display: block !important; width: 100%; box-sizing: border-box;">
+    </div>
+
+    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+        <label for="registerPhone">Phone Number</label>
+        <input type="tel" id="registerPhone" name="phone"
+            placeholder="Enter your phone number" required
+            style="display: block !important; width: 100%; box-sizing: border-box;">
+    </div>
+
+    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+        <label for="registerInstitution">Institution</label>
+        <input type="text" id="registerInstitution" name="institution"
+            placeholder="Enter your institution" required
+            style="display: block !important; width: 100%; box-sizing: border-box;">
+    </div>
+
+    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+        <label for="registerPassword">Create Password</label>
+        <input type="password" id="registerPassword" name="password"
+            minlength="8" placeholder="Create a password" required
+            style="display: block !important; width: 100%; box-sizing: border-box;">
+    </div>
+
+    <button type="submit" class="login-button" style="width: 100%;">
+        Create Partner Account →
+    </button>
+
+    <div id="registerMessage" class="form-message"
+        role="status" aria-live="polite"></div>
+
+</form>
+
+
+</div>
 
         <a class="whatsapp-button" href="https://wa.me/254742535297?text=Hello%20Three%20Men%20Army%2C%20I%20would%20like%20to%20request%20partner%20access." target="_blank" rel="noopener noreferrer">
           Request Partner Access on WhatsApp
