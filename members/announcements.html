@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Announcements | Three Men Army</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #071426;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .announcement-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .announcement-card {
+            background: #10243d;
+            border: 1px solid #b8860b;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .announcement-card h2 {
+            color: #ffd700;
+        }
+
+        .announcement-date {
+            color: #b9c5d5;
+            font-size: 13px;
+        }
+
+        .back-link {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        #announcementMessage {
+            text-align: center;
+            color: #d5dce7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="announcement-container">
+
+        <a class="back-link" href="portal.html">
+            ← Back to Partner Portal
+        </a>
+
+        <h1>Brotherhood Announcements</h1>
+
+        <p id="announcementMessage">
+            Loading announcements...
+        </p>
+
+        <div id="announcementsList"></div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const message = document.getElementById("announcementMessage");
+    const list = document.getElementById("announcementsList");
+
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session) {
+            window.location.href = "../index.html";
+            return;
+        }
+
+        const { data: isPartner, error: partnerError } =
+            await supabaseClient.rpc("is_partner");
+
+        if (partnerError) throw partnerError;
+
+        if (isPartner !== true) {
+            await supabaseClient.auth.signOut();
+            window.location.href = "../index.html";
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("partner_announcements")
+            .select("id, title, content, created_at")
+            .eq("status", "published")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        list.replaceChildren();
+
+        if (!data || data.length === 0) {
+            message.textContent = "There are no announcements yet.";
+            return;
+        }
+
+        message.textContent = "";
+
+        data.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "announcement-card";
+
+            const title = document.createElement("h2");
+            title.textContent = item.title;
+
+            const content = document.createElement("p");
+            content.textContent = item.content;
+
+            const date = document.createElement("p");
+            date.className = "announcement-date";
+            date.textContent = new Date(item.created_at)
+                .toLocaleString();
+
+            card.append(title, content, date);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Announcements error:", error);
+        message.textContent =
+            "Unable to load announcements. Please try again.";
+    }
+});
+</script>
+</body>
+</html>
+
+
+</body>
+</html>

@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brotherhood Forum | Three Men Army</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #061a40, #0756a5);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            background: #04132f;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        header h1 {
+            color: #ffd700;
+        }
+
+        .forum-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .forum-form, .discussion-card {
+            background: #ffffff;
+            color: #061a40;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #D4AF37;
+            color: #061a40;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .discussion-card h3 {
+            color: #0756a5;
+        }
+
+        .discussion-meta {
+            color: #666;
+            font-size: 13px;
+        }
+
+        #forumMessage {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: #ffd700;
+            text-decoration: none;
+        }
+      /* =================================
+   THREE MEN ARMY FORUM DESIGN
+================================= */
+
+body {
+    background: linear-gradient(135deg, #061a40, #020817);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+    color: #D4AF37;
+}
+
+.discussion-card {
+    background: linear-gradient(145deg, #0b2b59, #061a40);
+    border: 1px solid #D4AF37;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+}
+
+.comment-card {
+    background: #102e59;
+    border-left: 4px solid #D4AF37;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.comment-card p {
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.comment-card small {
+    display: block;
+    color: #D4AF37;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.reply-container {
+    margin-left: 25px;
+    border-left: 2px solid #D4AF37;
+    padding-left: 12px;
+}
+
+button {
+    background: linear-gradient(135deg, #D4AF37, #ffd700);
+    color: #061a40;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 7px;
+    border: 1px solid #D4AF37;
+    margin: 8px 0;
+    box-sizing: border-box;
+}  
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💬 BROTHERHOOD DISCUSSION FORUM</h1>
+    <p>ONE BROTHERHOOD. ONE DESTINY.</p>
+    <a href="./portal.html" class="back-link">
+        ← Back to Partner Portal
+    </a>
+</header>
+
+<main class="forum-container">
+
+    <section class="forum-form">
+        <h2>Start a Discussion</h2>
+
+        <form id="discussionForm">
+            <input
+                type="text"
+                id="discussionTitle"
+                placeholder="Discussion title"
+                maxlength="150"
+                required
+            >
+
+            <select id="discussionCategory" required>
+                <option value="General">General</option>
+                <option value="ICT Projects">ICT Projects</option>
+                <option value="Academics">Academics</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Brotherhood">Brotherhood</option>
+            </select>
+
+            <textarea
+                id="discussionContent"
+                placeholder="Share your ideas..."
+                maxlength="5000"
+                required
+            ></textarea>
+
+            <button type="submit">POST DISCUSSION</button>
+        </form>
+
+        <p id="forumMessage"></p>
+    </section>
+
+    <section>
+        <h2>Recent Discussions</h2>
+
+        <div id="discussionsList">
+            Loading discussions...
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+
+async function loadDiscussions() {
+    const container = document.getElementById("discussionsList");
+
+    try {
+        const { data: discussions, error } = await supabaseClient
+            .from("forum_discussions")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        container.replaceChildren();
+
+        if (!discussions || discussions.length === 0) {
+            container.textContent = "No discussions yet. Start the first one!";
+            return;
+        }
+
+        discussions.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "discussion-card";
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + item.category;
+
+            const content = document.createElement("p");
+            content.textContent = item.content;
+
+            const date = document.createElement("p");
+            date.className = "discussion-meta";
+            date.textContent = new Date(item.created_at).toLocaleString();
+         const commentSection = document.createElement("div");
+commentSection.className = "comment-section";
+
+const commentHeading = document.createElement("h4");
+commentHeading.textContent = "💬 Comments and Replies";
+
+const commentList = document.createElement("div");
+commentList.id = "comments-" + item.id;
+commentList.textContent = "Loading comments...";
+
+const commentForm = document.createElement("form");
+
+const commentInput = document.createElement("textarea");
+commentInput.placeholder = "Write your comment...";
+commentInput.required = true;
+
+const commentButton = document.createElement("button");
+commentButton.type = "submit";
+commentButton.textContent = "POST COMMENT";
+
+commentForm.append(commentInput, commentButton);
+
+commentSection.append(
+    commentHeading,
+    commentList,
+    commentForm
+);
+
+
+card.append(title, category, content, date, commentSection);
+
+container.appendChild(card);
+
+loadDiscussionComments(item.id);
+commentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const commentText = commentInput.value.trim();
+
+    if (!commentText) return;
+
+    commentButton.disabled = true;
+
+    try {
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+        if (!user) throw new Error("Please sign in first.");
+
+        const { error } = await supabaseClient
+            .from("forum_comments")
+            .insert([{
+                discussion_id: item.id,
+                user_id: user.id,
+                content: commentText
+            }]);
+
+        if (error) throw error;
+
+        commentForm.reset();
+        await loadDiscussionComments(item.id);
+
+    } catch (error) {
+        console.error("Comment posting error:", error);
+        alert("Unable to post comment. Please try again.");
+    } finally {
+        commentButton.disabled = false;
+    }
+});
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Forum loading error:", error);
+        container.textContent = "Unable to load discussions.";
+    }
+}
+
+
+async function loadDiscussionComments(discussionId) {
+    const container = document.getElementById("comments-" + discussionId);
+
+    try {
+       const { data: comments, error } = await supabaseClient
+    .from("forum_comments")
+    .select("*")
+    .eq("discussion_id", discussionId)
+    .order("created_at", { ascending: true });
+
+       if (error) throw error;
+       // FETCH PARTNER NAMES SEPARATELY
+const userIds = [
+    ...new Set((comments || []).map(comment => comment.user_id))
+].filter(Boolean);
+
+let profileMap = {};
+
+if (userIds.length > 0) {
+    const { data: profiles, error: profileError } =
+        await supabaseClient
+            .from("partner_profiles")
+            .select("user_id, full_name")
+            .in("user_id", userIds);
+console.log("PROFILES RETURNED:", profiles);
+    if (profileError) {
+        console.error("Partner names loading error:", profileError);
+    } else {
+        (profiles || []).forEach(profile => {
+            profileMap[profile.user_id] = profile.full_name;
+            console.log("PROFILE MAP:", profileMap);
+            console.log("Loaded partner profile:", profile);
+        });
+    }
+}
+        container.replaceChildren();
+
+        if (!comments || comments.length === 0) {
+            container.textContent = "No comments yet.";
+            return;
+        }
+
+        const topLevel = comments.filter(comment => !comment.parent_id);
+        const replies = comments.filter(comment => comment.parent_id);
+
+        topLevel.forEach(comment => {
+            const commentCard = document.createElement("div");
+          commentCard.className = "comment-card";  
+            commentCard.style.padding = "12px";
+            commentCard.style.margin = "10px 0";
+            commentCard.style.background = "#eef3fa";
+            commentCard.style.borderRadius = "8px";
+
+           const commentText = document.createElement("p");
+
+const partnerName =
+    profileMap[comment.user_id] || "Brotherhood Partner";
+
+commentText.textContent =
+    partnerName + ": " + comment.content;
+const commentTime = document.createElement("small");
+
+commentTime.textContent = new Date(
+    comment.created_at
+).toLocaleString();
+
+commentTime.style.display = "block";
+commentTime.style.color = "#D4AF37";
+commentTime.style.fontSize = "12px";
+commentTime.style.display = "block";
+commentTime.style.marginTop = "8px";
+commentTime.style.marginBottom = "10px";
+commentTime.style.paddingLeft = "2px";
+commentCard.appendChild(commentText);
+commentCard.appendChild(commentTime);
+console.log("COMMENT CARD ORDER:", commentCard.innerText);
+const repliesContainer = document.createElement("div");
+repliesContainer.className = "reply-container";
+repliesContainer.style.marginLeft = "20px";
+
+            replies
+                .filter(reply => reply.parent_id === comment.id)
+                .forEach(reply => {
+                  const replyText = document.createElement("p");
+
+const replyName =
+    profileMap[reply.user_id] || "Brotherhood Partner";
+
+replyText.textContent =
+    "↳ " + replyName + ": " + reply.content;
+    const replyTime = document.createElement("small");
+
+replyTime.textContent = new Date(
+    reply.created_at
+).toLocaleString();
+
+replyTime.style.display = "block";
+replyTime.style.color = "#0756a5";
+replyTime.style.fontSize = "11px";
+replyTime.style.marginLeft = "20px";
+replyTime.style.marginBottom = "8px";
+                    repliesContainer.appendChild(replyText);
+                  repliesContainer.appendChild(replyTime);  
+                });
+
+            const replyForm = document.createElement("form");
+            const replyInput = document.createElement("input");
+            replyInput.placeholder = "Write a reply...";
+            replyInput.required = true;
+
+            const replyButton = document.createElement("button");
+            replyButton.type = "submit";
+            replyButton.textContent = "REPLY";
+
+            replyForm.append(replyInput, replyButton);
+
+            replyForm.addEventListener("submit", async event => {
+                event.preventDefault();
+
+                const text = replyInput.value.trim();
+                if (!text) return;
+
+                replyButton.disabled = true;
+
+                try {
+                    const { data: { user }, error: userError } =
+                        await supabaseClient.auth.getUser();
+
+                    if (userError) throw userError;
+                    if (!user) throw new Error("Please sign in first.");
+
+                    const { error } = await supabaseClient
+                        .from("forum_comments")
+                        .insert([{
+                            discussion_id: discussionId,
+                            user_id: user.id,
+                            parent_id: comment.id,
+                            content: text
+                        }]);
+
+                    if (error) throw error;
+
+                    await loadDiscussionComments(discussionId);
+
+                } catch (error) {
+                    console.error("Reply error:", error);
+                    alert("Unable to post reply. Please try again.");
+                } finally {
+                    replyButton.disabled = false;
+                }
+            });
+
+            commentCard.append(repliesContainer, replyForm);
+            container.appendChild(commentCard);
+        });
+
+    } catch (error) {
+        console.error("Comment loading error:", error);
+        container.textContent = "Unable to load comments.";
+    }
+}
+
+
+// POST A NEW DISCUSSION
+document.getElementById("discussionForm")
+    .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("forumMessage");
+    const button = this.querySelector("button[type='submit']");
+
+    try {
+        button.disabled = true;
+        message.textContent = "Publishing discussion...";
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            message.textContent = "Please sign in through the Partner Portal first.";
+            return;
+        }
+
+        const title = document.getElementById("discussionTitle").value.trim();
+        const category = document.getElementById("discussionCategory").value;
+        const content = document.getElementById("discussionContent").value.trim();
+
+        if (!title || !content) {
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("forum_discussions")
+            .insert([{
+                user_id: user.id,
+                title,
+                category,
+                content
+            }]);
+
+        if (error) throw error;
+
+        this.reset();
+        message.textContent = "Discussion published successfully!";
+
+        await loadDiscussions();
+
+    } catch (error) {
+        console.error("Discussion posting error:", error);
+        message.textContent = "Unable to publish. Check your partner access.";
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+// LOAD DISCUSSIONS WHEN PAGE OPENS
+loadDiscussions();
+
+</script>
+
+</body>
+</html>
