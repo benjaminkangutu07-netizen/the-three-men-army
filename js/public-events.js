@@ -56,6 +56,16 @@ async function loadPublicEvents() {
 </div>
             </div>
         `).join("");
+
+
+    } catch (error) {
+        console.error("Public events loading error:", error);
+
+        container.innerHTML =
+            "<p>Unable to load events at the moment.</p>";
+    }
+}
+
 // CONNECT EVENT REGISTRATION BUTTONS
 container.querySelectorAll(".register-event-btn").forEach(button => {
 
@@ -64,35 +74,85 @@ container.querySelectorAll(".register-event-btn").forEach(button => {
         const eventId = this.dataset.eventId;
 
         try {
-            const { data: { user }, error: userError } =
-                await supabaseClient.auth.getUser();
 
-            if (userError) throw userError;
+            // CHECK WHETHER THE VISITOR IS SIGNED IN
+            let user = null;
 
-            if (!user) {
-                alert("Please sign in to your approved partner account first.");
-                return;
+try {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error && error.name !== "AuthSessionMissingError") {
+        throw error;
+    }
+
+    user = data?.user || null;
+
+} catch (error) {
+    if (error.name !== "AuthSessionMissingError") {
+        throw error;
+    }
+}
+
+            let registrationData = {
+                event_id: eventId,
+                user_id: null,
+                attendee_name: null,
+                attendee_email: null
+            };
+
+            // OPTION 1: APPROVED PARTNER
+            if (user) {
+
+                const { data: isPartner, error: partnerError } =
+                    await supabaseClient.rpc("is_partner");
+
+                if (partnerError) throw partnerError;
+
+                if (!isPartner) {
+                    alert("Your account is not an approved partner. Please use a public visitor registration instead.");
+                    return;
+                }
+
+                registrationData.user_id = user.id;
+
             }
 
-            const { data: isPartner, error: partnerError } =
-                await supabaseClient.rpc("is_partner");
+            // OPTION 2: PUBLIC VISITOR
+            else {
 
-            if (partnerError) throw partnerError;
-console.log("Current user:", user.id);
-console.log("Partner check result:", isPartner);
-            if (!isPartner) {
-                alert("Only approved partners can register for events.");
-                return;
+                const attendeeName = prompt("Enter your full name:");
+
+                if (!attendeeName || !attendeeName.trim()) {
+                    alert("Please enter your full name.");
+                    return;
+                }
+
+                const attendeeEmail = prompt("Enter your email address:");
+
+                if (!attendeeEmail || !attendeeEmail.trim()) {
+                    alert("Please enter your email address.");
+                    return;
+                }
+
+                const email = attendeeEmail.trim().toLowerCase();
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return;
+                }
+
+                registrationData.attendee_name = attendeeName.trim();
+                registrationData.attendee_email = email;
+
             }
 
+            // SAVE REGISTRATION
             const { error } = await supabaseClient
                 .from("event_registrations")
-                .insert([{
-                    event_id: eventId,
-                    user_id: user.id
-                }]);
+                .insert([registrationData]);
 
             if (error) {
+
                 if (error.code === "23505") {
                     alert("You have already registered for this event.");
                     return;
@@ -107,19 +167,15 @@ console.log("Partner check result:", isPartner);
             this.disabled = true;
 
         } catch (error) {
+
             console.error("Event registration error:", error);
+
             alert("Registration failed: " + error.message);
+
         }
 
     });
 
 });
-    } catch (error) {
-        console.error("Public events loading error:", error);
-
-        container.innerHTML =
-            "<p>Unable to load events at the moment.</p>";
-    }
-}
 
 document.addEventListener("DOMContentLoaded", loadPublicEvents);
