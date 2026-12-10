@@ -1066,30 +1066,52 @@ section {
     cursor: not-allowed;
     transform: none;
 }
-@media (max-width: 600px) {
+@media (max-width: 600px) {}
     .tma-events-grid {
         grid-template-columns: 1fr;
     }
-  .forgot-password {
-    text-align: center;
-    margin-top: 30px;
-    margin-bottom: 15px;
-}
+
+/* =====================================
+   THREE MEN ARMY FORGOT PASSWORD
+===================================== */
+
+.login-form .forgot-password {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+
+    margin: 25px 0 20px !important;
+    padding: 5px 0 !important;
+
+    text-align: center !important;
 }
 
-.forgot-password a {
-    color: #061a40 !important;
-    font-size: 14px;
-    text-decoration: none;
-    font-weight: 700;
-    transition: color 0.3s ease;
+.login-form .forgot-password a {
+    display: inline-block !important;
+
+    color: #D4AF37 !important;
+    background: transparent !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    padding: 8px 15px !important;
+    margin: 0 auto !important;
+
+    float: none !important;
 }
 
-.forgot-password a:hover {
-    color: #0756a5 !important;
-    text-decoration: underline;
+.login-form .forgot-password a:hover {
+    color: #FFD700 !important;
+    text-decoration: underline !important;
 }
-}
+
+
+
   </style>
 </head>
 
@@ -3050,13 +3072,25 @@ and password. New accounts require administrator approval.
           <label for="partnerEmail">Email address</label>
           <input type="email" id="partnerEmail" name="email" placeholder="you@example.com" autocomplete="off" required="">
 
-          <label for="partnerPassword">Password</label>
-        <input type="password" id="partnerPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+         
+<label for="partnerPassword">Password</label>
+
+<input
+    type="password"
+    id="partnerPassword"
+    name="password"
+    placeholder="Enter your password"
+    autocomplete="current-password"
+    required
+>
+
+<!-- FORGOT PASSWORD -->
 <div class="forgot-password">
     <a href="#" id="forgotPasswordLink">
         Forgot Password?
     </a>
 </div>
+
           <button class="login-button" type="submit">
             Sign In →
           </button>
@@ -3628,6 +3662,76 @@ and password. New accounts require administrator approval.
     letter-spacing: 3px;
     text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
 }
+
+/* =====================================
+   PARTNER PASSWORD SECTION
+===================================== */
+
+.partner-password-section {
+    width: 100%;
+    display: block;
+}
+
+.partner-password-section label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.partner-password-section input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* =====================================
+   FORGOT PASSWORD - FINAL STYLING
+===================================== */
+
+.partner-password-section .forgot-password {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    margin: 30px auto 20px auto !important;
+    padding: 5px 0 !important;
+
+    text-align: center !important;
+    float: none !important;
+    clear: both !important;
+}
+
+.partner-password-section .forgot-password a,
+.partner-password-section .forgot-password a:link,
+.partner-password-section .forgot-password a:visited {
+    display: inline-block !important;
+
+    color: #D4AF37 !important;
+    background: transparent !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+
+    padding: 9px 20px !important;
+    margin: 0 auto !important;
+
+    float: none !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.partner-password-section .forgot-password a:hover {
+    color: #FFD700 !important;
+    text-decoration: underline !important;
+}
+
 </style>
 
 <section class="tma-faq" id="faq">
