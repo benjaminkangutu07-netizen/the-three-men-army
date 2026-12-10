@@ -1070,6 +1070,23 @@ section {
     .tma-events-grid {
         grid-template-columns: 1fr;
     }
+    .forgot-password {
+    text-align: right;
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    color: #D4AF37;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    color: #ffd700;
+    text-decoration: underline;
+}
 }
   </style>
 </head>
@@ -3033,7 +3050,11 @@ and password. New accounts require administrator approval.
 
           <label for="partnerPassword">Password</label>
         <input type="password" id="partnerPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-
+<div class="forgot-password">
+    <a href="#" id="forgotPasswordLink">
+        Forgot Password?
+    </a>
+</div>
           <button class="login-button" type="submit">
             Sign In →
           </button>
@@ -3091,7 +3112,7 @@ and password. New accounts require administrator approval.
 
     <div id="registerMessage" class="form-message"
         role="status" aria-live="polite"></div>
-
+  
 </form>
 
 
@@ -3794,7 +3815,7 @@ and password. New accounts require administrator approval.
 <script src="js/public-achievements.js"></script>
 
 <!-- PUBLIC EVENTS -->
-<script src="js/public-events.js?v=3"></script>
+<script src="js/public-events.js"></script>
 
 <!-- WEBSITE ANALYTICS TRACKING -->
 <script src="js/website-analytics.js"></script>
