@@ -75,7 +75,50 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+// =====================================
+// FORGOT PARTNER PASSWORD
+// =====================================
 
+const forgotPasswordLink =
+    document.getElementById("forgotPasswordLink");
+
+if (forgotPasswordLink) {
+
+    forgotPasswordLink.addEventListener("click", async (event) => {
+
+        event.preventDefault();
+
+        const email = prompt(
+            "Enter your registered partner email address:"
+        );
+
+        if (!email || !email.trim()) {
+            alert("Please enter your email address.");
+            return;
+        }
+
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(
+                email.trim(),
+                {
+         redirectTo:
+    "https://benjaminkangutu07-netizen.github.io/the-three-men-army/update-password.html"
+                }
+            );
+
+        if (error) {
+            console.error("Password reset error:", error);
+            alert("Unable to send password reset email: " + error.message);
+            return;
+        }
+
+        alert(
+            "Password reset instructions have been sent. Check your email."
+        );
+
+    });
+
+}
     // =====================================
     // CREATE PARTNER ACCOUNT
     // =====================================
