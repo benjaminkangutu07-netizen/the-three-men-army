@@ -1981,18 +1981,20 @@ color: #ffffff;
     <br>
 
    <div class="tma-gallery-item">
-    <img src="images/team-photograph.jpg" alt="Three Men Army Team Photograph">
-    <h3>Team Photograph</h3>
-</div>
+   <img src="images/team-photograph.jpg"
+     alt="Three Men Army Team Photograph"
+     class="tma-round-image"
+     onclick="openGalleryImage(this.src)">
 
-<div class="tma-gallery-item">
-    <img src="images/campus-life.jpg" alt="Three Men Army Campus Life">
-    <h3>Campus Life</h3>
-</div>
+<img src="images/campus-life.jpg"
+     alt="Three Men Army Campus Life"
+     class="tma-round-image"
+     onclick="openGalleryImage(this.src)">
 
-<div class="tma-gallery-item">
-    <img src="images/ict-projects.jpg" alt="Three Men Army ICT Projects">
-    <h3>ICT Projects</h3>
+<img src="images/ict-projects.jpg"
+     alt="Three Men Army ICT Projects"
+     class="tma-round-image"
+     onclick="openGalleryImage(this.src)">
 </div>
     </div>
   </section>
@@ -2269,6 +2271,19 @@ color: #ffffff;
       padding: 55px 16px;
     }
   }
+  .tma-round-image {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #D4AF37;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.tma-round-image:hover {
+    transform: scale(1.05);
+}
 </style>
 
 <section class="ict-projects" id="ict-projects">
@@ -3957,5 +3972,61 @@ document.addEventListener("DOMContentLoaded", () => {
     </form>
 </section>
 <!-- END FEEDBACK FORM -->
+
+<div id="tmaImageViewer" class="tma-image-viewer"
+     onclick="closeGalleryImage()">
+    <span class="tma-image-close">&times;</span>
+    <img id="tmaZoomedImage" src="" alt="Enlarged gallery image">
+</div>
+
+<style>
+.tma-image-viewer {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    cursor: zoom-out;
+}
+
+.tma-image-viewer.active {
+    display: flex;
+}
+
+.tma-image-viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 3px solid #D4AF37;
+    border-radius: 12px;
+}
+
+.tma-image-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+</style>
+
+<script>
+function openGalleryImage(imageSrc) {
+    const viewer = document.getElementById("tmaImageViewer");
+    const zoomedImage = document.getElementById("tmaZoomedImage");
+
+    zoomedImage.src = imageSrc;
+    viewer.classList.add("active");
+}
+
+function closeGalleryImage() {
+    document.getElementById("tmaImageViewer").classList.remove("active");
+    document.getElementById("tmaZoomedImage").src = "";
+}
+</script>
 
 <!-- Code injected--></body></html>
