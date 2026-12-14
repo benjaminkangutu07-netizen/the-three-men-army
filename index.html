@@ -2070,10 +2070,12 @@ color: #ffffff;
 
   .ict-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+    justify-content: center;
+    align-items: stretch;
     gap: 25px;
-    text-align: left;
-  }
+    width: 100%;
+}
 
   .ict-card {
     background: #071426;
@@ -2209,138 +2211,15 @@ color: #ffffff;
       Communication and Technology.
     </p>
 
-    <div class="ict-grid">
+   
+<div class="ict-grid" id="publicProjectsList">
 
-      <!-- PROJECT 1 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">💻</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">WEB DEVELOPMENT</span>
-          <h3>Three Men Army Website</h3>
-          <p>
-            Our brotherhood website showcases our team profiles,
-            values, journey, memories, goals, and shared identity
-            through a modern and responsive design.
-          </p>
-          <div class="ict-skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-          </div>
-          <span class="ict-status">PROJECT: WEBSITE DEVELOPMENT</span>
-        </div>
-      </article>
+    <p style="color: white; text-align: center; grid-column: 1 / -1;">
+        Loading ICT projects...
+    </p>
 
-      <!-- PROJECT 2 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">🌐</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">NETWORKING</span>
-          <h3>Computer Network Design</h3>
-          <p>
-            A networking project demonstrating how computers,
-            network devices, and communication links can be
-            organised to share resources and services.
-          </p>
-          <div class="ict-skills">
-            <span>Network Design</span>
-            <span>IP Addressing</span>
-            <span>Topology</span>
-          </div>
-          <span class="ict-status">PROJECT: NETWORK PLANNING</span>
-        </div>
-      </article>
+</div>
 
-      <!-- PROJECT 3 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">⌨️</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">PROGRAMMING</span>
-          <h3>Programming Exercises</h3>
-          <p>
-            Practical exercises involving algorithms, problem
-            solving, pseudocode, flowcharts, variables, conditions,
-            loops, and other programming fundamentals.
-          </p>
-          <div class="ict-skills">
-            <span>Algorithms</span>
-            <span>Pseudocode</span>
-            <span>Problem Solving</span>
-          </div>
-          <span class="ict-status">PROJECT: PROGRAMMING PRACTICE</span>
-        </div>
-      </article>
-
-      <!-- PROJECT 4 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">📊</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">SYSTEMS ANALYSIS</span>
-          <h3>System Analysis and Design</h3>
-          <p>
-            A sample project exploring user requirements, system
-            processes, data flow, system models, and possible
-            solutions to an identified problem.
-          </p>
-          <div class="ict-skills">
-            <span>Requirements</span>
-            <span>System Models</span>
-            <span>Documentation</span>
-          </div>
-          <span class="ict-status">PROJECT: SYSTEM PLANNING</span>
-        </div>
-      </article>
-
-      <!-- PROJECT 5 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">🗄️</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">DATA MANAGEMENT</span>
-          <h3>Data Structures and Algorithms</h3>
-          <p>
-            Learning projects involving how data is organised,
-            stored, accessed, and processed efficiently to solve
-            computing problems.
-          </p>
-          <div class="ict-skills">
-            <span>Arrays</span>
-            <span>Searching</span>
-            <span>Sorting</span>
-          </div>
-          <span class="ict-status">PROJECT: LEARNING AND PRACTICE</span>
-        </div>
-      </article>
-
-      <!-- PROJECT 6 -->
-      <article class="ict-card">
-        <div class="ict-project-visual">
-          <div class="ict-project-icon">🎨</div>
-        </div>
-        <div class="ict-card-content">
-          <span class="ict-category">MULTIMEDIA</span>
-          <h3>Digital Media Project</h3>
-          <p>
-            A creative project exploring the use of images,
-            typography, audio, video, and visual design to
-            communicate information effectively.
-          </p>
-          <div class="ict-skills">
-            <span>Digital Design</span>
-            <span>Images</span>
-            <span>Multimedia</span>
-          </div>
-          <span class="ict-status">PROJECT: CREATIVE EXPLORATION</span>
-        </div>
       </article>
 
     </div>
@@ -3916,8 +3795,9 @@ and password. New accounts require administrator approval.
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- SUPABASE CONFIGURATION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
-
+<script src="js/public-projects.js"></script>
 <script src="js/public-achievements.js"></script>
 
 <!-- PUBLIC EVENTS -->
