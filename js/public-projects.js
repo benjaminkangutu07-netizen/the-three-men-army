@@ -45,8 +45,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const image = document.createElement("img");
                 image.src = project.image_url;
                 image.alt = project.title || "ICT project";
-                image.className = "ict-card-image";
-                card.appendChild(image);
+               image.className = "ict-card-image";
+
+image.addEventListener("click", () => {
+    openGalleryImage(image.src);
+});
+
+card.appendChild(image);
             }
 
             const content = document.createElement("div");
