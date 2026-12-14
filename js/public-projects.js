@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 technologies,
                 image_url,
                 project_url,
-                created_at
+                created_at,
+                team_members(name)
             `)
             .eq("is_published", true)
             .order("created_at", { ascending: false });
@@ -30,11 +31,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         projectsContainer.replaceChildren();
 
         if (!projects || projects.length === 0) {
-            projectsContainer.innerHTML = `
-                <p style="color: white; text-align: center; grid-column: 1 / -1;">
-                    No ICT projects have been published yet.
-                </p>
-            `;
+            projectsContainer.textContent =
+                "No ICT projects have been published yet.";
             return;
         }
 
@@ -58,6 +56,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             title.textContent = project.title || "Untitled Project";
             content.appendChild(title);
 
+            const member = document.createElement("p");
+            member.textContent =
+                "Member: " +
+                (project.team_members?.name || "Member information unavailable");
+            content.appendChild(member);
+
             const description = document.createElement("p");
             description.textContent =
                 project.description || "No description available.";
@@ -74,15 +78,24 @@ document.addEventListener("DOMContentLoaded", async () => {
                 content.appendChild(technologies);
             }
 
-            if (project.project_url) {
-                const link = document.createElement("a");
-                link.href = project.project_url;
-                link.textContent = "View Project";
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.className = "project-link";
+            const detailsLink = document.createElement("a");
+            detailsLink.href =
+                "members/project-details.html?id=" +
+                encodeURIComponent(project.id);
+            detailsLink.textContent = "View Details";
+            detailsLink.className = "project-link";
 
-                content.appendChild(link);
+            content.appendChild(detailsLink);
+
+            if (project.project_url) {
+                const projectLink = document.createElement("a");
+                projectLink.href = project.project_url;
+                projectLink.textContent = "View Project";
+                projectLink.target = "_blank";
+                projectLink.rel = "noopener noreferrer";
+                projectLink.className = "project-link";
+
+                content.appendChild(projectLink);
             }
 
             card.appendChild(content);
