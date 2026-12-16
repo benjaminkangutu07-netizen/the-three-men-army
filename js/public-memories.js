@@ -8,7 +8,6 @@
 async function loadPublicMemories() {
 
     const container = document.getElementById("publicMemoriesList");
-   
 
     if (!container) return;
 
@@ -58,17 +57,26 @@ async function loadPublicMemories() {
             image.loading = "lazy";
             image.title = "Click to view full photo";
 
-            image.style.cssText = `
-                width:100%;
-                height:240px;
-                max-width:100%;
-                object-fit:cover;
-                border-radius:12px;
-                border:3px solid #D4AF37;
-                display:block;
-                margin:0 auto 18px;
-                cursor:pointer;
-            `;
+         image.style.cssText = `
+    width: 200px;
+    height: 200px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #D4AF37;
+    display: block;
+    margin: 0 auto 18px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+`;
+
+image.addEventListener("mouseenter", () => {
+    image.style.transform = "scale(1.08)";
+});
+
+image.addEventListener("mouseleave", () => {
+    image.style.transform = "scale(1)";
+});
 
             image.addEventListener("click", () => {
                 window.open(image.src, "_blank", "noopener");
