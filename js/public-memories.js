@@ -57,12 +57,15 @@ async function loadPublicMemories() {
             image.loading = "lazy";
             image.title = "Click to view full photo";
 
-         image.style.cssText = `
-    width: 200px;
-    height: 200px;
-    max-width: 100%;
+   
+image.style.cssText = `
+    width: 200px !important;
+    height: 200px !important;
+    min-width: 200px;
+    max-width: 200px !important;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 50% !important;
     border: 3px solid #D4AF37;
     display: block;
     margin: 0 auto 18px;
