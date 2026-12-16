@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="THREE MEN ARMY Administrator Dashboard">
+    <title>Admin Dashboard | THREE MEN ARMY</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>THREE MEN ARMY</h2>
+            <p>ADMINISTRATION PANEL</p>
+        </div>
+
+        <nav class="admin-navigation">
+
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#team" class="nav-link">Team Members</a>
+            <a href="#projects" class="nav-link">ICT Projects</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#news" class="nav-link">News</a>
+            <a href="#achievements" class="nav-link">Achievements</a>
+            <a href="#events" class="nav-link">Events</a>
+            <a href="#partners" class="nav-link">Partner Applications</a>
+            <a href="#resources" class="nav-link">Shared Resources</a>
+            <a href="#announcements" class="nav-link">Announcements</a>
+            <a href="#feedback" class="nav-link">Feedback</a>
+            <a href="#analytics" class="nav-link">Website Analytics</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" target="_blank">View Website</a>
+            <button type="button" id="logoutButton">Sign Out</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <h1>Administrator Dashboard</h1>
+                <p>Manage THREE MEN ARMY official website.</p>
+            </div>
+
+            <div class="admin-header-label">
+                STRENGTH. UNITY. PURPOSE.
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="admin-section active">
+
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Monitor your website and organization.</p>
+            </div>
+
+            <div class="admin-stats-grid">
+
+                <div class="stat-card">
+                    <p>Team Members</p>
+                    <h3 id="totalTeam">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>ICT Projects</p>
+                    <h3 id="totalProjects">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Gallery Photos</p>
+                    <h3 id="totalGallery">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Published News</p>
+                    <h3 id="totalNews">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Partner Applications</p>
+                    <h3 id="totalPartners">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Website Visits</p>
+                    <h3 id="totalVisits">--</h3>
+                </div>
+
+            </div>
+
+            <div class="welcome-card">
+                <h2>Welcome to THREE MEN ARMY Administration</h2>
+                <p>
+                    Manage team profiles, ICT projects, news, events,
+                    resources, partnerships and website activities
+                    from one central dashboard.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- TEAM MEMBERS -->
+        <section id="team" class="admin-section management-section">
+
+            <h2>Team Members</h2>
+            <p>Manage THREE MEN ARMY team profiles.</p>
+
+            <div class="admin-content-card">
+                <h3 id="teamFormTitle">Add New Team Member</h3>
+
+                <form id="teamForm">
+
+                    <input type="hidden" id="teamMemberId">
+
+                    <label for="teamName">Full Name</label>
+                    <input type="text" id="teamName" required>
+
+                    <label for="teamRole">Role</label>
+                    <input type="text" id="teamRole">
+
+                    <label for="teamBio">Biography</label>
+                    <textarea id="teamBio" rows="4"></textarea>
+
+                    <label for="teamSkills">Skills (comma separated)</label>
+                    <input type="text" id="teamSkills">
+
+                    <label for="teamAchievements">Achievements (comma separated)</label>
+                    <textarea id="teamAchievements" rows="3"></textarea>
+
+                    <label for="teamImage">Profile Image URL</label>
+                    <input type="url" id="teamImage">
+
+                    <button type="submit" id="saveTeamButton">
+                        SAVE TEAM MEMBER
+                    </button>
+
+                    <button type="button" id="cancelTeamEdit" style="display:none;">
+                        CANCEL EDIT
+                    </button>
+
+                    <p id="teamFormMessage" role="status"></p>
+
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Team Members</h3>
+                <div id="teamContent">Loading team members...</div>
+            </div>
+
+        </section>
+
+        <!-- ICT PROJECTS -->
+        <section id="projects" class="admin-section management-section">
+
+            <h2>ICT Projects</h2>
+            <p>Manage projects developed by THREE MEN ARMY members.</p>
+
+            <div class="admin-content-card">
+
+                <h3 id="projectFormTitle">Add New ICT Project</h3>
+
+            
+<form id="projectForm" class="admin-form">
+
+    <input type="hidden" id="projectId">
+
+    <label for="projectTitle">Project Title</label>
+    <input
+        type="text"
+        id="projectTitle"
+        placeholder="Enter project title"
+        required
+    >
+
+    <label for="projectDescription">Project Description</label>
+    <textarea
+        id="projectDescription"
+        placeholder="Describe the project"
+        rows="4"
+    ></textarea>
+
+    <label for="projectTechnologies">Technology Used</label>
+    <input
+        type="text"
+        id="projectTechnologies"
+        placeholder="e.g. HTML, CSS, JavaScript"
+    >
+
+    <label for="projectLink">Project URL</label>
+    <input
+        type="url"
+        id="projectLink"
+        placeholder="https://example.com"
+    >
+
+    <button type="submit" id="saveProjectButton">
+        Save Project
+    </button>
+
+    <button type="button" id="cancelProjectEdit">
+        Cancel Edit
+    </button>
+
+    <p id="projectFormMessage"></p>
+
+</form>
+
+
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing ICT Projects</h3>
+                <div id="projectsContent">Loading projects...</div>
+            </div>
+
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="admin-section management-section">
+
+            <h2>Gallery Management</h2>
+            <p>Manage website gallery photographs.</p>
+
+            <div class="admin-content-card">
+                <h3>Add Gallery Photo</h3>
+
+                <form id="galleryForm">
+                    <input type="hidden" id="galleryId">
+
+                    <label for="galleryTitle">Photo Title</label>
+                    <input type="text" id="galleryTitle" required>
+<label for="galleryImage">Select Photo</label>
+<input
+    type="file"
+    id="galleryImage"
+    accept="image/*"
+>
+
+                    <label for="galleryDescription">Description</label>
+                    <textarea id="galleryDescription"></textarea>
+
+                    <button type="submit">SAVE PHOTO</button>
+                    <p id="galleryFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Gallery Photos</h3>
+                <div id="galleryContent">Loading gallery...</div>
+            </div>
+
+        </section>
+
+        <!-- NEWS -->
+        <section id="news" class="admin-section management-section">
+
+            <h2>News Management</h2>
+
+            <div class="admin-content-card">
+                <h3>Add News Article</h3>
+
+                <form id="newsForm">
+                    <input type="hidden" id="newsId">
+
+                    <label for="newsTitle">News Title</label>
+                    <input type="text" id="newsTitle" required>
+
+                    <label for="newsContent">News Content</label>
+                    <textarea id="newsContent" rows="6" required></textarea>
+
+                    <label for="newsImage">Image URL</label>
+                    <input type="url" id="newsImage">
+
+                    <label>
+                        <input type="checkbox" id="newsPublished">
+                        Publish Article
+                    </label>
+
+                    <button type="submit">SAVE NEWS</button>
+                    <p id="newsFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing News</h3>
+                <div id="newsContentList">Loading news...</div>
+            </div>
+
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements" class="admin-section management-section">
+
+            <h2>Achievements</h2>
+
+            <div class="admin-content-card">
+                <h3>Add Achievement</h3>
+
+                <form id="achievementForm">
+                    <input type="hidden" id="achievementId">
+
+                    <label for="achievementTitle">Achievement Title</label>
+                    <input type="text" id="achievementTitle" required>
+
+                    <label for="achievementDescription">Description</label>
+                    <textarea id="achievementDescription"></textarea>
+
+                    <label for="achievementDate">Achievement Date</label>
+                    <input type="date" id="achievementDate">
+
+                    <button type="submit">SAVE ACHIEVEMENT</button>
+                    <p id="achievementFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Achievements</h3>
+                <div id="achievementsContent">Loading achievements...</div>
+            </div>
+
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events" class="admin-section management-section">
+
+            <h2>Events Management</h2>
+
+            <div class="admin-content-card">
+                <h3>Add Event</h3>
+
+                <form id="eventForm">
+                    <input type="hidden" id="eventId">
+
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" required>
+
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription"></textarea>
+
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation">
+
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" required>
+
+                    <label for="eventCategory">Category</label>
+                    <input type="text" id="eventCategory">
+
+                    <button type="submit">SAVE EVENT</button>
+                    <p id="eventFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Events</h3>
+                <div id="eventsContent">Loading events...</div>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Event Registrations</h3>
+                <div id="eventRegistrationsContent">
+                    Loading registrations...
+                </div>
+            </div>
+
+        </section>
+
+     
+<!-- PARTNER APPLICATIONS -->
+<section id="partners" class="admin-section management-section">
+
+    <h2>Partner Applications</h2>
+    <p>Review and manage partner applications.</p>
+
+    <!-- APPLICATION STATISTICS -->
+    <div class="stats-grid partner-stats-grid">
+
+        <div class="stat-card">
+            <p>PENDING</p>
+            <h3 id="pendingApplications">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>APPROVED</p>
+            <h3 id="approvedApplications">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>REJECTED</p>
+            <h3 id="rejectedApplications">0</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-content-card">
+        <h3>Applications</h3>
+        <div id="partnersContent">Loading applications...</div>
+    </div>
+
+</section>
+
+
+        <!-- SHARED RESOURCES -->
+        <section id="resources" class="admin-section management-section">
+
+            <h2>Shared Resources</h2>
+
+            <div class="admin-content-card">
+                <h3>Add Resource</h3>
+
+                <form id="resourceForm">
+                    <input type="hidden" id="resourceId">
+
+                    <label for="resourceTitle">Resource Title</label>
+                    <input type="text" id="resourceTitle" required>
+
+                    <label for="resourceDescription">Description</label>
+                    <textarea id="resourceDescription"></textarea>
+
+                    <label for="resourceUrl">Resource URL</label>
+                    <input type="url" id="resourceUrl" required>
+
+                    <button type="submit">SAVE RESOURCE</button>
+                    <p id="resourceFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Resources</h3>
+                <div id="resourcesContent">Loading resources...</div>
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="announcements" class="admin-section management-section">
+
+            <h2>Partner Announcements</h2>
+
+            <div class="admin-content-card">
+                <h3>Create Announcement</h3>
+
+                <form id="announcementForm">
+                    <input type="hidden" id="announcementId">
+
+                    <label for="announcementTitle">Title</label>
+                    <input type="text" id="announcementTitle" required>
+
+                    <label for="announcementContent">Message</label>
+                    <textarea id="announcementContent" rows="5" required></textarea>
+
+                    <button type="submit">PUBLISH ANNOUNCEMENT</button>
+                    <p id="announcementFormMessage" role="status"></p>
+                </form>
+            </div>
+
+            <div class="admin-content-card">
+                <h3>Existing Announcements</h3>
+                <div id="announcementsContent">Loading announcements...</div>
+            </div>
+
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" class="admin-section management-section">
+
+            <h2>Website Feedback</h2>
+
+            <div class="admin-content-card">
+                <h3>Submitted Feedback</h3>
+                <div id="feedbackContent">Loading feedback...</div>
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="admin-section management-section">
+
+            <h2>Website Analytics</h2>
+
+            <div class="admin-content-card">
+                <h3>Website Visits and Visitor Information</h3>
+                <div id="analyticsContent">
+
+    <div class="analytics-chart">
+        <h3>Daily Website Visits (Last 7 Days)</h3>
+        <canvas id="dailyWebsiteVisitsChart"></canvas>
+    </div>
+
+    <div class="analytics-chart">
+        <h3>Monthly Website Visits (Last 6 Months)</h3>
+        <canvas id="monthlyWebsiteVisitsChart"></canvas>
+    </div>
+
+    <div class="analytics-chart">
+        <h3>Annual Website Visits</h3>
+        <canvas id="annualWebsiteVisitsChart"></canvas>
+    </div>
+
+    <div id="recentWebsiteVisitors"></div>
+
+</div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © 2026 THREE MEN ARMY |
+            STRENGTH. UNITY. PURPOSE.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js?v=3"></script>
+
+</body>
+</html>

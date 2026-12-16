@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Resources | Three Men Army</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #050b16;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .back-link {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        h1 {
+            color: #ffd700;
+            margin-top: 35px;
+        }
+
+        .intro {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .resource-card {
+            background: #0b1b30;
+            border: 1px solid #b8860b;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .resource-card h3 {
+            color: #ffd700;
+        }
+
+        .resource-card p {
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .download-link {
+            display: inline-block;
+            background: #b8860b;
+            color: #050b16;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #resourceMessage {
+            margin-top: 20px;
+            color: #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="portal.html">
+        ← Back to Partner Portal
+    </a>
+
+    <h1>Shared Resources</h1>
+
+    <p class="intro">
+        Welcome to the Three Men Army Shared Resources Centre.
+        Access approved learning materials, documents and useful
+        brotherhood resources.
+    </p>
+
+    <div id="resourceMessage">Loading resources...</div>
+
+    <div id="resourcesList"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const message = document.getElementById("resourceMessage");
+    const container = document.getElementById("resourcesList");
+
+    try {
+
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session) {
+            window.location.href = "../index.html";
+            return;
+        }
+
+        const { data: partner, error: partnerError } =
+            await supabaseClient.rpc("is_partner");
+
+        if (partnerError) throw partnerError;
+
+        if (!partner) {
+            await supabaseClient.auth.signOut();
+            message.textContent = "Access denied. Approved partners only.";
+            return;
+        }
+
+        const { data: resources, error: resourcesError } =
+            await supabaseClient
+                .from("partner_resources")
+                .select("*")
+                .eq("status", "published")
+                .order("created_at", { ascending: false });
+
+        if (resourcesError) throw resourcesError;
+
+        container.replaceChildren();
+
+        if (!resources || resources.length === 0) {
+            message.textContent = "No published resources available yet.";
+            return;
+        }
+
+        message.textContent = "Available learning materials and documents.";
+
+        for (const resource of resources) {
+
+            const { data: signedData, error: signedError } =
+                await supabaseClient.storage
+                    .from("partner-resources")
+                    .createSignedUrl(resource.file_path, 600);
+
+            const card = document.createElement("div");
+            card.className = "resource-card";
+
+            const title = document.createElement("h3");
+            title.textContent = resource.title;
+
+            const description = document.createElement("p");
+            description.textContent = resource.description || "No description provided.";
+
+            const fileName = document.createElement("p");
+            fileName.textContent = "File: " + resource.file_name;
+
+            card.append(title, description, fileName);
+
+            if (signedError) {
+                const errorText = document.createElement("p");
+                errorText.textContent = "Download link is currently unavailable.";
+                card.appendChild(errorText);
+            } else {
+                
+const download = document.createElement("a");
+download.className = "download-link";
+download.href = signedData.signedUrl;
+download.target = "_blank";
+download.rel = "noopener noreferrer";
+download.textContent = "DOWNLOAD RESOURCE";
+
+download.addEventListener("click", async () => {
+    try {
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+        if (!user) throw new Error("Partner session not found.");
+
+        const { error: trackingError } = await supabaseClient
+            .from("resource_downloads")
+            .insert({
+                resource_id: resource.id,
+                partner_id: user.id
+            });
+
+        if (trackingError) throw trackingError;
+
+    } catch (error) {
+        console.error("Download tracking failed:", error);
+    }
+});
+
+card.appendChild(download);
+
+            }
+
+            container.appendChild(card);
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        message.textContent = "Unable to load resources. Please try again.";
+
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>James Kaviu | THREE MEN ARMY</title> 
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .profile-page {
+            min-height: 100vh;
+            padding: 50px 20px;
+            background: #080d18;
+            color: white;
+        }
+
+        .profile-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .profile-back {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .member-profile-card {
+            background: #101b2d;
+            border: 1px solid #b8952e;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.4);
+        }
+
+        .member-profile-header {
+            text-align: center;
+            padding: 20px 0 35px;
+            border-bottom: 1px solid #b8952e;
+        }
+
+        .member-profile-photo,
+        .member-profile-placeholder {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 4px solid #d4af37;
+            object-fit: cover;
+            margin: 0 auto 20px;
+        }
+
+        .member-profile-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #17243a;
+            color: #d4af37;
+        }
+
+        .member-profile-header h1 {
+            color: #d4af37;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .member-role {
+            color: #b9c7d9;
+            letter-spacing: 2px;
+        }
+
+        .member-profile-section {
+            padding: 25px 0;
+            border-bottom: 1px solid #29384d;
+        }
+
+        .member-profile-section h2 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .member-profile-section p,
+        .member-profile-section li {
+            line-height: 1.8;
+            color: #e0e6ef;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .profile-tags span {
+            background: #20324d;
+            color: #e4c65a;
+            border: 1px solid #b8952e;
+            padding: 9px 16px;
+            border-radius: 25px;
+        }
+
+        .profile-error {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .profile-error h2 {
+            color: #d4af37;
+        }
+
+        @media (max-width: 600px) {
+            .member-profile-card {
+                padding: 20px;
+            }
+
+            .member-profile-header h1 {
+                font-size: 25px;
+            }
+
+            .member-profile-photo,
+            .member-profile-placeholder {
+                width: 145px;
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+            <a href="../index.html" class="profile-back">
+                ← BACK TO THREE MEN ARMY
+            </a>
+
+        <div id="memberProfile">
+    <p>Loading member profile...</p>
+</div>
+
+<section class="member-profile-section">
+    <h2>MY PROJECTS</h2>
+
+    <div id="memberProjects" class="member-projects-grid">
+        <p>Loading projects...</p>
+    </div>
+</section>
+            
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+
+    <script>
+        const profileUrl = new URLSearchParams(window.location.search);
+     profileUrl.set("name", "James Kaviu");   
+        history.replaceState(null, "", "?" + profileUrl.toString());
+    </script>
+
+    <script src="../js/member-profile.js"></script>
+
+</body>
+</html>

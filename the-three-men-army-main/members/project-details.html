@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Details | THE THREE MEN ARMY</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .project-details-page {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 25px;
+            color: white;
+        }
+
+        .project-details-card {
+            background: #071426;
+            border: 1px solid #d4af37;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,.3);
+        }
+
+        .project-details-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-details-content {
+            padding: 30px;
+        }
+
+        .project-details-content h1 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .project-details-content p {
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .project-details-technologies {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .project-details-button {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 10px 10px 0 0;
+            background: #d4af37;
+            color: #061a40;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 7px;
+        }
+
+        .project-details-button:hover {
+            background: #ffd700;
+        }
+
+        .back-projects {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        #projectMessage {
+            text-align: center;
+            padding: 40px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="project-details-page">
+
+        <a href="../index.html#projects" class="back-projects">
+            ← Back to ICT Projects
+        </a>
+
+        <div id="projectMessage">
+            Loading project details...
+        </div>
+
+        <article id="projectDetails" class="project-details-card"
+                 style="display:none;">
+
+            <img id="projectImage"
+                 class="project-details-image"
+                 style="display:none;"
+                 alt="Project image">
+
+            <div class="project-details-content">
+
+                <h1 id="projectTitle"></h1>
+
+                <p id="projectMember"></p>
+
+                <p id="projectDescription"></p>
+
+                <p id="projectTechnologies"
+                   class="project-details-technologies"></p>
+
+                <p id="projectDate"></p>
+
+                <a id="projectUrl"
+                   class="project-details-button"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="display:none;">
+                    Visit Project
+                </a>
+
+            </div>
+        </article>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/project-details.js"></script>
+
+</body>
+</html>
