@@ -2,6 +2,7 @@
 /* =========================================
    THREE MEN ARMY
    PUBLIC MEMORIES GALLERY
+   Loads photos from the Admin Gallery
 ========================================= */
 
 async function loadPublicMemories() {
@@ -12,16 +13,18 @@ async function loadPublicMemories() {
 
     try {
 
-        const { data: memories, error } = await supabaseClient
-            .from("memories_gallery")
-            .select("id, title, caption, image_path, created_at")
+        const { data: photos, error } = await supabaseClient
+            .from("gallery")
+            .select("id, title, caption, image_url, created_at")
             .order("created_at", { ascending: false });
 
         if (error) throw error;
 
-        container.innerHTML = "";
+        const validPhotos = (photos || []).filter(photo =>
+            photo.image_url && photo.image_url.trim() !== ""
+        );
 
-        if (!memories || memories.length === 0) {
+        if (!validPhotos.length) {
 
             container.innerHTML = `
                 <p style="color:#000;text-align:center;grid-column:1/-1;">
@@ -32,12 +35,9 @@ async function loadPublicMemories() {
             return;
         }
 
-        memories.forEach(memory => {
+        container.innerHTML = "";
 
-            const imageUrl = supabaseClient
-                .storage
-                .from("gallery-photos")
-                .getPublicUrl(memory.image_path).data.publicUrl;
+        validPhotos.forEach(photo => {
 
             const card = document.createElement("article");
 
@@ -52,32 +52,34 @@ async function loadPublicMemories() {
 
             const image = document.createElement("img");
 
-            image.src = imageUrl;
-            image.alt = memory.title;
+            image.src = photo.image_url;
+            image.alt = photo.title || "Three Men Army memory";
             image.loading = "lazy";
-            image.style.cursor = "pointer";
+            image.title = "Click to view full photo";
 
-image.title = "Click to view full photo";
-
-image.addEventListener("click", () => {
-
-    window.open(image.src, "_blank", "noopener");
-
-});
             image.style.cssText = `
-                width:190px;
-                height:190px;
+                width:100%;
+                height:240px;
                 max-width:100%;
                 object-fit:cover;
-                border-radius:50%;
-                border:4px solid #D4AF37;
+                border-radius:12px;
+                border:3px solid #D4AF37;
                 display:block;
                 margin:0 auto 18px;
+                cursor:pointer;
             `;
+
+            image.addEventListener("click", () => {
+                window.open(image.src, "_blank", "noopener");
+            });
+
+            image.onerror = () => {
+                image.style.display = "none";
+            };
 
             const title = document.createElement("h3");
 
-            title.textContent = memory.title;
+            title.textContent = photo.title || "Our Memories";
 
             title.style.cssText = `
                 color:#D4AF37;
@@ -86,7 +88,7 @@ image.addEventListener("click", () => {
 
             const caption = document.createElement("p");
 
-            caption.textContent = memory.caption || "";
+            caption.textContent = photo.caption || "";
 
             caption.style.cssText = `
                 color:#eee;
@@ -99,9 +101,11 @@ image.addEventListener("click", () => {
 
         });
 
+        console.log("Public gallery photos loaded:", validPhotos.length);
+
     } catch (error) {
 
-        console.error("Memories Gallery Error:", error);
+        console.error("Public Memories Gallery Error:", error);
 
         container.innerHTML = `
             <p style="color:#000;text-align:center;grid-column:1/-1;">
