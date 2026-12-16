@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Kaviu | ICT Portfolio</title>
+
+<style>
+:root {
+    --navy: #061a40;
+    --blue: #0756a5;
+    --gold: #D4AF37;
+    --white: #ffffff;
+    --light: #f4f7fb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: #222;
+    line-height: 1.7;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 85vh;
+    background: linear-gradient(135deg, #061a40, #0756a5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--gold);
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.about {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--gold);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.skills span {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 8px 15px;
+    margin: 6px;
+    border-radius: 20px;
+}
+
+.contact {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.contact .section-title {
+    color: var(--gold);
+}
+
+footer {
+    background: #020d22;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JK | ICT PORTFOLIO</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Hello, I'm <span>James Kaviu</span></h1>
+
+        <p>
+            ICT Student | Aspiring Software Developer |
+            Technology Enthusiast
+        </p>
+
+        <p>
+            Learning, building and exploring technology
+            to create solutions for tomorrow.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about">
+        <p>
+            My name is James Kaviu, an Information,
+            Communication and Technology student at
+            Jaramogi Oginga Odinga University of Science
+            and Technology (JOOUST).
+        </p>
+
+        <p>
+            I am passionate about learning technology,
+            computer systems, web development and digital
+            innovation. I enjoy exploring new ideas,
+            improving my technical skills and developing
+            practical solutions through technology.
+        </p>
+
+        <p>
+            My goal is to grow into a skilled ICT professional
+            capable of creating useful, modern and reliable
+            digital solutions.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">My ICT Skills</h2>
+
+    <div class="skills" style="text-align:center;">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Web Design</span>
+        <span>Computer Applications</span>
+        <span>Database Concepts</span>
+        <span>Networking Fundamentals</span>
+        <span>Problem Solving</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Personal Portfolio Website</h3>
+            <p>
+                A personal website designed to present my
+                background, ICT interests, skills and
+                learning journey using HTML and CSS.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Three Men Army Website</h3>
+            <p>
+                A collaborative website project focused
+                on showcasing our ICT journey, teamwork,
+                activities and digital creativity.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>ICT Learning Projects</h3>
+            <p>
+                Practical exercises and learning activities
+                exploring web development, computer systems,
+                databases and information technology.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Education</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Jaramogi Oginga Odinga University of Science and Technology</h3>
+            <p>Programme: Information, Communication and Technology (ICT)</p>
+            <p>Location: Kenya</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+
+    <p>
+        Interested in technology, collaboration or sharing ideas?
+        Feel free to contact me.
+    </p>
+
+    <p>Phone: 0791 391459</p>
+
+    <a href="tel:0791391459" class="btn">Call Me</a>
+
+    <a href="https://wa.me/254791391459"
+       class="btn"
+       target="_blank"
+       rel="noopener noreferrer">
+       WhatsApp Me
+    </a>
+
+    <a href="../../index.html" class="btn btn-outline">
+        Three Men Army Website
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 <span>James Kaviu</span> | ICT Portfolio</p>
+    <p>LEARN. BUILD. INNOVATE.</p>
+</footer>
+
+</body>
+</html>
