@@ -8,6 +8,7 @@
 async function loadPublicMemories() {
 
     const container = document.getElementById("publicMemoriesList");
+   
 
     if (!container) return;
 
