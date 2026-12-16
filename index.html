@@ -1,533 +1,768 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="THE THREE MEN ARMY — Strength, Unity, Purpose. Three friends pursuing ICT at JOOUST.">
+  <meta name="description"
+    content="THE THREE MEN ARMY — Strength, Unity, Purpose. Three friends pursuing ICT at JOOUST.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 
   <title>THE THREE MEN ARMY | Official Website</title>
 
-  <style>/* ============================================
+  <style>
+    /* ============================================
    PROFESSIONAL FEATURES STYLES
    ============================================ */
 
-/* --- ADMIN DASHBOARD --- */
-.admin-shell {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: #040d18;
-  overflow-y: auto;
-  display: none;
-  font-family: Arial, sans-serif;
-  color: #fff;
-}
-.admin-shell.open { display: block; }
+    /* --- ADMIN DASHBOARD --- */
+    .admin-shell {
+      position: fixed;
+      z-index: 10000;
+      background: #040d18;
+      overflow-y: auto;
+      display: none;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
 
-.admin-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
-  background: linear-gradient(135deg, #06152b, #104a80);
-  border-bottom: 2px solid #d4af37;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.admin-bar h2 { color: #d4af37; margin: 0; font-size: 20px; }
-.admin-bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .admin-shell.open {
+      display: block;
+    }
 
-.admin-btn {
-  padding: 9px 16px;
-  border: 1px solid #d4af37;
-  border-radius: 7px;
-  background: #d4af37;
-  color: #071426;
-  font-weight: bold;
-  font-size: 13px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.admin-btn:hover { background: #f2cc67; transform: translateY(-1px); }
-.admin-btn.ghost { background: transparent; color: #f2cc67; }
-.admin-btn.ghost:hover { background: #d4af37; color: #071426; }
-.admin-btn.danger { background: #c0392b; border-color: #c0392b; color: #fff; }
+    .admin-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #06152b, #104a80);
+      border-bottom: 2px solid #d4af37;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-.admin-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 18px 24px 0;
-  border-bottom: 1px solid #1b3552;
-  flex-wrap: wrap;
-}
-.admin-tab {
-  padding: 10px 18px;
-  background: transparent;
-  border: none;
-  border-bottom: 3px solid transparent;
-  color: #9eb6cd;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.admin-tab.active { color: #d4af37; border-bottom-color: #d4af37; }
-.admin-tab:hover { color: #f2cc67; }
+    .admin-bar h2 {
+      color: #d4af37;
+      margin: 0;
+      font-size: 20px;
+    }
 
-.admin-panel { display: none; padding: 24px; max-width: 1150px; margin: 0 auto; }
-.admin-panel.active { display: block; }
+    .admin-bar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-.admin-panel h3 { color: #d4af37; margin: 0 0 18px; font-size: 22px; }
-.admin-panel h4 { color: #f2cc67; margin: 24px 0 12px; font-size: 16px; }
+    .admin-btn {
+      padding: 9px 16px;
+      border: 1px solid #d4af37;
+      border-radius: 7px;
+      background: #d4af37;
+      color: #071426;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-.admin-field { margin-bottom: 14px; }
-.admin-field label {
-  display: block;
-  margin-bottom: 6px;
-  color: #c3d3e3;
-  font-size: 13px;
-  font-weight: bold;
-}
-.admin-field input,
-.admin-field textarea,
-.admin-field select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid #315777;
-  border-radius: 8px;
-  background: #061321;
-  color: #fff;
-  font-size: 14px;
-  font-family: inherit;
-}
-.admin-field input:focus,
-.admin-field textarea:focus,
-.admin-field select:focus {
-  outline: none;
-  border-color: #69baff;
-  box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15);
-}
-.admin-field textarea { resize: vertical; min-height: 90px; }
+    .admin-btn:hover {
+      background: #f2cc67;
+      transform: translateY(-1px);
+    }
 
-.admin-form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-}
+    .admin-btn.ghost {
+      background: transparent;
+      color: #f2cc67;
+    }
 
-.admin-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.admin-list-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #0c2949;
-  border: 1px solid #3987d6;
-  border-radius: 10px;
-  flex-wrap: wrap;
-}
-.admin-list-item strong { color: #f2cc67; display: block; margin-bottom: 3px; }
-.admin-list-item small { color: #9eb6cd; font-size: 12px; }
-.admin-list-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.admin-list-item-actions button {
-  padding: 6px 11px;
-  border: 1px solid #3987d6;
-  border-radius: 6px;
-  background: transparent;
-  color: #c3d3e3;
-  font-size: 12px;
-  cursor: pointer;
-}
-.admin-list-item-actions button:hover { background: #3987d6; color: #fff; }
-.admin-list-item-actions button.del { border-color: #c0392b; color: #ff7b6b; }
-.admin-list-item-actions button.del:hover { background: #c0392b; color: #fff; }
+    .admin-btn.ghost:hover {
+      background: #d4af37;
+      color: #071426;
+    }
 
-.admin-note {
-  margin-top: 20px;
-  padding: 14px;
-  border-left: 4px solid #d4af37;
-  background: #0c2949;
-  border-radius: 8px;
-  color: #c3d3e3;
-  font-size: 13px;
-  line-height: 1.7;
-}
+    .admin-btn.danger {
+      background: #c0392b;
+      border-color: #c0392b;
+      color: #fff;
+    }
 
-.admin-empty {
-  padding: 20px;
-  text-align: center;
-  color: #708ba5;
-  font-size: 13px;
-  border: 1px dashed #315777;
-  border-radius: 10px;
-}
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 18px 24px 0;
+      border-bottom: 1px solid #1b3552;
+      flex-wrap: wrap;
+    }
 
-/* --- PUBLIC SECTIONS (Events, News, Members) --- */
-.tma-events-section,
-.tma-news-section,
-.tma-members-section {
-  background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-  padding: 75px 20px;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-.tma-events-container,
-.tma-news-container,
-.tma-members-container {
-  max-width: 1150px;
-  margin: auto;
-}
-.tma-events-header,
-.tma-news-header,
-.tma-members-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-.tma-events-label,
-.tma-news-label,
-.tma-members-label {
-  color: #ffd700;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-.tma-events-header h2,
-.tma-news-header h2,
-.tma-members-header h2 {
-  color: #fff;
-  font-size: clamp(28px, 5vw, 44px);
-  margin: 14px 0;
-}
-.tma-events-header p,
-.tma-news-header p,
-.tma-members-header p {
-  max-width: 700px;
-  margin: auto;
-  color: #e2edff;
-  line-height: 1.8;
-}
+    .admin-tab {
+      padding: 10px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #9eb6cd;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-.tma-events-grid,
-.tma-members-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-}
-.event-card,
-.member-profile-card {
-  background: #071426;
-  border: 1px solid rgba(255, 215, 0, 0.6);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.event-card:hover,
-.member-profile-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
-}
-.event-card-banner {
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #102b50, #164b7a);
-  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-  font-size: 48px;
-}
-.event-card-body { padding: 22px; }
-.event-card-date {
-  display: inline-block;
-  padding: 5px 11px;
-  background: #d4af37;
-  color: #071426;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-.event-card h3 { color: #ffd700; margin: 0 0 10px; font-size: 19px; }
-.event-card p { color: #dce6f5; font-size: 14px; line-height: 1.7; margin: 0; }
+    .admin-tab.active {
+      color: #d4af37;
+      border-bottom-color: #d4af37;
+    }
 
-/* News cards reuse .event-card style but with optional image */
-.news-card {
-  background: #071426;
-  border: 1px solid rgba(255, 215, 0, 0.6);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.news-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
-}
-.news-card-img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  display: block;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.35);
-}
-.news-card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-.news-card-tag {
-  color: #ffd700;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  margin-bottom: 12px;
-}
-.news-card h3 { color: #ffd700; margin: 0 0 10px; font-size: 19px; line-height: 1.4; }
-.news-card p { color: #dce6f5; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
-.news-card .news-meta {
-  margin-top: auto;
-  font-size: 12px;
-  color: #8fc9ff;
-  border-top: 1px solid #263c55;
-  padding-top: 12px;
-}
+    .admin-tab:hover {
+      color: #f2cc67;
+    }
 
-/* Member profile cards */
-.member-profile-card { padding: 26px 22px; text-align: center; }
-.member-avatar {
-  width: 110px;
-  height: 110px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  border: 3px solid #d4af37;
-  object-fit: cover;
-  display: block;
-  background: #0c2949;
-  color: #f2cc67;
-  font-size: 32px;
-  font-weight: bold;
-  line-height: 104px;
-  text-align: center;
-}
-.member-profile-card h3 { color: #ffd700; margin: 0 0 6px; font-size: 20px; }
-.member-role {
-  color: #8fc9ff;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 14px;
-  letter-spacing: 1px;
-}
-.member-bio {
-  color: #dce6f5;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 0 0 16px;
-  text-align: left;
-}
-.member-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
-  justify-content: center;
-}
-.member-skills span {
-  border: 1px solid #315477;
-  color: #e2edff;
-  padding: 5px 9px;
-  border-radius: 6px;
-  font-size: 11px;
-}
-.member-link {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 10px 18px;
-  border: 1px solid #d4af37;
-  border-radius: 7px;
-  background: transparent;
-  color: #f2cc67;
-  font-weight: bold;
-  font-size: 13px;
-  text-decoration: none;
-  transition: 0.2s;
-}
-.member-link:hover { background: #d4af37; color: #071426; }
+    .admin-panel {
+      display: none;
+      padding: 24px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
 
-/* --- ADVANCED GALLERY --- */
-.adv-gallery-section {
-  background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-  padding: 75px 20px;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-.adv-gallery-container { max-width: 1200px; margin: auto; }
-.adv-gallery-header { text-align: center; margin-bottom: 30px; }
-.adv-gallery-label {
-  color: #ffd700;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-.adv-gallery-header h2 { color: #fff; font-size: clamp(28px, 5vw, 44px); margin: 14px 0; }
-.adv-gallery-header p { color: #e2edff; max-width: 700px; margin: auto; line-height: 1.8; }
+    .admin-panel.active {
+      display: block;
+    }
 
-.adv-gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  margin-bottom: 30px;
-}
-.adv-filter-btn {
-  padding: 8px 16px;
-  border: 1px solid #3987d6;
-  border-radius: 30px;
-  background: transparent;
-  color: #c3d3e3;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.adv-filter-btn.active { background: #d4af37; color: #071426; border-color: #d4af37; }
-.adv-filter-btn:hover { background: #3987d6; color: #fff; }
+    .admin-panel h3 {
+      color: #d4af37;
+      margin: 0 0 18px;
+      font-size: 22px;
+    }
 
-.adv-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
-}
-.adv-gallery-item {
-  background: #071426;
-  border: 1px solid rgba(255, 215, 0, 0.5);
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s, box-shadow 0.3s;
-  position: relative;
-}
-.adv-gallery-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
-}
-.adv-gallery-item img,
-.adv-gallery-item video {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  background: #0c2949;
-}
-.adv-gallery-item .adv-media-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: #d4af37;
-  color: #071426;
-  padding: 4px 9px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: bold;
-}
-.adv-gallery-item .adv-cat-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(7, 20, 38, 0.9);
-  color: #f2cc67;
-  padding: 4px 9px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  border: 1px solid #d4af37;
-}
-.adv-gallery-caption {
-  padding: 14px 16px;
-  background: #071426;
-}
-.adv-gallery-caption h4 { color: #ffd700; margin: 0 0 5px; font-size: 14px; }
-.adv-gallery-caption p { color: #c3d3e3; margin: 0; font-size: 12px; line-height: 1.5; }
+    .admin-panel h4 {
+      color: #f2cc67;
+      margin: 24px 0 12px;
+      font-size: 16px;
+    }
 
-/* Lightbox (shared) */
-.adv-lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  z-index: 10001;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  cursor: zoom-out;
-}
-.adv-lightbox.open { display: flex; }
-.adv-lightbox-content {
-  max-width: 92vw;
-  max-height: 90vh;
-  position: relative;
-  cursor: default;
-}
-.adv-lightbox-content img,
-.adv-lightbox-content video {
-  max-width: 92vw;
-  max-height: 82vh;
-  border: 3px solid #d4af37;
-  border-radius: 10px;
-  display: block;
-  background: #000;
-}
-.adv-lightbox-caption {
-  color: #f2cc67;
-  text-align: center;
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.adv-lightbox-close {
-  position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #d4af37;
-  color: #071426;
-  border: none;
-  font-size: 22px;
-  font-weight: bold;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
+    .admin-field {
+      margin-bottom: 14px;
+    }
 
-/* Toast notification */
-.admin-toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: #d4af37;
-  color: #071426;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 14px;
-  z-index: 10005;
-  opacity: 0;
-  transition: 0.3s;
-  pointer-events: none;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-}
-.admin-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .admin-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #c3d3e3;
+      font-size: 13px;
+      font-weight: bold;
+    }
 
-@media (max-width: 600px) {
-  .admin-bar { padding: 12px 14px; }
-  .admin-bar h2 { font-size: 16px; }
-  .admin-panel { padding: 16px; }
-  .admin-tab { padding: 8px 12px; font-size: 12px; }
-}
+    .admin-field input,
+    .admin-field textarea,
+    .admin-field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #315777;
+      border-radius: 8px;
+      background: #061321;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .admin-field input:focus,
+    .admin-field textarea:focus,
+    .admin-field select:focus {
+      outline: none;
+      border-color: #69baff;
+      box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.15);
+    }
+
+    .admin-field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #0c2949;
+      border: 1px solid #3987d6;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-list-item strong {
+      color: #f2cc67;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .admin-list-item small {
+      color: #9eb6cd;
+      font-size: 12px;
+    }
+
+    .admin-list-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-list-item-actions button {
+      padding: 6px 11px;
+      border: 1px solid #3987d6;
+      border-radius: 6px;
+      background: transparent;
+      color: #c3d3e3;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .admin-list-item-actions button:hover {
+      background: #3987d6;
+      color: #fff;
+    }
+
+    .admin-list-item-actions button.del {
+      border-color: #c0392b;
+      color: #ff7b6b;
+    }
+
+    .admin-list-item-actions button.del:hover {
+      background: #c0392b;
+      color: #fff;
+    }
+
+    .admin-note {
+      margin-top: 20px;
+      padding: 14px;
+      border-left: 4px solid #d4af37;
+      background: #0c2949;
+      border-radius: 8px;
+      color: #c3d3e3;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .admin-empty {
+      padding: 20px;
+      text-align: center;
+      color: #708ba5;
+      font-size: 13px;
+      border: 1px dashed #315777;
+      border-radius: 10px;
+    }
+
+    /* --- PUBLIC SECTIONS (Events, News, Members) --- */
+    .tma-events-section,
+    .tma-news-section,
+    .tma-members-section {
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      padding: 75px 20px;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .tma-events-container,
+    .tma-news-container,
+    .tma-members-container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .tma-events-header,
+    .tma-news-header,
+    .tma-members-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .tma-events-label,
+    .tma-news-label,
+    .tma-members-label {
+      color: #ffd700;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .tma-events-header h2,
+    .tma-news-header h2,
+    .tma-members-header h2 {
+      color: #fff;
+      font-size: clamp(28px, 5vw, 44px);
+      margin: 14px 0;
+    }
+
+    .tma-events-header p,
+    .tma-news-header p,
+    .tma-members-header p {
+      max-width: 700px;
+      margin: auto;
+      color: #e2edff;
+      line-height: 1.8;
+    }
+
+    .tma-events-grid,
+    .tma-members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .event-card,
+    .member-profile-card {
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .event-card:hover,
+    .member-profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .event-card-banner {
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #102b50, #164b7a);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+      font-size: 48px;
+    }
+
+    .event-card-body {
+      padding: 22px;
+    }
+
+    .event-card-date {
+      display: inline-block;
+      padding: 5px 11px;
+      background: #d4af37;
+      color: #071426;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .event-card h3 {
+      color: #ffd700;
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .event-card p {
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* News cards reuse .event-card style but with optional image */
+    .news-card {
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .news-card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .news-card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card-tag {
+      color: #ffd700;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .news-card h3 {
+      color: #ffd700;
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .news-card p {
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 14px;
+    }
+
+    .news-card .news-meta {
+      margin-top: auto;
+      font-size: 12px;
+      color: #8fc9ff;
+      border-top: 1px solid #263c55;
+      padding-top: 12px;
+    }
+
+    /* Member profile cards */
+    .member-profile-card {
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .member-avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      object-fit: cover;
+      display: block;
+      background: #0c2949;
+      color: #f2cc67;
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 104px;
+      text-align: center;
+    }
+
+    .member-profile-card h3 {
+      color: #ffd700;
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .member-role {
+      color: #8fc9ff;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .member-bio {
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 16px;
+      text-align: left;
+    }
+
+    .member-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+
+    .member-skills span {
+      border: 1px solid #315477;
+      color: #e2edff;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .member-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 18px;
+      border: 1px solid #d4af37;
+      border-radius: 7px;
+      background: transparent;
+      color: #f2cc67;
+      font-weight: bold;
+      font-size: 13px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .member-link:hover {
+      background: #d4af37;
+      color: #071426;
+    }
+
+    /* --- ADVANCED GALLERY --- */
+    .adv-gallery-section {
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      padding: 75px 20px;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .adv-gallery-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .adv-gallery-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .adv-gallery-label {
+      color: #ffd700;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .adv-gallery-header h2 {
+      color: #fff;
+      font-size: clamp(28px, 5vw, 44px);
+      margin: 14px 0;
+    }
+
+    .adv-gallery-header p {
+      color: #e2edff;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .adv-gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .adv-filter-btn {
+      padding: 8px 16px;
+      border: 1px solid #3987d6;
+      border-radius: 30px;
+      background: transparent;
+      color: #c3d3e3;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .adv-filter-btn.active {
+      background: #d4af37;
+      color: #071426;
+      border-color: #d4af37;
+    }
+
+    .adv-filter-btn:hover {
+      background: #3987d6;
+      color: #fff;
+    }
+
+    .adv-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .adv-gallery-item {
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .adv-gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .adv-gallery-item img,
+    .adv-gallery-item video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #0c2949;
+    }
+
+    .adv-gallery-item .adv-media-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d4af37;
+      color: #071426;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .adv-gallery-item .adv-cat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 20, 38, 0.9);
+      color: #f2cc67;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      border: 1px solid #d4af37;
+    }
+
+    .adv-gallery-caption {
+      padding: 14px 16px;
+      background: #071426;
+    }
+
+    .adv-gallery-caption h4 {
+      color: #ffd700;
+      margin: 0 0 5px;
+      font-size: 14px;
+    }
+
+    .adv-gallery-caption p {
+      color: #c3d3e3;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Lightbox (shared) */
+    .adv-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .adv-lightbox.open {
+      display: flex;
+    }
+
+    .adv-lightbox-content {
+      max-width: 92vw;
+      max-height: 90vh;
+      position: relative;
+      cursor: default;
+    }
+
+    .adv-lightbox-content img,
+    .adv-lightbox-content video {
+      max-width: 92vw;
+      max-height: 82vh;
+      border: 3px solid #d4af37;
+      border-radius: 10px;
+      display: block;
+      background: #000;
+    }
+
+    .adv-lightbox-caption {
+      color: #f2cc67;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .adv-lightbox-close {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #d4af37;
+      color: #071426;
+      border: none;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Toast notification */
+    .admin-toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #d4af37;
+      color: #071426;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      z-index: 10005;
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .admin-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .admin-bar {
+        padding: 12px 14px;
+      }
+
+      .admin-bar h2 {
+        font-size: 16px;
+      }
+
+      .admin-panel {
+        padding: 16px;
+      }
+
+      .admin-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -775,7 +1010,8 @@
       position: fixed;
       right: 22px;
       bottom: 22px;
-      z-index: 1000;      display: grid;
+      z-index: 1000;
+      display: grid;
       place-items: center;
       width: 58px;
       height: 58px;
@@ -820,98 +1056,97 @@
         letter-spacing: 2px;
       }
     }
-/* FORCE BLUE BACKGROUNDS */
-body {
-  background: #071426 !important;
-  color: #ffffff !important;
-}
 
-/* Main website sections */
-section {
-  background-color: #071426 !important;
-}
+    /* FORCE BLUE BACKGROUNDS */
+    body {
+      background: #071426 !important;
+      color: #ffffff !important;
+    }
 
-/* Header */
-.tma-header {
-  background: linear-gradient(135deg, #06152b, #123b68) !important;
-}
+    /* Main website sections */
+    section {
+      background-color: #071426 !important;
+    }
 
-/* All topic and member cards */
-.tma-card {
-  background: linear-gradient(145deg, #123b68, #081a30) !important;
-  border: 1px solid #3987d6 !important;
-}
+    /* Header */
+    .tma-header {
+      background: linear-gradient(135deg, #06152b, #123b68) !important;
+    }
 
-/* Individual information boxes */
-.tma-detail {
-  background: #0c2949 !important;
-  border-color: #3987d6 !important;
-}
+    /* All topic and member cards */
+    .tma-card {
+      background: linear-gradient(145deg, #123b68, #081a30) !important;
+      border: 1px solid #3987d6 !important;
+    }
 
-/* Values section */
-.tma-values {
-  background: #081a30 !important;
-}
+    /* Individual information boxes */
+    .tma-detail {
+      background: #0c2949 !important;
+      border-color: #3987d6 !important;
+    }
 
-/* Gallery boxes */
-.tma-gallery-item {
-  background: #123b68 !important;
-  border-color: #3987d6 !important;
-}
+    /* Values section */
+    .tma-values {
+      background: #081a30 !important;
+    }
 
-/* Blue hover effect */
-.tma-card:hover {
-  background: #194f83 !important;
-  border-color: #65b5ff !important;
-}
+    /* Gallery boxes */
+    .tma-gallery-item {
+      background: #123b68 !important;
+      border-color: #3987d6 !important;
+    }
 
-/* Keep headings gold */
-.tma-heading,
-.tma-card h3,
-.tma-detail strong {
-  color: #f2cc67 !important;
-}
+    /* Blue hover effect */
+    .tma-card:hover {
+      background: #194f83 !important;
+      border-color: #65b5ff !important;
+    }
 
-/* THE THREE MEN ARMY HEADER BACKGROUND */
-.tma-header {
-  background: linear-gradient(
-    135deg,
-    #06152b 0%,
-    #104a80 50%,
-    #071426 100%
-  ) !important;
+    /* Keep headings gold */
+    .tma-heading,
+    .tma-card h3,
+    .tma-detail strong {
+      color: #f2cc67 !important;
+    }
 
-  border-bottom: 3px solid #4da3ff;
-  padding: 30px 20px;
-}
+    /* THE THREE MEN ARMY HEADER BACKGROUND */
+    .tma-header {
+      background: linear-gradient(135deg,
+          #06152b 0%,
+          #104a80 50%,
+          #071426 100%) !important;
 
-/* Main website title */
-.tma-header h1 {
-  color: #ffffff !important;
-  text-shadow: 0 0 15px rgba(77, 163, 255, 0.45);
-}
+      border-bottom: 3px solid #4da3ff;
+      padding: 30px 20px;
+    }
 
-/* STRENGTH. UNITY. PURPOSE. */
-.tma-header p {
-  color: #9ed0ff !important;
-}
+    /* Main website title */
+    .tma-header h1 {
+      color: #ffffff !important;
+      text-shadow: 0 0 15px rgba(77, 163, 255, 0.45);
+    }
 
-/* 3M logo */
-.tma-logo {
-  background: #0b2948 !important;
-  color: #ffffff !important;
-  border: 2px solid #4da3ff !important;
-}
+    /* STRENGTH. UNITY. PURPOSE. */
+    .tma-header p {
+      color: #9ed0ff !important;
+    }
 
-/* Navigation links */
-.tma-nav a {
-  color: #ffffff !important;
-  transition: color 0.3s ease;
-}
+    /* 3M logo */
+    .tma-logo {
+      background: #0b2948 !important;
+      color: #ffffff !important;
+      border: 2px solid #4da3ff !important;
+    }
 
-.tma-nav a:hover {
-  color: #70baff !important;
-}
+    /* Navigation links */
+    .tma-nav a {
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+    }
+
+    .tma-nav a:hover {
+      color: #70baff !important;
+    }
 
 
 
@@ -920,213 +1155,274 @@ section {
       background: linear-gradient(135deg, #06152b, #104a80, #071426);
       color: #f5f5f5;
     }
-    .tma-security-container { max-width: 1150px; margin: 0 auto; }
-    .tma-security-intro { max-width: 850px; margin: 0 auto 32px; text-align: center; }
-    .tma-security-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-    .tma-security-card { background: #0c2949; border: 1px solid #3987d6; border-radius: 14px; padding: 24px; transition: transform .25s ease, border-color .25s ease; }
-    .tma-security-card:hover { transform: translateY(-5px); border-color: #f2cc67; }
-    .tma-security-card h3 { color: #f2cc67; margin-bottom: 10px; }
-    .tma-security-card p { color: #e7eef7; }
-    .tma-security-note { margin-top: 28px; padding: 18px; border-left: 4px solid #f2cc67; background: #081a30; border-radius: 8px; }
-    .tma-security-tagline { margin-top: 28px; color: #f2cc67; text-align: center; font-weight: 800; letter-spacing: 1.5px; }
-    @media (prefers-reduced-motion: reduce) { .tma-security-card { transition: none; } .tma-security-card:hover { transform: none; } }
-   /* THREE MEN ARMY - CIRCULAR GALLERY PHOTOS */
 
-.tma-gallery-item img {
-    width: 190px;
-    height: 190px;
-    max-width: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid #D4AF37;
-    display: block;
-    margin: 0 auto 18px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s ease;
-}
+    .tma-security-container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
 
-.tma-gallery-item img:hover {
-    transform: scale(1.07);
-}
-/* PUBLIC ACHIEVEMENTS GALLERY */
+    .tma-security-intro {
+      max-width: 850px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
 
-.tma-achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    margin-top: 30px;
-}
+    .tma-security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
 
-.tma-achievement-card {
-    background: linear-gradient(145deg, #061a40, #0756a5);
-    color: white;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #D4AF37;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
+    .tma-security-card {
+      background: #0c2949;
+      border: 1px solid #3987d6;
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
 
-.tma-achievement-card h3 {
-    color: #ffd700;
-    margin-bottom: 12px;
-}
+    .tma-security-card:hover {
+      transform: translateY(-5px);
+      border-color: #f2cc67;
+    }
 
-.tma-achievement-card img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
+    .tma-security-card h3 {
+      color: #f2cc67;
+      margin-bottom: 10px;
+    }
 
-.tma-achievement-card p {
-    line-height: 1.7;
-}
+    .tma-security-card p {
+      color: #e7eef7;
+    }
 
-.tma-achievement-card span {
-    display: inline-block;
-    background: #D4AF37;
-    color: #061a40;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-    margin-top: 12px;
-}
+    .tma-security-note {
+      margin-top: 28px;
+      padding: 18px;
+      border-left: 4px solid #f2cc67;
+      background: #081a30;
+      border-radius: 8px;
+    }
 
-.tma-achievement-card small {
-    display: block;
-    margin-top: 12px;
-    color: #ddd;
-}
-/* =====================================
+    .tma-security-tagline {
+      margin-top: 28px;
+      color: #f2cc67;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tma-security-card {
+        transition: none;
+      }
+
+      .tma-security-card:hover {
+        transform: none;
+      }
+    }
+
+    /* THREE MEN ARMY - CIRCULAR GALLERY PHOTOS */
+
+    .tma-gallery-item img {
+      width: 190px;
+      height: 190px;
+      max-width: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #D4AF37;
+      display: block;
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .tma-gallery-item img:hover {
+      transform: scale(1.07);
+    }
+
+    /* PUBLIC ACHIEVEMENTS GALLERY */
+
+    .tma-achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .tma-achievement-card {
+      background: linear-gradient(145deg, #061a40, #0756a5);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #D4AF37;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .tma-achievement-card h3 {
+      color: #ffd700;
+      margin-bottom: 12px;
+    }
+
+    .tma-achievement-card img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .tma-achievement-card p {
+      line-height: 1.7;
+    }
+
+    .tma-achievement-card span {
+      display: inline-block;
+      background: #D4AF37;
+      color: #061a40;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .tma-achievement-card small {
+      display: block;
+      margin-top: 12px;
+      color: #ddd;
+    }
+
+    /* =====================================
    THREE MEN ARMY PUBLIC EVENTS
 ===================================== */
 
-.tma-events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.tma-event-card {
-    background: linear-gradient(145deg, #061a40, #0756a5);
-    color: #ffffff;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #D4AF37;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    text-align: left;
-    transition: transform 0.3s ease;
-}
-
-.tma-event-card:hover {
-    transform: translateY(-6px);
-}
-
-.tma-event-card h3 {
-    color: #ffd700;
-    margin-bottom: 15px;
-}
-
-.tma-event-card p {
-    line-height: 1.7;
-    margin-bottom: 12px;
-}
-
-.event-category {
-    display: inline-block;
-    background: #D4AF37;
-    color: #061a40;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-weight: bold;
-    margin-top: 10px;
-}
-.register-event-btn {
-    background: #D4AF37;
-    color: #061a40;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: 0.3s ease;
-}
-
-.register-event-btn:hover {
-    background: #ffd700;
-    transform: translateY(-2px);
-}
-
-.register-event-btn:disabled {
-    background: #198754;
-    color: white;
-    cursor: not-allowed;
-    transform: none;
-}
-@media (max-width: 600px) {}
     .tma-events-grid {
-        grid-template-columns: 1fr;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
     }
 
-/* =====================================
+    .tma-event-card {
+      background: linear-gradient(145deg, #061a40, #0756a5);
+      color: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #D4AF37;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .tma-event-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .tma-event-card h3 {
+      color: #ffd700;
+      margin-bottom: 15px;
+    }
+
+    .tma-event-card p {
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .event-category {
+      display: inline-block;
+      background: #D4AF37;
+      color: #061a40;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .register-event-btn {
+      background: #D4AF37;
+      color: #061a40;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s ease;
+    }
+
+    .register-event-btn:hover {
+      background: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    .register-event-btn:disabled {
+      background: #198754;
+      color: white;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @media (max-width: 600px) {}
+
+    .tma-events-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* =====================================
    THREE MEN ARMY FORGOT PASSWORD
 ===================================== */
 
-.login-form .forgot-password {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    width: 100% !important;
+    .login-form .forgot-password {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
 
-    margin: 25px 0 20px !important;
-    padding: 5px 0 !important;
+      margin: 25px 0 20px !important;
+      padding: 5px 0 !important;
 
-    text-align: center !important;
-}
+      text-align: center !important;
+    }
 
-.login-form .forgot-password a {
-    display: inline-block !important;
+    .login-form .forgot-password a {
+      display: inline-block !important;
 
-    color: #D4AF37 !important;
-    background: transparent !important;
+      color: #D4AF37 !important;
+      background: transparent !important;
 
-    font-size: 14px !important;
-    font-weight: 700 !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
 
-    text-align: center !important;
-    text-decoration: none !important;
+      text-align: center !important;
+      text-decoration: none !important;
 
-    padding: 8px 15px !important;
-    margin: 0 auto !important;
+      padding: 8px 15px !important;
+      margin: 0 auto !important;
 
-    float: none !important;
-}
+      float: none !important;
+    }
 
-.login-form .forgot-password a:hover {
-    color: #FFD700 !important;
-    text-decoration: underline !important;
-}
+    .login-form .forgot-password a:hover {
+      color: #FFD700 !important;
+      text-decoration: underline !important;
+    }
 
 
-.ict-card .ict-card-image {
-    width: 220px !important;
-    height: 220px !important;
-    max-width: 220px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    display: block;
-    margin: 20px auto !important;
-    border: 4px solid #D4AF37;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-}
+    .ict-card .ict-card-image {
+      width: 220px !important;
+      height: 220px !important;
+      max-width: 220px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      display: block;
+      margin: 20px auto !important;
+      border: 4px solid #D4AF37;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
 
-.ict-card .ict-card-image:hover {
-    transform: scale(1.05);
-}
+    .ict-card .ict-card-image:hover {
+      transform: scale(1.05);
+    }
   </style>
 </head>
 
@@ -1231,7 +1527,8 @@ section {
       </article>
 
       <article class="tma-card tma-value">
-        <span>◷</span>        <h3>Punctuality</h3>
+        <span>◷</span>
+        <h3>Punctuality</h3>
         <p>
           Respecting time and making an effort to arrive for classes,
           meetings and activities on time.
@@ -1366,20 +1663,20 @@ section {
 
 
 
-<!-- OUR LIFETIME JOURNEY -->
-<section id="our-journey" style="
+  <!-- OUR LIFETIME JOURNEY -->
+  <section id="our-journey" style="
   background: linear-gradient(135deg, #B8860B, #D4AF37, #9B7209);
   color: #000;
   padding: 65px 20px;
   font-family: Arial, sans-serif;
 ">
 
-  <div style="max-width: 1050px; margin: auto;">
+    <div style="max-width: 1050px; margin: auto;">
 
-    <!-- SECTION HEADER -->
-    <header style="text-align: center; margin-bottom: 45px;">
+      <!-- SECTION HEADER -->
+      <header style="text-align: center; margin-bottom: 45px;">
 
-      <span style="
+        <span style="
         display: block;
         color: #302000;
         font-size: 13px;
@@ -1388,35 +1685,35 @@ section {
         margin-bottom: 12px;
       ">OUR STORY • OUR LEGACY</span>
 
-      <h2 style="
+        <h2 style="
         color: #000;
         font-size: clamp(28px, 5vw, 42px);
         font-weight: 900;
         margin: 0 0 18px;
       ">OUR LIFETIME JOURNEY</h2>
 
-      <p style="
+        <p style="
         max-width: 750px;
         margin: auto;
         color: #211800;
         font-size: 16px;
         line-height: 1.9;
       ">
-        Three Men. One Vision. One Brotherhood.
-        Our journey is built on unity, loyalty, discipline,
-        determination, and the courage to dream bigger.
-      </p>
-    </header>
+          Three Men. One Vision. One Brotherhood.
+          Our journey is built on unity, loyalty, discipline,
+          determination, and the courage to dream bigger.
+        </p>
+      </header>
 
-    <!-- TIMELINE -->
-    <div style="
+      <!-- TIMELINE -->
+      <div style="
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     ">
 
-      <!-- 01 THE BEGINNING -->
-      <article style="
+        <!-- 01 THE BEGINNING -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1424,34 +1721,34 @@ section {
         border: 1px solid #6B4E0B;
         box-shadow: 0 10px 25px rgba(0,0,0,.25);
       ">
-        <div style="
+          <div style="
           color: #D4AF37;
           font-size: 32px;
           font-weight: 900;
           margin-bottom: 15px;
         ">01</div>
 
-        <h3 style="
+          <h3 style="
           color: #D4AF37;
           font-size: 19px;
           margin: 0 0 12px;
         ">THE BEGINNING</h3>
 
-        <h4 style="
+          <h4 style="
           color: #fff;
           font-size: 16px;
           margin: 0 0 14px;
         ">Where It All Started</h4>
 
-        <p style="color:#ddd;line-height:1.9;margin:0;">
-          Every great journey begins with an idea.
-          Our story started with friendship, a shared vision,
-          and a commitment to stand together.
-        </p>
-      </article>
+          <p style="color:#ddd;line-height:1.9;margin:0;">
+            Every great journey begins with an idea.
+            Our story started with friendship, a shared vision,
+            and a commitment to stand together.
+          </p>
+        </article>
 
-      <!-- 02 BUILDING OUR BOND -->
-      <article style="
+        <!-- 02 BUILDING OUR BOND -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1459,67 +1756,67 @@ section {
         border: 1px solid #6B4E0B;
         box-shadow: 0 10px 25px rgba(0,0,0,.25);
       ">
-        <div style="
+          <div style="
           color: #D4AF37;
           font-size: 32px;
           font-weight: 900;
           margin-bottom: 15px;
         ">02</div>
 
-        <h3 style="
+          <h3 style="
           color: #D4AF37;
           font-size: 19px;
           margin: 0 0 12px;
         ">BUILDING OUR BOND</h3>
 
-        <h4 style="
+          <h4 style="
           color: #fff;
           font-size: 16px;
           margin: 0 0 14px;
         ">Unity and Brotherhood</h4>
 
-        <p style="color:#ddd;line-height:1.9;margin:0;">
-          We learned the importance of trust, respect,
-          teamwork, and supporting one another through
-          challenges and opportunities.
-        </p>
-      </article>
+          <p style="color:#ddd;line-height:1.9;margin:0;">
+            We learned the importance of trust, respect,
+            teamwork, and supporting one another through
+            challenges and opportunities.
+          </p>
+        </article>
 
-      <!-- 03 GROWTH AND PROGRESS -->
-      <article style="
+        <!-- 03 GROWTH AND PROGRESS -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;        border: 1px solid #6B4E0B;
         box-shadow: 0 10px 25px rgba(0,0,0,.25);
       ">
-        <div style="
+          <div style="
           color: #D4AF37;
           font-size: 32px;
           font-weight: 900;
           margin-bottom: 15px;
         ">03</div>
 
-        <h3 style="
+          <h3 style="
           color: #D4AF37;
           font-size: 19px;
           margin: 0 0 12px;
         ">GROWTH AND PROGRESS</h3>
 
-        <h4 style="
+          <h4 style="
           color: #fff;
           font-size: 16px;
           margin: 0 0 14px;
         ">Becoming Stronger Together</h4>
 
-        <p style="color:#ddd;line-height:1.9;margin:0;">
-          We continue to develop our skills, learn from
-          experience, strengthen our discipline, and work
-          toward our shared goals.
-        </p>
-      </article>
+          <p style="color:#ddd;line-height:1.9;margin:0;">
+            We continue to develop our skills, learn from
+            experience, strengthen our discipline, and work
+            toward our shared goals.
+          </p>
+        </article>
 
-      <!-- 04 OUR ACHIEVEMENTS -->
-      <article style="
+        <!-- 04 OUR ACHIEVEMENTS -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1527,34 +1824,34 @@ section {
         border: 1px solid #6B4E0B;
         box-shadow: 0 10px 25px rgba(0,0,0,.25);
       ">
-        <div style="
+          <div style="
           color: #D4AF37;
           font-size: 32px;
           font-weight: 900;
           margin-bottom: 15px;
         ">04</div>
 
-        <h3 style="
+          <h3 style="
           color: #D4AF37;
           font-size: 19px;
           margin: 0 0 12px;
         ">OUR ACHIEVEMENTS</h3>
 
-        <h4 style="
+          <h4 style="
           color: #fff;
           font-size: 16px;
           margin: 0 0 14px;
         ">Moments That Define Us</h4>
 
-        <p style="color:#ddd;line-height:1.9;margin:0;">
-          Every achievement, lesson, and challenge becomes
-          part of our story and reminds us why we started
-          this journey.
-        </p>
-      </article>
+          <p style="color:#ddd;line-height:1.9;margin:0;">
+            Every achievement, lesson, and challenge becomes
+            part of our story and reminds us why we started
+            this journey.
+          </p>
+        </article>
 
-      <!-- 05 THE FUTURE -->
-      <article style="
+        <!-- 05 THE FUTURE -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1562,42 +1859,42 @@ section {
         border: 1px solid #6B4E0B;
         box-shadow: 0 10px 25px rgba(0,0,0,.25);
       ">
-        <div style="
+          <div style="
           color: #D4AF37;
           font-size: 32px;
           font-weight: 900;
           margin-bottom: 15px;
         ">05</div>
 
-        <h3 style="
+          <h3 style="
           color: #D4AF37;
           font-size: 19px;
           margin: 0 0 12px;
         ">THE FUTURE</h3>
 
-        <h4 style="
+          <h4 style="
           color: #fff;
           font-size: 16px;
           margin: 0 0 14px;
         ">Our Legacy Continues</h4>
 
-        <p style="color:#ddd;line-height:1.9;margin:0;">
-          Our journey is not over. We aim higher, embrace
-          new opportunities, and continue building a legacy
-          founded on strength, unity, and purpose.
-        </p>
-      </article>
+          <p style="color:#ddd;line-height:1.9;margin:0;">
+            Our journey is not over. We aim higher, embrace
+            new opportunities, and continue building a legacy
+            founded on strength, unity, and purpose.
+          </p>
+        </article>
 
-    </div>
+      </div>
 
-    <!-- CLOSING MOTTO -->
-    <footer style="
+      <!-- CLOSING MOTTO -->
+      <footer style="
       text-align: center;
       margin-top: 40px;
       padding-top: 25px;
       border-top: 2px solid rgba(0,0,0,.3);
     ">
-      <h3 style="
+        <h3 style="
         color: #000;
         font-size: 22px;
         font-weight: 900;
@@ -1605,22 +1902,22 @@ section {
         margin: 0 0 12px;
       ">THREE MEN ARMY</h3>
 
-      <p style="
+        <p style="
         color: #211800;
         font-size: 15px;
         font-weight: bold;
         letter-spacing: 2px;
         margin: 0;
       ">ONE BROTHERHOOD. ONE DESTINY.</p>
-    </footer>
+      </footer>
 
-  </div>
-</section>
-<!-- END OF OUR LIFETIME JOURNEY -->
+    </div>
+  </section>
+  <!-- END OF OUR LIFETIME JOURNEY -->
 
 
-<!-- OUR BROTHERHOOD CODE: COMPLETE DESIGN -->
-<section id="brotherhood" style="
+  <!-- OUR BROTHERHOOD CODE: COMPLETE DESIGN -->
+  <section id="brotherhood" style="
 background: linear-gradient(135deg, #0756A5, #0879C9, #0B9FE3);
 color: #ffffff;
   padding: 60px 20px;
@@ -1628,9 +1925,9 @@ color: #ffffff;
   font-family: Arial, sans-serif;
 ">
 
-  <div style="max-width: 1000px; margin: 0 auto;">
+    <div style="max-width: 1000px; margin: 0 auto;">
 
-    <span style="
+      <span style="
       display: block;
       font-size: 13px;
       font-weight: bold;
@@ -1639,29 +1936,29 @@ color: #ffffff;
       margin-bottom: 12px;
     ">OUR VALUES • OUR IDENTITY</span>
 
-    <h2 style="
+      <h2 style="
       font-size: clamp(26px, 4vw, 38px);
       font-weight: 900;
       color: #000;
       margin: 0 0 15px;
     ">OUR BROTHERHOOD CODE</h2>
 
-    <p style="
+      <p style="
       font-size: 16px;
       line-height: 1.7;
       color: #211800;
       margin: 0 0 35px;
     ">The principles that guide THE THREE MEN ARMY.</p>
 
-    <div style="
+      <div style="
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 22px;
       text-align: left;
     ">
 
-      <!-- UNITY -->
-      <article style="
+        <!-- UNITY -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1669,15 +1966,15 @@ color: #ffffff;
         border: 1px solid #6B4E0B;
         box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       ">
-        <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">01</div>
-        <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">UNITY</h3>
-        <p style="color:#f2f2f2;line-height:1.8;margin:0;">
-          We stand together, support one another, and work toward a common vision.
-        </p>
-      </article>
+          <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">01</div>
+          <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">UNITY</h3>
+          <p style="color:#f2f2f2;line-height:1.8;margin:0;">
+            We stand together, support one another, and work toward a common vision.
+          </p>
+        </article>
 
-      <!-- LOYALTY -->
-      <article style="
+        <!-- LOYALTY -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1685,15 +1982,15 @@ color: #ffffff;
         border: 1px solid #6B4E0B;
         box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       ">
-        <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">02</div>
-        <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">LOYALTY</h3>
-        <p style="color:#f2f2f2;line-height:1.8;margin:0;">
-          We value honesty, trust, respect, and commitment to our brotherhood.
-        </p>
-      </article>
+          <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">02</div>
+          <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">LOYALTY</h3>
+          <p style="color:#f2f2f2;line-height:1.8;margin:0;">
+            We value honesty, trust, respect, and commitment to our brotherhood.
+          </p>
+        </article>
 
-      <!-- DISCIPLINE -->
-      <article style="
+        <!-- DISCIPLINE -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1701,15 +1998,15 @@ color: #ffffff;
         border: 1px solid #6B4E0B;
         box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       ">
-        <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">03</div>
-        <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">DISCIPLINE</h3>
-        <p style="color:#f2f2f2;line-height:1.8;margin:0;">
-          We remain focused, responsible, consistent, punctual, and committed to our goals.
-        </p>
-      </article>
+          <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">03</div>
+          <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">DISCIPLINE</h3>
+          <p style="color:#f2f2f2;line-height:1.8;margin:0;">
+            We remain focused, responsible, consistent, punctual, and committed to our goals.
+          </p>
+        </article>
 
-      <!-- EXCELLENCE -->
-      <article style="
+        <!-- EXCELLENCE -->
+        <article style="
         background: #151515;
         color: #fff;
         padding: 28px;
@@ -1717,16 +2014,16 @@ color: #ffffff;
         border: 1px solid #6B4E0B;
         box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       ">
-        <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">04</div>
-        <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">EXCELLENCE</h3>
-        <p style="color:#f2f2f2;line-height:1.8;margin:0;">
-          We learn from experience, improve our skills, and aim to do our best.
-        </p>
-      </article>
+          <div style="color:#D4AF37;font-size:30px;font-weight:900;margin-bottom:18px;">04</div>
+          <h3 style="color:#D4AF37;font-size:22px;margin:0 0 14px;">EXCELLENCE</h3>
+          <p style="color:#f2f2f2;line-height:1.8;margin:0;">
+            We learn from experience, improve our skills, and aim to do our best.
+          </p>
+        </article>
 
-    </div>
+      </div>
 
-    <div style="
+      <div style="
       margin-top: 35px;
       padding: 20px 12px;
       color: #000;
@@ -1736,22 +2033,22 @@ color: #ffffff;
       border-top: 2px solid rgba(0,0,0,0.3);
     ">ONE BROTHERHOOD. ONE DESTINY.</div>
 
-  </div>
-</section>
-<!-- END OF OUR BROTHERHOOD CODE -->
+    </div>
+  </section>
+  <!-- END OF OUR BROTHERHOOD CODE -->
 
 
 
-<!-- END OF OUR BROTHERHOOD CODE -->
+  <!-- END OF OUR BROTHERHOOD CODE -->
 
 
-<!-- OUR MEMORIES GALLERY -->
+  <!-- OUR MEMORIES GALLERY -->
 
-<section id="memories-gallery" style="
+  <section id="memories-gallery" style="
 background: linear-gradient(135deg, #031A12 0%, #064E32 50%, #087443 100%);
 color: #ffffff;
 
-  <div style="max-width:1200px;margin:auto;">
+  <div style=" max-width:1200px;margin:auto;">
 
     <header style="text-align:center;margin-bottom:35px;">
 
@@ -1815,55 +2112,55 @@ color: #ffffff;
 
     </footer>
 
-  </div>
+    </div>
 
-</section>
+  </section>
 
 
-<script>
-  function addGalleryPhoto() {
-    const fileInput = document.getElementById("galleryFile");
-    const slot = document.getElementById("gallerySlot").value;
-    const message = document.getElementById("galleryMessage");
-    const file = fileInput.files[0];
+  <script>
+    function addGalleryPhoto() {
+      const fileInput = document.getElementById("galleryFile");
+      const slot = document.getElementById("gallerySlot").value;
+      const message = document.getElementById("galleryMessage");
+      const file = fileInput.files[0];
 
-    if (!file) {
-      message.textContent = "Please choose a photo first.";
-      return;
+      if (!file) {
+        message.textContent = "Please choose a photo first.";
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        message.textContent = "Please choose a valid image file.";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        message.textContent = "Please choose an image smaller than 5 MB.";
+        return;
+      }
+
+      const reader = new FileReader(); reader.onload = function (event) {
+        const image = document.getElementById("memoryPhoto" + slot);
+        const placeholder = image.nextElementSibling;
+        const card = image.closest("article");
+        const viewLink = card.querySelector("a");
+
+        image.src = event.target.result;
+        image.style.display = "block";
+        placeholder.style.display = "none";
+        viewLink.href = event.target.result;
+
+        message.textContent =
+          "Photo preview updated! To keep it after refreshing or publish it online, save the image in your assets folder and update the HTML.";
+      };
+
+      reader.onerror = function () {
+        message.textContent = "Unable to read this photo. Please try another.";
+      };
+
+      reader.readAsDataURL(file);
     }
-
-    if (!file.type.startsWith("image/")) {
-      message.textContent = "Please choose a valid image file.";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      message.textContent = "Please choose an image smaller than 5 MB.";
-      return;
-    }
-
-    const reader = new FileReader();    reader.onload = function(event) {
-      const image = document.getElementById("memoryPhoto" + slot);
-      const placeholder = image.nextElementSibling;
-      const card = image.closest("article");
-      const viewLink = card.querySelector("a");
-
-      image.src = event.target.result;
-      image.style.display = "block";
-      placeholder.style.display = "none";
-      viewLink.href = event.target.result;
-
-      message.textContent =
-        "Photo preview updated! To keep it after refreshing or publish it online, save the image in your assets folder and update the HTML.";
-    };
-
-    reader.onerror = function() {
-      message.textContent = "Unable to read this photo. Please try another.";
-    };
-
-    reader.readAsDataURL(file);
-  }
-</script>
+  </script>
 
 
 
@@ -1925,62 +2222,62 @@ color: #ffffff;
     </ul>
   </section>
 
-<!-- TRAINING AND SKILLS DEVELOPMENT -->
-<section id="training">
-  <h2 class="tma-heading">Training &amp; Skills Development</h2>
+  <!-- TRAINING AND SKILLS DEVELOPMENT -->
+  <section id="training">
+    <h2 class="tma-heading">Training &amp; Skills Development</h2>
 
-  <div class="tma-grid">
+    <div class="tma-grid">
 
-    <article class="tma-card">
-      <h3>Web Development</h3>
-      <p>
-        Developing websites using HTML, CSS and JavaScript
-        while learning modern web design techniques.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Web Development</h3>
+        <p>
+          Developing websites using HTML, CSS and JavaScript
+          while learning modern web design techniques.
+        </p>
+      </article>
 
-    <article class="tma-card">
-      <h3>Programming</h3>
-      <p>
-        Learning programming logic, algorithms and problem-solving
-        through practical coding exercises.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Programming</h3>
+        <p>
+          Learning programming logic, algorithms and problem-solving
+          through practical coding exercises.
+        </p>
+      </article>
 
-    <article class="tma-card">
-      <h3>Computer Networking</h3>
-      <p>
-        Studying network design, connectivity, configuration
-        and troubleshooting.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Computer Networking</h3>
+        <p>
+          Studying network design, connectivity, configuration
+          and troubleshooting.
+        </p>
+      </article>
 
-    <article class="tma-card">
-      <h3>Cybersecurity Awareness</h3>
-      <p>
-        Learning about digital safety, data protection
-        and responsible use of technology.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Cybersecurity Awareness</h3>
+        <p>
+          Learning about digital safety, data protection
+          and responsible use of technology.
+        </p>
+      </article>
 
-    <article class="tma-card">
-      <h3>Practical ICT Projects</h3>
-      <p>
-        Working together to apply ICT knowledge to practical
-        projects and technology challenges.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Practical ICT Projects</h3>
+        <p>
+          Working together to apply ICT knowledge to practical
+          projects and technology challenges.
+        </p>
+      </article>
 
-    <article class="tma-card">
-      <h3>Continuous Learning</h3>
-      <p>
-        Building consistency, punctuality, responsibility
-        and a commitment to developing new skills.
-      </p>
-    </article>
+      <article class="tma-card">
+        <h3>Continuous Learning</h3>
+        <p>
+          Building consistency, punctuality, responsibility
+          and a commitment to developing new skills.
+        </p>
+      </article>
 
-  </div>
-</section>
+    </div>
+  </section>
 
   <!-- GALLERY -->
   <section id="gallery">
@@ -1995,342 +2292,338 @@ color: #ffffff;
 
     <br>
 
-   <div class="tma-gallery-item">
-   <img src="images/team-photograph.jpg"
-     alt="Three Men Army Team Photograph"
-     class="tma-round-image"
-     onclick="openGalleryImage(this.src)">
+    <div class="tma-gallery-item">
+      <img src="images/team-photograph.jpg" alt="Three Men Army Team Photograph" class="tma-round-image"
+        onclick="openGalleryImage(this.src)">
 
-<img src="images/campus-life.jpg"
-     alt="Three Men Army Campus Life"
-     class="tma-round-image"
-     onclick="openGalleryImage(this.src)">
+      <img src="images/campus-life.jpg" alt="Three Men Army Campus Life" class="tma-round-image"
+        onclick="openGalleryImage(this.src)">
 
-<img src="images/ict-projects.jpg"
-     alt="Three Men Army ICT Projects"
-     class="tma-round-image"
-     onclick="openGalleryImage(this.src)">
-</div>
+      <img src="images/ict-projects.jpg" alt="Three Men Army ICT Projects" class="tma-round-image"
+        onclick="openGalleryImage(this.src)">
+    </div>
     </div>
   </section>
-<!-- ACHIEVEMENTS AND AWARDS -->
-<section id="public-achievements" class="tma-section">
+  <!-- ACHIEVEMENTS AND AWARDS -->
+  <section id="public-achievements" class="tma-section">
 
     <div class="section-heading">
-        <h2>🏆 Achievements & Awards</h2>
-        <p>
-            Celebrating our milestones, academic excellence,
-            ICT projects and accomplishments.
-        </p>
+      <h2>🏆 Achievements & Awards</h2>
+      <p>
+        Celebrating our milestones, academic excellence,
+        ICT projects and accomplishments.
+      </p>
     </div>
 
     <div id="publicAchievementsList" class="tma-achievements-grid">
-        <p>Loading achievements...</p>
+      <p>Loading achievements...</p>
     </div>
 
-</section>
-<!-- END ACHIEVEMENTS AND AWARDS -->
+  </section>
+  <!-- END ACHIEVEMENTS AND AWARDS -->
 
-<!-- PUBLIC EVENTS AND ACTIVITIES -->
-<section id="public-events" class="tma-section">
+  <!-- PUBLIC EVENTS AND ACTIVITIES -->
+  <section id="public-events" class="tma-section">
 
     <div class="section-heading">
-        <h2>📅 Upcoming Events & Activities</h2>
-        <p>Stay updated with the latest Three Men Army events and activities.</p>
+      <h2>📅 Upcoming Events & Activities</h2>
+      <p>Stay updated with the latest Three Men Army events and activities.</p>
     </div>
 
     <div id="publicEventsList" class="tma-events-grid">
-        <p>Loading upcoming events...</p>
+      <p>Loading upcoming events...</p>
     </div>
 
-</section>
-<!-- END PUBLIC EVENTS AND ACTIVITIES -->
-<!-- ICT PROJECTS SHOWCASE -->
-<style>
-  .ict-projects {
-    background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-    color: #ffffff;
-    padding: 75px 20px;
-    font-family: Arial, sans-serif;
-    text-align: center;
-  }
+  </section>
+  <!-- END PUBLIC EVENTS AND ACTIVITIES -->
+  <!-- ICT PROJECTS SHOWCASE -->
+  <style>
+    .ict-projects {
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      color: #ffffff;
+      padding: 75px 20px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
 
-  .ict-projects * {
-    box-sizing: border-box;
-  }
+    .ict-projects * {
+      box-sizing: border-box;
+    }
 
-  .ict-container {
-    max-width: 1150px;
-    margin: auto;
-  }
+    .ict-container {
+      max-width: 1150px;
+      margin: auto;
+    }
 
-  .ict-label {
-    color: #ffd700;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-  }
+    .ict-label {
+      color: #ffd700;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
 
-  .ict-projects h2 {
-    font-size: clamp(28px, 5vw, 44px);
-    margin: 15px 0;
-    color: #ffffff;
-  }
+    .ict-projects h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      margin: 15px 0;
+      color: #ffffff;
+    }
 
-  .ict-intro {
-    max-width: 720px;
-    margin: 0 auto 40px;
-    color: #e2edff;
-    line-height: 1.8;
-    font-size: 16px;
-  }
+    .ict-intro {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      color: #e2edff;
+      line-height: 1.8;
+      font-size: 16px;
+    }
 
-  .ict-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
-    justify-content: center;
-    align-items: stretch;
-    gap: 25px;
-    width: 100%;
-}
+    .ict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+      justify-content: center;
+      align-items: stretch;
+      gap: 25px;
+      width: 100%;
+    }
 
- 
-.ict-card {
-    background: linear-gradient(145deg, #0b1d35, #071426);
-    border: 1px solid rgba(212, 175, 55, 0.65);
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease,
-                border-color 0.3s ease;
-}
 
-.ict-card:hover {
-    transform: translateY(-8px);
-    border-color: #ffd700;
-    box-shadow: 0 18px 38px rgba(212, 175, 55, 0.2);
-}
+    .ict-card {
+      background: linear-gradient(145deg, #0b1d35, #071426);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
 
-.ict-card-image {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-    margin: 20px auto;
-    border: 4px solid #D4AF37;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-}
+    .ict-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffd700;
+      box-shadow: 0 18px 38px rgba(212, 175, 55, 0.2);
+    }
 
-.ict-card-image:hover {
-    transform: scale(1.05);
-}
-
-.ict-card-content {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.ict-card-content h3 {
-    color: #ffd700;
-    font-size: 21px;
-    margin: 0 0 14px;
-}
-
-.ict-card-content p {
-    color: #e5eaf2;
-    line-height: 1.7;
-    margin: 0 0 15px;
-}
-
-.project-technologies {
-    color: #d4af37 !important;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: auto !important;
-}
-
-.project-link {
-    display: inline-block;
-    width: fit-content;
-    margin-top: 12px;
-    padding: 11px 20px;
-    background: #d4af37;
-    color: #061a40;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 7px;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.project-link:hover {
-    background: #ffd700;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
     .ict-card-image {
-        height: 180px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 20px auto;
+      border: 4px solid #D4AF37;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .ict-card-image:hover {
+      transform: scale(1.05);
     }
 
     .ict-card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ict-card-content h3 {
+      color: #ffd700;
+      font-size: 21px;
+      margin: 0 0 14px;
+    }
+
+    .ict-card-content p {
+      color: #e5eaf2;
+      line-height: 1.7;
+      margin: 0 0 15px;
+    }
+
+    .project-technologies {
+      color: #d4af37 !important;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: auto !important;
+    }
+
+    .project-link {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 12px;
+      padding: 11px 20px;
+      background: #d4af37;
+      color: #061a40;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 7px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-link:hover {
+      background: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 600px) {
+      .ict-card-image {
+        height: 180px;
+      }
+
+      .ict-card-content {
         padding: 18px;
-    }
-}
-
-
-  .ict-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
-  }
-
-  .ict-project-visual {
-    min-height: 155px;
-    background: linear-gradient(135deg, #102b50, #164b7a);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid rgba(255, 215, 0, 0.4);
-    padding: 20px;
-  }
-
-  .ict-project-icon {
-    font-size: 58px;
-  }
-
-  .ict-card-content {
-    padding: 25px;
-  }
-
-  .ict-category {
-    display: inline-block;
-    background: #183b61;
-    color: #ffd700;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 11px;    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
-  }
-
-  .ict-card h3 {
-    color: #ffd700;
-    font-size: 21px;
-    margin: 0 0 13px;
-  }
-
-  .ict-card p {
-    color: #dce6f5;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0 0 18px;
-  }
-
-  .ict-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .ict-skills span {
-    border: 1px solid #315477;
-    color: #e2edff;
-    padding: 6px 9px;
-    border-radius: 6px;
-    font-size: 12px;
-  }
-
-  .ict-status {
-    display: block;
-    border-top: 1px solid #263c55;
-    padding-top: 15px;
-    color: #ffd700;
-    font-size: 12px;
-    font-weight: bold;
-  }
-
-  .ict-note {
-    max-width: 760px;
-    margin: 35px auto 0;
-    padding: 18px;
-    background: rgba(7, 20, 38, 0.65);
-    border-left: 4px solid #ffd700;
-    border-radius: 8px;
-    color: #e2edff;
-    font-size: 14px;
-    line-height: 1.8;
-    text-align: left;
-  }
-
-  .ict-footer {
-    margin-top: 38px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 215, 0, 0.5);
-    color: #ffd700;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 2px;
-  }
-
-  @media (max-width: 850px) {
-    .ict-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 580px) {
-    .ict-grid {
-      grid-template-columns: 1fr;
+      }
     }
 
-    .ict-projects {
-      padding: 55px 16px;
+
+    .ict-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
     }
-  }
-  .tma-round-image {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #D4AF37;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-}
 
-.tma-round-image:hover {
-    transform: scale(1.05);
-}
-</style>
+    .ict-project-visual {
+      min-height: 155px;
+      background: linear-gradient(135deg, #102b50, #164b7a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.4);
+      padding: 20px;
+    }
 
-<section class="ict-projects" id="ict-projects">
-  <div class="ict-container">
+    .ict-project-icon {
+      font-size: 58px;
+    }
 
-    <span class="ict-label">INNOVATION • SKILLS • CREATIVITY</span>
+    .ict-card-content {
+      padding: 25px;
+    }
 
-    <h2>OUR ICT PROJECTS</h2>
-     
-    <p class="ict-intro">
-      Welcome to the ICT Projects Showcase of THE THREE MEN ARMY.
-      This is where we present our practical work, technical
-      knowledge, creativity, and progress in Information,
-      Communication and Technology.
-    </p>
+    .ict-category {
+      display: inline-block;
+      background: #183b61;
+      color: #ffd700;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
 
-   
-<div class="ict-grid" id="publicProjectsList">
+    .ict-card h3 {
+      color: #ffd700;
+      font-size: 21px;
+      margin: 0 0 13px;
+    }
 
-    <p style="color: white; text-align: center; grid-column: 1 / -1;">
-        Loading ICT projects...
-    </p>
+    .ict-card p {
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 0 18px;
+    }
 
-</div>
+    .ict-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .ict-skills span {
+      border: 1px solid #315477;
+      color: #e2edff;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .ict-status {
+      display: block;
+      border-top: 1px solid #263c55;
+      padding-top: 15px;
+      color: #ffd700;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .ict-note {
+      max-width: 760px;
+      margin: 35px auto 0;
+      padding: 18px;
+      background: rgba(7, 20, 38, 0.65);
+      border-left: 4px solid #ffd700;
+      border-radius: 8px;
+      color: #e2edff;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .ict-footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 215, 0, 0.5);
+      color: #ffd700;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 850px) {
+      .ict-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .ict-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ict-projects {
+        padding: 55px 16px;
+      }
+    }
+
+    .tma-round-image {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #D4AF37;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .tma-round-image:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <section class="ict-projects" id="ict-projects">
+    <div class="ict-container">
+
+      <span class="ict-label">INNOVATION • SKILLS • CREATIVITY</span>
+
+      <h2>OUR ICT PROJECTS</h2>
+
+      <p class="ict-intro">
+        Welcome to the ICT Projects Showcase of THE THREE MEN ARMY.
+        This is where we present our practical work, technical
+        knowledge, creativity, and progress in Information,
+        Communication and Technology.
+      </p>
+
+
+      <div class="ict-grid" id="publicProjectsList">
+
+        <p style="color: white; text-align: center; grid-column: 1 / -1;">
+          Loading ICT projects...
+        </p>
+
+      </div>
 
       </article>
 
@@ -2348,292 +2641,293 @@ color: #ffffff;
       THREE MEN ARMY — LEARN. BUILD. INNOVATE.
     </div>
 
-  </div>
-</section>
-<!-- END ICT PROJECTS SHOWCASE -->
+    </div>
+  </section>
+  <!-- END ICT PROJECTS SHOWCASE -->
 
-<!-- NEWS AND UPDATES SECTION -->
-<style>
-  .tma-news {
-    background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-    color: #fff;
-    padding: 75px 20px;
-    font-family: Arial, sans-serif;
-  }
-
-  .tma-news * {
-    box-sizing: border-box;
-  }
-    .tma-news-container {
-    max-width: 1150px;
-    margin: auto;
-  }
-
-  .tma-news-header {
-    text-align: center;
-    margin-bottom: 42px;
-  }
-
-  .tma-news-label {
-    color: #ffd700;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-  }
-
-  .tma-news h2 {
-    font-size: clamp(30px, 5vw, 44px);
-    margin: 15px 0;
-    color: #fff;
-  }
-
-  .tma-news-intro {
-    max-width: 700px;
-    margin: auto;
-    color: #e2edff;
-    line-height: 1.8;
-    font-size: 16px;
-  }
-.tma-news-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 25px;
-    overflow-x: auto;
-    padding: 10px 5px 25px;
-    scroll-snap-type: x mandatory;
-}
-
-.tma-news-card {
-    flex: 0 0 320px;
-    scroll-snap-align: start;
-}
-
-  .tma-news-card {
-    background: #071426;
-    border: 1px solid rgba(255, 215, 0, .65);
-    border-radius: 17px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
-
-  .tma-news-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, .35);
-  }
-
-  .tma-news-banner {
-    min-height: 145px;
-    padding: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #102b50, #164b7a);
-    border-bottom: 1px solid rgba(255, 215, 0, .35);
-    font-size: 52px;
-  }
-
-  .tma-news-content {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .tma-news-tag {
-    color: #ffd700;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 14px;
-  }
-
-  .tma-news-card h3 {
-    color: #ffd700;
-    font-size: 21px;
-    line-height: 1.4;
-    margin: 0 0 13px;
-  }
-
-  .tma-news-card p {
-    color: #dce6f5;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0 0 18px;
-  }
-
-  .tma-news-card details {
-    margin-top: auto;
-    border-top: 1px solid #263c55;
-    padding-top: 15px;
-  }
-
-  .tma-news-card summary {
-    color: #ffd700;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-    list-style-position: inside;
-  }
-
-  .tma-news-card details p {
-    margin: 14px 0 0;
-  }
-
-  .tma-news-note {
-    margin-top: 35px;
-    padding: 20px;
-    border-left: 4px solid #ffd700;
-    border-radius: 8px;
-    background: rgba(7, 20, 38, .7);
-    color: #e2edff;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .tma-news-footer {
-    margin-top: 38px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 215, 0, .5);
-    text-align: center;
-    color: #ffd700;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
-  }
-
-  @media (max-width: 850px) {
- 
-.tma-news-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 25px;
-    overflow-x: auto;
-    padding: 10px 5px 25px;
-    scroll-snap-type: x mandatory;
-    width: 100%;
-}
-
-.tma-news-grid .tma-news-card {
-    flex: 0 0 320px;
-    width: 320px;
-    scroll-snap-align: start;
-}
-
-@media (max-width: 850px) {
-    .tma-news-grid .tma-news-card {
-        flex: 0 0 300px;
-        width: 300px;
-    }
-}
-
-@media (max-width: 580px) {
-    .tma-news-grid .tma-news-card {
-        flex: 0 0 280px;
-        width: 280px;
-    }
-
+  <!-- NEWS AND UPDATES SECTION -->
+  <style>
     .tma-news {
-        padding: 55px 16px;
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      color: #fff;
+      padding: 75px 20px;
+      font-family: Arial, sans-serif;
     }
-}
 
+    .tma-news * {
+      box-sizing: border-box;
+    }
+
+    .tma-news-container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .tma-news-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .tma-news-label {
+      color: #ffd700;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .tma-news h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin: 15px 0;
+      color: #fff;
+    }
+
+    .tma-news-intro {
+      max-width: 700px;
+      margin: auto;
+      color: #e2edff;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .tma-news-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 25px;
+      overflow-x: auto;
+      padding: 10px 5px 25px;
+      scroll-snap-type: x mandatory;
+    }
 
     .tma-news-card {
-        flex: 0 0 280px;
+      flex: 0 0 320px;
+      scroll-snap-align: start;
     }
 
-    .tma-news {
-        padding: 55px 16px;
+    .tma-news-card {
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, .65);
+      border-radius: 17px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+      transition: transform .3s ease, box-shadow .3s ease;
     }
-}
+
+    .tma-news-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .35);
+    }
+
+    .tma-news-banner {
+      min-height: 145px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #102b50, #164b7a);
+      border-bottom: 1px solid rgba(255, 215, 0, .35);
+      font-size: 52px;
+    }
+
+    .tma-news-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tma-news-tag {
+      color: #ffd700;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .tma-news-card h3 {
+      color: #ffd700;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0 0 13px;
+    }
+
+    .tma-news-card p {
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 0 18px;
+    }
+
+    .tma-news-card details {
+      margin-top: auto;
+      border-top: 1px solid #263c55;
+      padding-top: 15px;
+    }
+
+    .tma-news-card summary {
+      color: #ffd700;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      list-style-position: inside;
+    }
+
+    .tma-news-card details p {
+      margin: 14px 0 0;
+    }
+
+    .tma-news-note {
+      margin-top: 35px;
+      padding: 20px;
+      border-left: 4px solid #ffd700;
+      border-radius: 8px;
+      background: rgba(7, 20, 38, .7);
+      color: #e2edff;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .tma-news-footer {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 215, 0, .5);
+      text-align: center;
+      color: #ffd700;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 850px) {
+
+      .tma-news-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 10px 5px 25px;
+        scroll-snap-type: x mandatory;
+        width: 100%;
+      }
+
+      .tma-news-grid .tma-news-card {
+        flex: 0 0 320px;
+        width: 320px;
+        scroll-snap-align: start;
+      }
+
+      @media (max-width: 850px) {
+        .tma-news-grid .tma-news-card {
+          flex: 0 0 300px;
+          width: 300px;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .tma-news-grid .tma-news-card {
+          flex: 0 0 280px;
+          width: 280px;
+        }
+
+        .tma-news {
+          padding: 55px 16px;
+        }
+      }
+
+
+      .tma-news-card {
+        flex: 0 0 280px;
+      }
+
+      .tma-news {
+        padding: 55px 16px;
+      }
+    }
 
     .tma-news {
       padding: 55px 16px;
     }
-  
-/* FINAL HORIZONTAL NEWS LAYOUT */
-.tma-news-grid {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    gap: 25px;
-}
 
-.tma-news-grid .tma-news-card {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    flex: 0 0 750px !important;
-    width: 750px !important;
-    min-height: 230px;
-}
+    /* FINAL HORIZONTAL NEWS LAYOUT */
+    .tma-news-grid {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      gap: 25px;
+    }
 
-.tma-news-grid .tma-news-banner {
-    flex: 0 0 150px !important;
-    min-height: 230px;
-    border-right: 1px solid #b8860b;
-    border-bottom: none;
-}
-
-.tma-news-grid .tma-news-content {
-    flex: 1 !important;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-@media (max-width: 580px) {
     .tma-news-grid .tma-news-card {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      flex: 0 0 750px !important;
+      width: 750px !important;
+      min-height: 230px;
+    }
+
+    .tma-news-grid .tma-news-banner {
+      flex: 0 0 150px !important;
+      min-height: 230px;
+      border-right: 1px solid #b8860b;
+      border-bottom: none;
+    }
+
+    .tma-news-grid .tma-news-content {
+      flex: 1 !important;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 580px) {
+      .tma-news-grid .tma-news-card {
         flex-basis: 600px !important;
         width: 600px !important;
+      }
     }
-}
+  </style>
 
-</style>
+  <section class="tma-news" id="news-updates">
+    <div class="tma-news-container">
 
-<section class="tma-news" id="news-updates">
-  <div class="tma-news-container">
+      <div class="tma-news-header">
+        <span class="tma-news-label">
+          THE LATEST • OUR ACTIVITIES • OUR FUTURE
+        </span>
 
-    <div class="tma-news-header">
-      <span class="tma-news-label">
-        THE LATEST • OUR ACTIVITIES • OUR FUTURE
-      </span>
+        <h2>NEWS &amp; UPDATES</h2>
 
-      <h2>NEWS &amp; UPDATES</h2>
+        <p class="tma-news-intro">
+          Stay connected with THE THREE MEN ARMY.
+          Explore our learning journey, brotherhood activities,
+          ICT projects, achievements, and plans for the future.
+        </p>
+      </div>
+      <div class="tma-news-grid" id="publicNewsGrid">
 
-      <p class="tma-news-intro">
-        Stay connected with THE THREE MEN ARMY.
-        Explore our learning journey, brotherhood activities,
-        ICT projects, achievements, and plans for the future.
-      </p>
+        <p style="color: white; text-align: center; grid-column: 1 / -1;">
+          Loading latest news...
+        </p>
+
+      </div>
+      <div class="tma-news-note">
+        <strong>STAY CONNECTED:</strong>
+        Visit this section for updates from our brotherhood.
+        As new activities happen, replace these sample posts
+        with genuine announcements and achievements.
+      </div>
+
+      <div class="tma-news-footer">
+        THREE MEN ARMY — EVERY STEP TELLS OUR STORY.
+      </div>
+
     </div>
-<div class="tma-news-grid" id="publicNewsGrid">
-
-  <p style="color: white; text-align: center; grid-column: 1 / -1;">
-    Loading latest news...
-  </p>
-
-</div>
-    <div class="tma-news-note">
-      <strong>STAY CONNECTED:</strong>
-      Visit this section for updates from our brotherhood.
-      As new activities happen, replace these sample posts
-      with genuine announcements and achievements.
-    </div>
-
-    <div class="tma-news-footer">
-      THREE MEN ARMY — EVERY STEP TELLS OUR STORY.
-    </div>
-
-  </div>
-</section>
-<!-- END NEWS AND UPDATES -->
+  </section>
+  <!-- END NEWS AND UPDATES -->
 
 
 
@@ -2662,11 +2956,9 @@ color: #ffffff;
       min-height: 100vh;
       padding: 65px 5%;
       background:
-        radial-gradient(
-          ellipse at top left,
+        radial-gradient(ellipse at top left,
           rgba(45, 119, 184, 0.22),
-          transparent 45%
-        ),
+          transparent 45%),
         #061321;
     }
 
@@ -2818,7 +3110,7 @@ color: #ffffff;
       flex-shrink: 0;
       border: 1px solid #7e6a36;
       border-radius: 13px;
-            background: rgba(242, 204, 103, 0.1);
+      background: rgba(242, 204, 103, 0.1);
       font-size: 23px;
     }
 
@@ -2965,6 +3257,7 @@ color: #ffffff;
     }
 
     @media (max-width: 380px) {
+
       .welcome-panel,
       .login-panel {
         padding: 20px 16px;
@@ -3046,41 +3339,36 @@ color: #ffffff;
         </div>
 
         <p class="login-intro">
-       Access the secure Three Men Army partner portal using your approved account.
+          Access the secure Three Men Army partner portal using your approved account.
         </p>
 
         <div class="status-note">
           <span aria-hidden="true">ⓘ</span>
           <div>
-         <strong>Secure Partner Access</strong>
-Sign in using your approved partner email address
-and password. New accounts require administrator approval.
+            <strong>Secure Partner Access</strong>
+            Sign in using your approved partner email address
+            and password. New accounts require administrator approval.
           </div>
         </div>
 
         <form class="login-form" id="partnerLoginForm">
 
           <label for="partnerEmail">Email address</label>
-          <input type="email" id="partnerEmail" name="email" placeholder="you@example.com" autocomplete="off" required="">
+          <input type="email" id="partnerEmail" name="email" placeholder="you@example.com" autocomplete="off"
+            required="">
 
-         
-<label for="partnerPassword">Password</label>
 
-<input
-    type="password"
-    id="partnerPassword"
-    name="password"
-    placeholder="Enter your password"
-    autocomplete="current-password"
-    required
->
+          <label for="partnerPassword">Password</label>
 
-<!-- FORGOT PASSWORD -->
-<div class="forgot-password">
-    <a href="#" id="forgotPasswordLink">
-        Forgot Password?
-    </a>
-</div>
+          <input type="password" id="partnerPassword" name="password" placeholder="Enter your password"
+            autocomplete="current-password" required>
+
+          <!-- FORGOT PASSWORD -->
+          <div class="forgot-password">
+            <a href="#" id="forgotPasswordLink">
+              Forgot Password?
+            </a>
+          </div>
 
           <button class="login-button" type="submit">
             Sign In →
@@ -3089,72 +3377,68 @@ and password. New accounts require administrator approval.
           <div class="form-message" id="loginMessage" role="status" aria-live="polite"></div>
 
         </form>
-        
-<!-- CREATE PARTNER ACCOUNT -->
-<div class="register-section">
 
-    <h3>New Partner?</h3>
-    <p>Create an account and submit your partner application.</p>
+        <!-- CREATE PARTNER ACCOUNT -->
+        <div class="register-section">
 
-<form id="partnerRegisterForm" style="display: block !important; width: 100%;">
+          <h3>New Partner?</h3>
+          <p>Create an account and submit your partner application.</p>
 
-    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
-        <label for="registerFullName">Full Name</label>
-        <input type="text" id="registerFullName" name="full_name"
-            placeholder="Enter your full name" required
-            style="display: block !important; width: 100%; box-sizing: border-box;">
-    </div>
+          <form id="partnerRegisterForm" style="display: block !important; width: 100%;">
 
-    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
-        <label for="registerEmail">Email Address</label>
-        <input type="email" id="registerEmail" name="email"
-            placeholder="you@example.com" required
-            style="display: block !important; width: 100%; box-sizing: border-box;">
-    </div>
+            <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+              <label for="registerFullName">Full Name</label>
+              <input type="text" id="registerFullName" name="full_name" placeholder="Enter your full name" required
+                style="display: block !important; width: 100%; box-sizing: border-box;">
+            </div>
 
-    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
-        <label for="registerPhone">Phone Number</label>
-        <input type="tel" id="registerPhone" name="phone"
-            placeholder="Enter your phone number" required
-            style="display: block !important; width: 100%; box-sizing: border-box;">
-    </div>
+            <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+              <label for="registerEmail">Email Address</label>
+              <input type="email" id="registerEmail" name="email" placeholder="you@example.com" required
+                style="display: block !important; width: 100%; box-sizing: border-box;">
+            </div>
 
-    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
-        <label for="registerInstitution">Institution</label>
-        <input type="text" id="registerInstitution" name="institution"
-            placeholder="Enter your institution" required
-            style="display: block !important; width: 100%; box-sizing: border-box;">
-    </div>
+            <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+              <label for="registerPhone">Phone Number</label>
+              <input type="tel" id="registerPhone" name="phone" placeholder="Enter your phone number" required
+                style="display: block !important; width: 100%; box-sizing: border-box;">
+            </div>
 
-    <div style="display: block !important; width: 100%; margin-bottom: 15px;">
-        <label for="registerPassword">Create Password</label>
-        <input type="password" id="registerPassword" name="password"
-            minlength="8" placeholder="Create a password" required
-            style="display: block !important; width: 100%; box-sizing: border-box;">
-    </div>
+            <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+              <label for="registerInstitution">Institution</label>
+              <input type="text" id="registerInstitution" name="institution" placeholder="Enter your institution"
+                required style="display: block !important; width: 100%; box-sizing: border-box;">
+            </div>
 
-    <button type="submit" class="login-button" style="width: 100%;">
-        Create Partner Account →
-    </button>
+            <div style="display: block !important; width: 100%; margin-bottom: 15px;">
+              <label for="registerPassword">Create Password</label>
+              <input type="password" id="registerPassword" name="password" minlength="8" placeholder="Create a password"
+                required style="display: block !important; width: 100%; box-sizing: border-box;">
+            </div>
 
-    <div id="registerMessage" class="form-message"
-        role="status" aria-live="polite"></div>
-  
-</form>
+            <button type="submit" class="login-button" style="width: 100%;">
+              Create Partner Account →
+            </button>
+
+            <div id="registerMessage" class="form-message" role="status" aria-live="polite"></div>
+
+          </form>
 
 
-</div>
+        </div>
 
-        <a class="whatsapp-button" href="https://wa.me/254742535297?text=Hello%20Three%20Men%20Army%2C%20I%20would%20like%20to%20request%20partner%20access." target="_blank" rel="noopener noreferrer">
+        <a class="whatsapp-button"
+          href="https://wa.me/254742535297?text=Hello%20Three%20Men%20Army%2C%20I%20would%20like%20to%20request%20partner%20access."
+          target="_blank" rel="noopener noreferrer">
           Request Partner Access on WhatsApp
         </a>
 
-     <p class="security-note">
-    Your account is protected by secure authentication.
-    Partner access is granted only to approved accounts.
-</p>
+        <p class="security-note">
+          Your account is protected by secure authentication.
+          Partner access is granted only to approved accounts.
+        </p>
 
-         </div> <!-- closes login-panel -->
+      </div> <!-- closes login-panel -->
 
     </div> <!-- closes partner-layout -->
 
@@ -3162,714 +3446,716 @@ and password. New accounts require administrator approval.
       © 2026 THE THREE MEN ARMY. All rights reserved.
     </footer>
 
-</section> <!-- closes partner-access -->
+  </section> <!-- closes partner-access -->
 
 
-<!-- =====================================
+  <!-- =====================================
      MISSION, VISION AND GOALS
 ===================================== -->
 
-<style>
-.mvg-section {
-    background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-    color: #ffffff;
-    padding: 75px 20px;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-
-.mvg-container {
-    width: 100%;
-    max-width: 1400px;
-    margin: auto;
-}
-
-.mvg-label {
-    color: #ffd700;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-.mvg-section h2 {
-    font-size: clamp(28px, 5vw, 44px);
-    margin: 15px 0;
-    color: #ffffff;
-}
-
-.mvg-intro {
-    max-width: 720px;
-    margin: 0 auto 40px;
-    color: #e2edff;
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-/* THREE HORIZONTAL CARDS */
-.mvg-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    width: 100%;
-    align-items: stretch;
-    text-align: left;
-}
-
-.mvg-card {
-    background: #071426;
-    border: 1px solid rgba(255, 215, 0, 0.65);
-    border-radius: 18px;
-    padding: 30px 25px;
-    box-sizing: border-box;
-    min-width: 0;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-    transition: transform 0.3s ease;
-}
-
-.mvg-card:hover {
-    transform: translateY(-8px);
-}
-
-.mvg-number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    background: #ffd700;
-    color: #071426;
-    border-radius: 14px;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-.mvg-card h3 {
-    color: #ffd700;
-    font-size: 22px;
-    margin: 0 0 15px;
-}
-
-.mvg-card p,
-.mvg-goals {
-    color: #dce6f5;
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-.mvg-card p {
-    margin: 0;
-}
-
-.mvg-goals {
-    padding-left: 20px;
-    margin: 0;
-}
-
-.mvg-goals li {
-    margin-bottom: 10px;
-    padding-left: 4px;
-}
-
-.mvg-motto {
-    margin-top: 38px;
-    padding: 20px;
-    border-top: 1px solid rgba(255, 215, 0, 0.6);
-    color: #ffd700;
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-/* TABLETS AND MOBILE */
-@media (max-width: 850px) {
-    .mvg-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+  <style>
+    .mvg-section {
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      color: #ffffff;
+      padding: 75px 20px;
+      font-family: Arial, sans-serif;
+      text-align: center;
     }
-}
 
-@media (max-width: 600px) {
+    .mvg-container {
+      width: 100%;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .mvg-label {
+      color: #ffd700;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .mvg-section h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      margin: 15px 0;
+      color: #ffffff;
+    }
+
+    .mvg-intro {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      color: #e2edff;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    /* THREE HORIZONTAL CARDS */
     .mvg-grid {
-        grid-template-columns: 1fr;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      width: 100%;
+      align-items: stretch;
+      text-align: left;
     }
 
     .mvg-card {
-        padding: 25px 22px;
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, 0.65);
+      border-radius: 18px;
+      padding: 30px 25px;
+      box-sizing: border-box;
+      min-width: 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s ease;
     }
-}
-</style>
 
-<section class="mvg-section" id="mission-vision-goals">
+    .mvg-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .mvg-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: #ffd700;
+      color: #071426;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .mvg-card h3 {
+      color: #ffd700;
+      font-size: 22px;
+      margin: 0 0 15px;
+    }
+
+    .mvg-card p,
+    .mvg-goals {
+      color: #dce6f5;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .mvg-card p {
+      margin: 0;
+    }
+
+    .mvg-goals {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .mvg-goals li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .mvg-motto {
+      margin-top: 38px;
+      padding: 20px;
+      border-top: 1px solid rgba(255, 215, 0, 0.6);
+      color: #ffd700;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    /* TABLETS AND MOBILE */
+    @media (max-width: 850px) {
+      .mvg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mvg-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mvg-card {
+        padding: 25px 22px;
+      }
+    }
+  </style>
+
+  <section class="mvg-section" id="mission-vision-goals">
 
     <div class="mvg-container">
 
-        <span class="mvg-label">
-            OUR PURPOSE • OUR FUTURE
-        </span>
+      <span class="mvg-label">
+        OUR PURPOSE • OUR FUTURE
+      </span>
 
-        <h2>MISSION, VISION &amp; GOALS</h2>
+      <h2>MISSION, VISION &amp; GOALS</h2>
 
-        <p class="mvg-intro">
-            Three Men. One Vision. One Brotherhood.
-        </p>
+      <p class="mvg-intro">
+        Three Men. One Vision. One Brotherhood.
+      </p>
 
-        <div class="mvg-grid">
+      <div class="mvg-grid">
 
-            <!-- OUR MISSION -->
-            <article class="mvg-card">
+        <!-- OUR MISSION -->
+        <article class="mvg-card">
 
-                <div class="mvg-number">01</div>
+          <div class="mvg-number">01</div>
 
-                <h3>OUR MISSION</h3>
+          <h3>OUR MISSION</h3>
 
-                <p>
-                    To build a strong and supportive brotherhood founded
-                    on unity, trust, respect, and responsibility. Through
-                    our ICT studies and shared experiences, we aim to
-                    develop our knowledge, strengthen our skills, support
-                    one another, and work together toward meaningful goals.
-                </p>
+          <p>
+            To build a strong and supportive brotherhood founded
+            on unity, trust, respect, and responsibility. Through
+            our ICT studies and shared experiences, we aim to
+            develop our knowledge, strengthen our skills, support
+            one another, and work together toward meaningful goals.
+          </p>
 
-            </article>
+        </article>
 
-            <!-- OUR VISION -->
-            <article class="mvg-card">
+        <!-- OUR VISION -->
+        <article class="mvg-card">
 
-                <div class="mvg-number">02</div>
+          <div class="mvg-number">02</div>
 
-                <h3>OUR VISION</h3>
+          <h3>OUR VISION</h3>
 
-                <p>
-                    To become a united, disciplined, and forward-thinking
-                    brotherhood that grows in knowledge, technology,
-                    leadership, and personal development. We aspire to
-                    make a positive impact through our skills, our actions,
-                    and the strong bond that connects us.
-                </p>
+          <p>
+            To become a united, disciplined, and forward-thinking
+            brotherhood that grows in knowledge, technology,
+            leadership, and personal development. We aspire to
+            make a positive impact through our skills, our actions,
+            and the strong bond that connects us.
+          </p>
 
-            </article>
+        </article>
 
-            <!-- OUR GOALS -->
-            <article class="mvg-card">
+        <!-- OUR GOALS -->
+        <article class="mvg-card">
 
-                <div class="mvg-number">03</div>
+          <div class="mvg-number">03</div>
 
-                <h3>OUR GOALS</h3>
+          <h3>OUR GOALS</h3>
 
-                <ul class="mvg-goals">
-                    <li>Excel in our ICT studies and practical projects.</li>
-                    <li>Improve our programming and web development skills.</li>
-                    <li>Practise consistency, punctuality, and discipline.</li>
-                    <li>Support each other through challenges and opportunities.</li>
-                    <li>Build meaningful projects and celebrate our progress.</li>
-                    <li>Create a legacy based on unity, growth, and purpose.</li>
-                </ul>
+          <ul class="mvg-goals">
+            <li>Excel in our ICT studies and practical projects.</li>
+            <li>Improve our programming and web development skills.</li>
+            <li>Practise consistency, punctuality, and discipline.</li>
+            <li>Support each other through challenges and opportunities.</li>
+            <li>Build meaningful projects and celebrate our progress.</li>
+            <li>Create a legacy based on unity, growth, and purpose.</li>
+          </ul>
 
-            </article>
+        </article>
 
-        </div>
+      </div>
 
-        <div class="mvg-motto">
-            ONE BROTHERHOOD. ONE DESTINY.
-        </div>
+      <div class="mvg-motto">
+        ONE BROTHERHOOD. ONE DESTINY.
+      </div>
 
     </div>
 
-</section>
+  </section>
 
-<!-- END MISSION, VISION AND GOALS -->
+  <!-- END MISSION, VISION AND GOALS -->
 
 
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') window.location.reload();
-				else if (msg.data == 'refreshcss') window.location.reload();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script><style>
-  .tma-faq {
-    background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
-    color: #fff;
-    padding: 80px 20px;
-    font-family: Arial, sans-serif;
-  }
+  <!-- Code injected by live-server -->
+  <script>
+    // <![CDATA[  <-- For SVG support
+    if ('WebSocket' in window) {
+      (function () {
+        function refreshCSS() {
+          var sheets = [].slice.call(document.getElementsByTagName("link"));
+          var head = document.getElementsByTagName("head")[0];
+          for (var i = 0; i < sheets.length; ++i) {
+            var elem = sheets[i];
+            var parent = elem.parentElement || head;
+            parent.removeChild(elem);
+            var rel = elem.rel;
+            if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+              var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+              elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+            }
+            parent.appendChild(elem);
+          }
+        }
+        var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+        var address = protocol + window.location.host + window.location.pathname + '/ws';
+        var socket = new WebSocket(address);
+        socket.onmessage = function (msg) {
+          if (msg.data == 'reload') window.location.reload();
+          else if (msg.data == 'refreshcss') window.location.reload();
+          else if (msg.data == 'refreshcss') window.location.reload();
+        };
+        if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+          console.log('Live reload enabled.');
+          sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+        }
+      })();
+    }
+    else {
+      console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+    }
+    // ]]>
+  </script>
+  <style>
+    .tma-faq {
+      background: linear-gradient(135deg, #061a40, #0756a5, #0b79bd);
+      color: #fff;
+      padding: 80px 20px;
+      font-family: Arial, sans-serif;
+    }
 
-  .tma-faq * {
-    box-sizing: border-box;
-  }
+    .tma-faq * {
+      box-sizing: border-box;
+    }
 
-  .tma-faq-container {
-    max-width: 1150px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 55px;
-    align-items: start;
-  }
-
-  .tma-faq-intro {
-    position: sticky;
-    top: 30px;
-  }
-
-  .tma-faq-label {
-    color: #ffd700;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-  }
-
-  .tma-faq h2 {
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.15;
-    margin: 18px 0;
-    color: #fff;
-  }
-
-  .tma-faq-intro > p {
-    color: #dce9ff;
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-  .tma-faq-highlight {
-    margin-top: 28px;
-    padding: 22px;
-    background: #071426;
-    border-left: 4px solid #ffd700;
-    border-radius: 10px;
-  }
-
-  .tma-faq-highlight strong {
-    color: #ffd700;
-    display: block;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-  }
-
-  .tma-faq-highlight p {
-    color: #dce9ff;
-    font-size: 14px;
-    line-height: 1.8;
-    margin: 0;
-  }
-
-  .tma-faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-  }
-
-  .tma-faq-item {
-    background: #071426;
-    border: 1px solid rgba(255, 215, 0, 0.4);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: border-color 0.25s ease;
-  }
-
-  .tma-faq-item[open] {
-    border-color: #ffd700;
-  }
-
-  .tma-faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    color: #fff;
-    font-size: 15px;
-    font-weight: bold;
-    line-height: 1.6;
-  }
-
-  .tma-faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .tma-faq-number {
-    color: #ffd700;
-    margin-right: 10px;
-    font-size: 12px;
-    letter-spacing: 1px;
-  }
-
-  .tma-faq-plus {
-    flex-shrink: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #ffd700;
-    color: #071426;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    font-weight: normal;
-    transition: transform 0.25s ease;
-  }
-
-  .tma-faq-item[open] .tma-faq-plus {
-    transform: rotate(45deg);
-  }
-
-  .tma-faq-answer {
-    padding: 0 22px 22px;
-    color: #dce6f5;
-    font-size: 14px;
-    line-height: 1.9;
-  }
-
-  .tma-faq-bottom {
-    margin-top: 35px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255, 215, 0, 0.5);
-    text-align: center;
-    color: #ffd700;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
-  }
-
-  @media (max-width: 800px) {
     .tma-faq-container {
-      grid-template-columns: 1fr;
-      gap: 35px;
+      max-width: 1150px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 55px;
+      align-items: start;
     }
 
     .tma-faq-intro {
-      position: static;
+      position: sticky;
+      top: 30px;
     }
-  }
 
-  @media (max-width: 500px) {
-    .tma-faq {
-      padding: 55px 15px;
+    .tma-faq-label {
+      color: #ffd700;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .tma-faq h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.15;
+      margin: 18px 0;
+      color: #fff;
+    }
+
+    .tma-faq-intro>p {
+      color: #dce9ff;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .tma-faq-highlight {
+      margin-top: 28px;
+      padding: 22px;
+      background: #071426;
+      border-left: 4px solid #ffd700;
+      border-radius: 10px;
+    }
+
+    .tma-faq-highlight strong {
+      color: #ffd700;
+      display: block;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .tma-faq-highlight p {
+      color: #dce9ff;
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .tma-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tma-faq-item {
+      background: #071426;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .tma-faq-item[open] {
+      border-color: #ffd700;
     }
 
     .tma-faq-item summary {
-      padding: 18px;
-      font-size: 14px;
+      list-style: none;
+      cursor: pointer;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+
+    .tma-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tma-faq-number {
+      color: #ffd700;
+      margin-right: 10px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .tma-faq-plus {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffd700;
+      color: #071426;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: normal;
+      transition: transform 0.25s ease;
+    }
+
+    .tma-faq-item[open] .tma-faq-plus {
+      transform: rotate(45deg);
     }
 
     .tma-faq-answer {
-      padding: 0 18px 18px;
+      padding: 0 22px 22px;
+      color: #dce6f5;
+      font-size: 14px;
+      line-height: 1.9;
     }
-  }
-  /* THREE MEN ARMY FAQ - DESIGN ENHANCEMENTS */
 
-.tma-faq-item {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
-    transition: transform 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
-}
+    .tma-faq-bottom {
+      margin-top: 35px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 215, 0, 0.5);
+      text-align: center;
+      color: #ffd700;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
 
-.tma-faq-item:hover {
-    transform: translateY(-3px);
-    border-color: #ffd700;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-}
+    @media (max-width: 800px) {
+      .tma-faq-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
 
-.tma-faq-item summary {
-    position: relative;
-    transition: color 0.3s ease;
-}
+      .tma-faq-intro {
+        position: static;
+      }
+    }
 
-.tma-faq-item summary:hover {
-    color: #ffd700;
-}
+    @media (max-width: 500px) {
+      .tma-faq {
+        padding: 55px 15px;
+      }
 
-.tma-faq-item[open] summary {
-    color: #ffd700;
-}
+      .tma-faq-item summary {
+        padding: 18px;
+        font-size: 14px;
+      }
 
-.tma-faq-plus {
-    transition: transform 0.3s ease,
-                background 0.3s ease;
-}
+      .tma-faq-answer {
+        padding: 0 18px 18px;
+      }
+    }
 
-.tma-faq-item[open] .tma-faq-plus {
-    background: #ffffff;
-    color: #071426;
-    transform: rotate(45deg);
-}
+    /* THREE MEN ARMY FAQ - DESIGN ENHANCEMENTS */
 
-.tma-faq-answer {
-    animation: faqReveal 0.35s ease;
-}
+    .tma-faq-item {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
 
-@keyframes faqReveal {
-    from {
+    .tma-faq-item:hover {
+      transform: translateY(-3px);
+      border-color: #ffd700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .tma-faq-item summary {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .tma-faq-item summary:hover {
+      color: #ffd700;
+    }
+
+    .tma-faq-item[open] summary {
+      color: #ffd700;
+    }
+
+    .tma-faq-plus {
+      transition: transform 0.3s ease,
+        background 0.3s ease;
+    }
+
+    .tma-faq-item[open] .tma-faq-plus {
+      background: #ffffff;
+      color: #071426;
+      transform: rotate(45deg);
+    }
+
+    .tma-faq-answer {
+      animation: faqReveal 0.35s ease;
+    }
+
+    @keyframes faqReveal {
+      from {
         opacity: 0;
         transform: translateY(-8px);
-    }
-    to {
+      }
+
+      to {
         opacity: 1;
         transform: translateY(0);
+      }
     }
-}
 
-.tma-faq-highlight {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
+    .tma-faq-highlight {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
 
-.tma-faq-bottom {
-    letter-spacing: 3px;
-    text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
-}
+    .tma-faq-bottom {
+      letter-spacing: 3px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    }
 
-/* =====================================
+    /* =====================================
    PARTNER PASSWORD SECTION
 ===================================== */
 
-.partner-password-section {
-    width: 100%;
-    display: block;
-}
+    .partner-password-section {
+      width: 100%;
+      display: block;
+    }
 
-.partner-password-section label {
-    display: block;
-    margin-bottom: 8px;
-}
+    .partner-password-section label {
+      display: block;
+      margin-bottom: 8px;
+    }
 
-.partner-password-section input {
-    width: 100%;
-    box-sizing: border-box;
-}
+    .partner-password-section input {
+      width: 100%;
+      box-sizing: border-box;
+    }
 
 
-/* =====================================
+    /* =====================================
    FORGOT PASSWORD - FINAL STYLING
 ===================================== */
 
-.partner-password-section .forgot-password {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
+    .partner-password-section .forgot-password {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: center !important;
+      align-items: center !important;
 
-    width: 100% !important;
-    margin: 30px auto 20px auto !important;
-    padding: 5px 0 !important;
+      width: 100% !important;
+      margin: 30px auto 20px auto !important;
+      padding: 5px 0 !important;
 
-    text-align: center !important;
-    float: none !important;
-    clear: both !important;
-}
+      text-align: center !important;
+      float: none !important;
+      clear: both !important;
+    }
 
-.partner-password-section .forgot-password a,
-.partner-password-section .forgot-password a:link,
-.partner-password-section .forgot-password a:visited {
-    display: inline-block !important;
+    .partner-password-section .forgot-password a,
+    .partner-password-section .forgot-password a:link,
+    .partner-password-section .forgot-password a:visited {
+      display: inline-block !important;
 
-    color: #D4AF37 !important;
-    background: transparent !important;
+      color: #D4AF37 !important;
+      background: transparent !important;
 
-    font-size: 14px !important;
-    font-weight: 700 !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
 
-    text-align: center !important;
-    text-decoration: none !important;
+      text-align: center !important;
+      text-decoration: none !important;
 
-    padding: 9px 20px !important;
-    margin: 0 auto !important;
+      padding: 9px 20px !important;
+      margin: 0 auto !important;
 
-    float: none !important;
-    border: none !important;
-    border-radius: 6px !important;
+      float: none !important;
+      border: none !important;
+      border-radius: 6px !important;
 
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
 
-.partner-password-section .forgot-password a:hover {
-    color: #FFD700 !important;
-    text-decoration: underline !important;
-}
+    .partner-password-section .forgot-password a:hover {
+      color: #FFD700 !important;
+      text-decoration: underline !important;
+    }
+  </style>
 
-</style>
+  <section class="tma-faq" id="faq">
+    <div class="tma-faq-container">
 
-<section class="tma-faq" id="faq">
-  <div class="tma-faq-container">
+      <!-- LEFT INTRODUCTION -->
+      <div class="tma-faq-intro">
+        <span class="tma-faq-label">
+          GOT QUESTIONS? WE HAVE ANSWERS.
+        </span>
 
-    <!-- LEFT INTRODUCTION -->
-    <div class="tma-faq-intro">
-      <span class="tma-faq-label">
-        GOT QUESTIONS? WE HAVE ANSWERS.
-      </span>
+        <h2>
+          FREQUENTLY<br>
+          ASKED QUESTIONS
+        </h2>
 
-      <h2>
-        FREQUENTLY<br>
-        ASKED QUESTIONS
-      </h2>
-
-      <p>
-        Discover more about THE THREE MEN ARMY, our story,
-        our values, our ICT journey, and the purpose behind
-        our brotherhood.
-      </p>
-
-      <div class="tma-faq-highlight">
-        <strong>THREE MEN. ONE VISION.</strong>
         <p>
-          A brotherhood built on friendship, unity, loyalty,
-          discipline, learning, and a shared determination
-          to grow together.
+          Discover more about THE THREE MEN ARMY, our story,
+          our values, our ICT journey, and the purpose behind
+          our brotherhood.
         </p>
+
+        <div class="tma-faq-highlight">
+          <strong>THREE MEN. ONE VISION.</strong>
+          <p>
+            A brotherhood built on friendship, unity, loyalty,
+            discipline, learning, and a shared determination
+            to grow together.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT FAQ QUESTIONS -->
+      <div class="tma-faq-list">
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">01</span> What is THE THREE MEN ARMY?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            THE THREE MEN ARMY is a brotherhood founded on
+            friendship, unity, loyalty, discipline, and shared
+            ambitions. Our website tells our story, showcases
+            our interests and projects, and celebrates our journey.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">02</span> How did the brotherhood begin?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            Our story began at JOOUST, where the three members
+            met while studying Information, Communication and
+            Technology. Friendship grew into a close bond built
+            on shared experiences, support, and common goals.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">03</span> What does our motto mean?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            <strong>Strength, Unity, Purpose</strong> represents
+            our commitment to standing together, supporting
+            one another, and working towards meaningful goals.
+            Our motto reminds us that we can learn and grow
+            stronger through teamwork.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">04</span> Who are the three members?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            The brotherhood features Benjamin Musembi, James
+            Kaviu, and Jackson Mutinda. Each member has a
+            unique background, interests, and ambitions, while
+            sharing the values that bring the team together.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">05</span> What do we study?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            Our shared academic journey is in Information,
+            Communication and Technology. This field includes
+            areas such as computing, networking, programming,
+            information systems, and web development.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">06</span> What values guide our brotherhood?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            Our core values include unity, loyalty, discipline,
+            consistency, punctuality, responsibility, respect,
+            and excellence. These principles guide how we
+            support one another and pursue our goals.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">07</span> What can visitors find on this website?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            Visitors can explore our team profiles, brotherhood
+            values, lifetime journey, memories gallery, ICT
+            projects, mission and vision, and news and updates.
+          </div>
+        </details>
+
+        <details class="tma-faq-item">
+          <summary>
+            <span><span class="tma-faq-number">08</span> What are our future ambitions?</span>
+            <span class="tma-faq-plus">+</span>
+          </summary>
+          <div class="tma-faq-answer">
+            We aim to strengthen our friendship, improve our
+            ICT knowledge and practical skills, complete useful
+            projects, celebrate our progress, and build a lasting
+            legacy founded on strength, unity, and purpose.
+          </div>
+        </details>
+
       </div>
     </div>
 
-    <!-- RIGHT FAQ QUESTIONS -->
-    <div class="tma-faq-list">
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">01</span> What is THE THREE MEN ARMY?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          THE THREE MEN ARMY is a brotherhood founded on
-          friendship, unity, loyalty, discipline, and shared
-          ambitions. Our website tells our story, showcases
-          our interests and projects, and celebrates our journey.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">02</span> How did the brotherhood begin?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          Our story began at JOOUST, where the three members
-          met while studying Information, Communication and
-          Technology. Friendship grew into a close bond built
-          on shared experiences, support, and common goals.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">03</span> What does our motto mean?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          <strong>Strength, Unity, Purpose</strong> represents
-          our commitment to standing together, supporting
-          one another, and working towards meaningful goals.
-          Our motto reminds us that we can learn and grow
-          stronger through teamwork.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">04</span> Who are the three members?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          The brotherhood features Benjamin Musembi, James
-          Kaviu, and Jackson Mutinda. Each member has a
-          unique background, interests, and ambitions, while
-          sharing the values that bring the team together.
-        </div>
-              </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">05</span> What do we study?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          Our shared academic journey is in Information,
-          Communication and Technology. This field includes
-          areas such as computing, networking, programming,
-          information systems, and web development.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">06</span> What values guide our brotherhood?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          Our core values include unity, loyalty, discipline,
-          consistency, punctuality, responsibility, respect,
-          and excellence. These principles guide how we
-          support one another and pursue our goals.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">07</span> What can visitors find on this website?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          Visitors can explore our team profiles, brotherhood
-          values, lifetime journey, memories gallery, ICT
-          projects, mission and vision, and news and updates.
-        </div>
-      </details>
-
-      <details class="tma-faq-item">
-        <summary>
-          <span><span class="tma-faq-number">08</span> What are our future ambitions?</span>
-          <span class="tma-faq-plus">+</span>
-        </summary>
-        <div class="tma-faq-answer">
-          We aim to strengthen our friendship, improve our
-          ICT knowledge and practical skills, complete useful
-          projects, celebrate our progress, and build a lasting
-          legacy founded on strength, unity, and purpose.
-        </div>
-      </details>
-
+    <div class="tma-faq-bottom">
+      ONE BROTHERHOOD. ONE DESTINY.
     </div>
-  </div>
-
-  <div class="tma-faq-bottom">
-    ONE BROTHERHOOD. ONE DESTINY.
-  </div>
-</section>
-<!-- END THREE MEN ARMY FAQ -->
+  </section>
+  <!-- END THREE MEN ARMY FAQ -->
 
   <!-- CONTACT -->
   <section class="tma-contact" id="contact">
@@ -3886,7 +4172,7 @@ and password. New accounts require administrator approval.
   <!-- FOOTER -->
   <footer class="tma-footer">
     <p>
-    <span id="tma-year">2026</span>
+      <span id="tma-year">2026</span>
       THE THREE MEN ARMY.
       All rights reserved.
     </p>
@@ -3895,35 +4181,36 @@ and password. New accounts require administrator approval.
   </footer>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a class="tma-whatsapp" href="https://wa.me/254742535297" target="_blank" rel="noopener noreferrer" aria-label="Contact THE THREE MEN ARMY on WhatsApp">
+  <a class="tma-whatsapp" href="https://wa.me/254742535297" target="_blank" rel="noopener noreferrer"
+    aria-label="Contact THE THREE MEN ARMY on WhatsApp">
     WA
   </a>
-<script>
+  <script>
     // Automatically update the copyright year.
     document.getElementById("tma-year").textContent =
       new Date().getFullYear();
   </script>
-<!-- SUPABASE LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- SUPABASE CONFIGURATION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-config.js"></script>
-<script src="js/public-projects.js"></script>
-<script src="js/public-achievements.js"></script>
+  <!-- SUPABASE CONFIGURATION -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/public-projects.js"></script>
+  <script src="js/public-achievements.js"></script>
 
-<!-- PUBLIC EVENTS -->
-<script src="js/public-events.js"></script>
+  <!-- PUBLIC EVENTS -->
+  <script src="js/public-events.js"></script>
 
-<!-- WEBSITE ANALYTICS TRACKING -->
-<script src="js/website-analytics.js"></script>
+  <!-- WEBSITE ANALYTICS TRACKING -->
+  <script src="js/website-analytics.js"></script>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("feedbackForm");
-    if (!form) return;
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("feedbackForm");
+      if (!form) return;
 
-    form.addEventListener("submit", async (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const status = document.getElementById("feedbackStatus");
@@ -3933,123 +4220,159 @@ document.addEventListener("DOMContentLoaded", () => {
         status.textContent = "Submitting feedback...";
 
         try {
-            const { error } = await supabaseClient
-                .from("feedback")
-                .insert({
-                    name: document.getElementById("feedbackName").value.trim() || null,
-                    email: document.getElementById("feedbackEmail").value.trim() || null,
-                    category: document.getElementById("feedbackCategory").value,
-                    subject: document.getElementById("feedbackSubject").value.trim(),
-                    message: document.getElementById("feedbackMessage").value.trim()
-                });
+          const { error } = await supabaseClient
+            .from("feedback")
+            .insert({
+              name: document.getElementById("feedbackName").value.trim() || null,
+              email: document.getElementById("feedbackEmail").value.trim() || null,
+              category: document.getElementById("feedbackCategory").value,
+              subject: document.getElementById("feedbackSubject").value.trim(),
+              message: document.getElementById("feedbackMessage").value.trim()
+            });
 
-            if (error) throw error;
+          if (error) throw error;
 
-            status.textContent = "Thank you! Your feedback was submitted successfully.";
-            form.reset();
+          status.textContent = "Thank you! Your feedback was submitted successfully.";
+          form.reset();
 
         } catch (error) {
-            console.error("Feedback submission error:", error);
-            status.textContent = "Sorry, feedback could not be submitted. Please try again.";
+          console.error("Feedback submission error:", error);
+          status.textContent = "Sorry, feedback could not be submitted. Please try again.";
         } finally {
-            button.disabled = false;
+          button.disabled = false;
         }
+      });
     });
-});
-</script>
+  </script>
 
-<!-- PUBLIC NEWS -->
-<script src="js/public-news.js"></script>
-<script src="js/partner-auth.js"></script>
-<script src="js/public-memories.js"></script>
+  <!-- PUBLIC NEWS -->
+  <script src="js/public-news.js"></script>
+  <script src="js/partner-auth.js"></script>
+  <script src="js/public-memories.js"></script>
 
-<!-- FEEDBACK AND SUGGESTIONS FORM -->
-<section id="public-feedback" class="feedback-section">
+  <!-- FEEDBACK AND SUGGESTIONS FORM -->
+  <section id="public-feedback" class="feedback-section">
     <h2>Feedback & Suggestions</h2>
     <p>Share your ideas, suggestions or experience with Three Men Army.</p>
 
     <form id="feedbackForm">
-        <input type="text" id="feedbackName"
-            placeholder="Your name (optional)">
+      <input type="text" id="feedbackName" placeholder="Your name (optional)">
 
-        <input type="email" id="feedbackEmail"
-            placeholder="Your email (optional)">
+      <input type="email" id="feedbackEmail" placeholder="Your email (optional)">
 
-        <select id="feedbackCategory" required>
-            <option value="">Select feedback category</option>
-            <option value="Suggestion">Suggestion</option>
-            <option value="Complaint">Complaint</option>
-            <option value="Compliment">Compliment</option>
-            <option value="Other">Other</option>
-        </select>
+      <select id="feedbackCategory" required>
+        <option value="">Select feedback category</option>
+        <option value="Suggestion">Suggestion</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Compliment">Compliment</option>
+        <option value="Other">Other</option>
+      </select>
 
-        <input type="text" id="feedbackSubject"
-            placeholder="Subject" minlength="3" maxlength="150" required>
+      <input type="text" id="feedbackSubject" placeholder="Subject" minlength="3" maxlength="150" required>
 
-        <textarea id="feedbackMessage"
-            placeholder="Write your feedback here..."
-            minlength="5" maxlength="3000" required></textarea>
+      <textarea id="feedbackMessage" placeholder="Write your feedback here..." minlength="5" maxlength="3000"
+        required></textarea>
 
-        <button type="submit">SUBMIT FEEDBACK</button>
-        <p id="feedbackStatus" role="status"></p>
+      <button type="submit">SUBMIT FEEDBACK</button>
+      <p id="feedbackStatus" role="status"></p>
     </form>
-</section>
-<!-- END FEEDBACK FORM -->
+  </section>
+  <!-- END FEEDBACK FORM -->
 
-<div id="tmaImageViewer" class="tma-image-viewer"
-     onclick="closeGalleryImage()">
+  <div id="tmaImageViewer" class="tma-image-viewer" onclick="closeGalleryImage()">
     <span class="tma-image-close">&times;</span>
     <img id="tmaZoomedImage" src="" alt="Enlarged gallery image">
-</div>
+  </div>
 
-<style>
-.tma-image-viewer {
-    display: none;
-    position: fixed;
-    z-index: 99999;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.95);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    cursor: zoom-out;
-}
+  <style>
+    .tma-image-viewer {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
 
-.tma-image-viewer.active {
-    display: flex;
-}
+    .tma-image-viewer.active {
+      display: flex;
+    }
 
-.tma-image-viewer img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-    border: 3px solid #D4AF37;
-    border-radius: 12px;
-}
+    .tma-image-viewer img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 3px solid #D4AF37;
+      border-radius: 12px;
+    }
 
-.tma-image-close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-    color: white;
-    font-size: 45px;
-    cursor: pointer;
-}
-</style>
+    .tma-image-close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 45px;
+      cursor: pointer;
+    }
+  </style>
 
+  <script>
+    function openGalleryImage(imageSrc) {
+      const viewer = document.getElementById("tmaImageViewer");
+      const zoomedImage = document.getElementById("tmaZoomedImage");
+
+      zoomedImage.src = imageSrc;
+      viewer.classList.add("active");
+    }
+
+    function closeGalleryImage() {
+      document.getElementById("tmaImageViewer").classList.remove("active");
+      document.getElementById("tmaZoomedImage").src = "";
+    }
+  </script>
+
+  <!-- Code injected-->
+   <!-- TEAM PHOTO ZOOM VIEWER -->
+<div id="teamPhotoViewer" class="photo-zoom-viewer">
+    <span class="close-photo-viewer">&times;</span>
+    <img id="zoomedTeamPhoto" src="" alt="Team member photo">
 <script>
-function openGalleryImage(imageSrc) {
-    const viewer = document.getElementById("tmaImageViewer");
-    const zoomedImage = document.getElementById("tmaZoomedImage");
+document.addEventListener("DOMContentLoaded", function () {
+    const viewer = document.getElementById("teamPhotoViewer");
+    const zoomedImage = document.getElementById("zoomedTeamPhoto");
+    const closeButton = document.querySelector(".close-photo-viewer");
 
-    zoomedImage.src = imageSrc;
-    viewer.classList.add("active");
-}
+    document.querySelectorAll(".team-photo").forEach(function (photo) {
+        photo.addEventListener("click", function () {
+            zoomedImage.src = photo.src;
+            viewer.style.display = "flex";
+        });
+    });
 
-function closeGalleryImage() {
-    document.getElementById("tmaImageViewer").classList.remove("active");
-    document.getElementById("tmaZoomedImage").src = "";
-}
+    closeButton.addEventListener("click", function () {
+        viewer.style.display = "none";
+        zoomedImage.src = "";
+    });
+
+    viewer.addEventListener("click", function (event) {
+        if (event.target === viewer) {
+            viewer.style.display = "none";
+            zoomedImage.src = "";
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            viewer.style.display = "none";
+            zoomedImage.src = "";
+        }
+    });
+});
 </script>
+  </div>
+</body>
 
-<!-- Code injected--></body></html>
+</html>
