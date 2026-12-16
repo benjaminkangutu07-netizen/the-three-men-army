@@ -5,6 +5,7 @@
    Loads photos from the Admin Gallery
 ========================================= */
 
+
 async function loadPublicMemories() {
 
     const container = document.getElementById("publicMemoriesList");
