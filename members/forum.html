@@ -36,14 +36,160 @@
             margin: 35px auto;
         }
 
-        .forum-form, .discussion-card {
-            background: #ffffff;
-            color: #061a40;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-        }
+        /* =========================================
+   THREE MEN ARMY - GOLDEN SOCIAL NETWORK
+========================================= */
 
+.forum-form,
+.discussion-card {
+    background: linear-gradient(
+        135deg,
+        #D4AF37,
+        #FFD700,
+        #C9A227
+    );
+    color: #061a40;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 2px solid #FFD700;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Discussion card hover effect */
+
+.discussion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
+}
+
+/* Discussion titles */
+
+.discussion-card h3 {
+    color: #061a40;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Category labels */
+
+.discussion-card .category {
+    background: #061a40;
+    color: #FFD700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Discussion content */
+
+.discussion-card p {
+    color: #061a40;
+    line-height: 1.7;
+}
+
+/* Discussion date */
+
+.discussion-card small {
+    color: #102e59;
+}
+
+/* Like section */
+
+.like-section {
+    border-top: 1px solid rgba(6, 26, 64, 0.3);
+}
+
+/* Like button */
+
+.like-button {
+    background: #061a40;
+    color: #FFD700;
+    border: 2px solid #061a40;
+    border-radius: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.like-button:hover {
+    background: #FFD700;
+    color: #061a40;
+    border-color: #061a40;
+}
+
+.like-button.liked {
+    background: #061a40;
+    color: #FFD700;
+}
+
+/* Like count */
+
+.like-count {
+    color: #061a40;
+    font-weight: bold;
+}
+
+/* Comments section */
+
+.discussion-card .comment-section {
+    background: rgba(6, 26, 64, 0.08);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* Comment text */
+
+.discussion-card .comment-section p {
+    color: #061a40;
+}
+
+/* Forum inputs */
+
+.forum-form input,
+.forum-form textarea,
+.forum-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #061a40;
+    background: #fffdf0;
+    color: #061a40;
+}
+
+/* Forum buttons */
+
+.forum-form button {
+    background: #061a40;
+    color: #FFD700;
+    border: 2px solid #061a40;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.forum-form button:hover {
+    background: #FFD700;
+    color: #061a40;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .forum-form,
+    .discussion-card {
+        padding: 18px;
+        border-radius: 12px;
+    }
+}
         input, textarea, select {
             width: 100%;
             padding: 13px;
