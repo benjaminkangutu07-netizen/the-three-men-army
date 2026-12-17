@@ -4,9 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Brotherhood Forum | Three Men Army</title>
 
     <style>
+        /* =========================================
+           THREE MEN ARMY SOCIAL NETWORK
+           WHITE & GOLD DESIGN
+        ========================================= */
+
+        :root {
+            --gold: #D4AF37;
+            --bright-gold: #FFD700;
+            --dark-gold: #806000;
+            --deep-gold: #8A6A00;
+            --navy: #061A40;
+            --white: #FFFFFF;
+            --soft-white: #FFFEF7;
+            --light-gold: #FFF8DC;
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -14,188 +31,142 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #061a40, #0756a5);
-            color: white;
+            background: #FFFFFF;
+            color: var(--deep-gold);
             min-height: 100vh;
         }
 
+        /* HEADER */
+
         header {
-            padding: 25px;
+            padding: 28px 20px;
             text-align: center;
-            background: #04132f;
-            border-bottom: 2px solid #D4AF37;
+            background: var(--navy);
+            border-bottom: 4px solid var(--gold);
         }
 
         header h1 {
-            color: #ffd700;
+            color: var(--bright-gold);
+            margin: 0 0 12px;
         }
 
+        header p {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--bright-gold);
+            text-decoration: none;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN CONTAINER */
+
         .forum-container {
-            width: 90%;
+            width: 92%;
             max-width: 1000px;
             margin: 35px auto;
         }
 
-        /* =========================================
-   THREE MEN ARMY - GOLDEN SOCIAL NETWORK
-========================================= */
+        /* SECTION HEADINGS */
 
-.forum-form,
-.discussion-card {
-    background: linear-gradient(
-        135deg,
-        #D4AF37,
-        #FFD700,
-        #C9A227
-    );
-    color: #061a40;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    border: 2px solid #FFD700;
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+        h2,
+        h3,
+        h4 {
+            color: var(--deep-gold);
+        }
 
-/* Discussion card hover effect */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--deep-gold);
+        }
 
-.discussion-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
-}
+        /* FORUM FORM AND DISCUSSION CARDS */
 
-/* Discussion titles */
+        .forum-form,
+        .discussion-card {
+            background: #FFFFFF;
+            color: var(--deep-gold);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.16);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
 
-.discussion-card h3 {
-    color: #061a40;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
+        .discussion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 25px rgba(212, 175, 55, 0.28);
+        }
 
-/* Category labels */
+        .discussion-card h3 {
+            color: var(--deep-gold);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
 
-.discussion-card .category {
-    background: #061a40;
-    color: #FFD700;
-    padding: 6px 12px;
-    border-radius: 20px;
-    display: inline-block;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
+        .discussion-card p {
+            color: var(--deep-gold);
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
 
-/* Discussion content */
+        .discussion-category {
+            display: inline-block;
+            background: var(--light-gold);
+            color: var(--dark-gold);
+            border: 1px solid var(--gold);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
 
-.discussion-card p {
-    color: #061a40;
-    line-height: 1.7;
-}
+        .discussion-meta {
+            color: var(--dark-gold);
+            font-size: 12px;
+            margin-top: 15px;
+        }
 
-/* Discussion date */
+        /* FORM INPUTS */
 
-.discussion-card small {
-    color: #102e59;
-}
-
-/* Like section */
-
-.like-section {
-    border-top: 1px solid rgba(6, 26, 64, 0.3);
-}
-
-/* Like button */
-
-.like-button {
-    background: #061a40;
-    color: #FFD700;
-    border: 2px solid #061a40;
-    border-radius: 25px;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s ease;
-}
-
-.like-button:hover {
-    background: #FFD700;
-    color: #061a40;
-    border-color: #061a40;
-}
-
-.like-button.liked {
-    background: #061a40;
-    color: #FFD700;
-}
-
-/* Like count */
-
-.like-count {
-    color: #061a40;
-    font-weight: bold;
-}
-
-/* Comments section */
-
-.discussion-card .comment-section {
-    background: rgba(6, 26, 64, 0.08);
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 20px;
-}
-
-/* Comment text */
-
-.discussion-card .comment-section p {
-    color: #061a40;
-}
-
-/* Forum inputs */
-
-.forum-form input,
-.forum-form textarea,
-.forum-form select {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    border: 1px solid #061a40;
-    background: #fffdf0;
-    color: #061a40;
-}
-
-/* Forum buttons */
-
-.forum-form button {
-    background: #061a40;
-    color: #FFD700;
-    border: 2px solid #061a40;
-    padding: 12px 25px;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.forum-form button:hover {
-    background: #FFD700;
-    color: #061a40;
-}
-
-/* Responsive design */
-
-@media (max-width: 600px) {
-    .forum-form,
-    .discussion-card {
-        padding: 18px;
-        border-radius: 12px;
-    }
-}
-        input, textarea, select {
+        input,
+        textarea,
+        select {
             width: 100%;
             padding: 13px;
             margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 7px;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            background: var(--soft-white);
+            color: var(--deep-gold);
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #927A32;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid var(--gold);
+            border-color: var(--dark-gold);
         }
 
         textarea {
@@ -203,158 +174,192 @@
             resize: vertical;
         }
 
+        /* BUTTONS */
+
         button {
-            background: #D4AF37;
-            color: #061a40;
-            border: none;
+            background: linear-gradient(
+                135deg,
+                var(--gold),
+                var(--bright-gold)
+            );
+            color: var(--navy);
+            border: 1px solid var(--dark-gold);
             padding: 12px 22px;
-            border-radius: 7px;
+            border-radius: 25px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.25s ease;
         }
 
-        .discussion-card h3 {
-            color: #0756a5;
+        button:hover {
+            background: var(--navy);
+            color: var(--bright-gold);
+            border-color: var(--gold);
         }
 
-        .discussion-meta {
-            color: #666;
-            font-size: 13px;
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
+
+        /* FORUM STATUS MESSAGE */
 
         #forumMessage {
             margin: 15px 0;
             font-weight: bold;
+            color: var(--deep-gold);
         }
 
-        .back-link {
-            color: #ffd700;
-            text-decoration: none;
+        /* LIKE SECTION */
+
+        .like-section {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--gold);
         }
-      /* =================================
-   THREE MEN ARMY FORUM DESIGN
-================================= */
 
-body {
-    background: linear-gradient(135deg, #061a40, #020817);
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-}
+        .like-button {
+            background: var(--white);
+            color: var(--dark-gold);
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
 
-h1, h2, h3, h4 {
-    color: #D4AF37;
-}
+        .like-button:hover,
+        .like-button.liked {
+            background: var(--gold);
+            color: var(--navy);
+        }
 
-.discussion-card {
-    background: linear-gradient(145deg, #0b2b59, #061a40);
-    border: 1px solid #D4AF37;
-    border-radius: 14px;
-    padding: 20px;
-    margin: 20px 0;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
-}
+        .like-count {
+            color: var(--dark-gold);
+            font-weight: bold;
+            font-size: 14px;
+        }
 
-.comment-card {
-    background: #102e59;
-    border-left: 4px solid #D4AF37;
-    border-radius: 9px;
-    padding: 12px;
-    margin: 12px 0;
-}
+        /* COMMENTS SECTION */
 
-.comment-card p {
-    color: #ffffff;
-    margin: 0;
-    line-height: 1.6;
-}
+        .comment-section {
+            margin-top: 25px;
+            padding: 18px;
+            background: var(--soft-white);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+        }
 
-.comment-card small {
-    display: block;
-    color: #D4AF37;
-    font-size: 11px;
-    margin-top: 7px;
-}
+        .comment-section h4 {
+            color: var(--dark-gold);
+            margin-top: 0;
+        }
 
-.reply-container {
-    margin-left: 25px;
-    border-left: 2px solid #D4AF37;
-    padding-left: 12px;
-}
+        .comment-list {
+            margin-bottom: 15px;
+        }
 
-button {
-    background: linear-gradient(135deg, #D4AF37, #ffd700);
-    color: #061a40;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 18px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        /* COMMENT CARDS */
 
-button:hover {
-    opacity: 0.88;
-}
+        .comment-card {
+            background: #FFFFFF;
+            border: 1px solid var(--gold);
+            border-left: 4px solid var(--gold);
+            border-radius: 9px;
+            padding: 13px;
+            margin: 12px 0;
+        }
 
-input, textarea, select {
-    width: 100%;
-    padding: 11px;
-    border-radius: 7px;
-    border: 1px solid #D4AF37;
-    margin: 8px 0;
-    box-sizing: border-box;
-}  
+        .comment-text {
+            color: var(--deep-gold);
+            line-height: 1.7;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
 
-/* SOCIAL NETWORK - LIKE BUTTON */
+        .comment-time {
+            display: block;
+            color: var(--dark-gold);
+            font-size: 11px;
+            margin-top: 8px;
+        }
 
-.like-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 18px;
-    padding-top: 15px;
-    border-top: 1px solid rgba(212, 175, 55, 0.35);
-}
+        /* REPLIES */
 
-.like-button {
-    background: #102e59;
-    color: #ffd700;
-    border: 1px solid #D4AF37;
-    border-radius: 25px;
-    padding: 9px 18px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
-}
+        .reply-container {
+            margin: 12px 0 12px 20px;
+            padding-left: 12px;
+            border-left: 2px solid var(--gold);
+        }
 
-.like-button:hover {
-    background: #D4AF37;
-    color: #061a40;
-}
+        .reply-card {
+            background: var(--light-gold);
+            border: 1px solid #E5CD79;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+        }
 
-.like-button.liked {
-    background: #D4AF37;
-    color: #061a40;
-}
+        .reply-form {
+            margin-top: 12px;
+        }
 
-.like-count {
-    color: #D4AF37;
-    font-weight: bold;
-    font-size: 14px;
-}
-/* DARK GREEN FORUM TEXT */
+        .reply-form input {
+            background: #FFFFFF;
+        }
 
-.forum-form,
-.discussion-card {
-    color: #064E3B;
-}
+        /* EMPTY AND LOADING MESSAGES */
 
-.discussion-card h3,
-.discussion-card p,
-.discussion-card small,
-.discussion-card .like-count,
-.discussion-card .comment-section p {
-    color: #064E3B;
-}
+        .empty-message {
+            color: var(--dark-gold);
+            text-align: center;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 22px 15px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .forum-container {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .forum-form,
+            .discussion-card {
+                padding: 17px;
+                border-radius: 12px;
+            }
+
+            .discussion-card h3 {
+                font-size: 19px;
+            }
+
+            .comment-section {
+                padding: 12px;
+            }
+
+            .reply-container {
+                margin-left: 10px;
+                padding-left: 8px;
+            }
+
+            button {
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -362,7 +367,9 @@ input, textarea, select {
 
 <header>
     <h1>💬 BROTHERHOOD DISCUSSION FORUM</h1>
+
     <p>ONE BROTHERHOOD. ONE DESTINY.</p>
+
     <a href="./portal.html" class="back-link">
         ← Back to Partner Portal
     </a>
@@ -370,10 +377,14 @@ input, textarea, select {
 
 <main class="forum-container">
 
+    <!-- START DISCUSSION -->
+
     <section class="forum-form">
-        <h2>Start a Discussion</h2>
+
+        <h2 class="section-heading">Start a Discussion</h2>
 
         <form id="discussionForm">
+
             <input
                 type="text"
                 id="discussionTitle"
@@ -397,31 +408,49 @@ input, textarea, select {
                 required
             ></textarea>
 
-            <button type="submit">POST DISCUSSION</button>
+            <button type="submit">
+                POST DISCUSSION
+            </button>
+
         </form>
 
         <p id="forumMessage"></p>
+
     </section>
 
+    <!-- RECENT DISCUSSIONS -->
+
     <section>
-        <h2>Recent Discussions</h2>
+
+        <h2 class="section-heading">
+            Recent Discussions
+        </h2>
 
         <div id="discussionsList">
-            Loading discussions...
+            <p class="empty-message">Loading discussions...</p>
         </div>
+
     </section>
 
 </main>
+
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase-config.js"></script>
 
 <script>
 
+/* =========================================
+   LOAD DISCUSSIONS
+========================================= */
+
 async function loadDiscussions() {
+
     const container = document.getElementById("discussionsList");
 
     try {
+
         const { data: discussions, error } = await supabaseClient
             .from("forum_discussions")
             .select("*")
@@ -432,18 +461,27 @@ async function loadDiscussions() {
         container.replaceChildren();
 
         if (!discussions || discussions.length === 0) {
-            container.textContent = "No discussions yet. Start the first one!";
+
+            const empty = document.createElement("p");
+            empty.className = "empty-message";
+            empty.textContent = "No discussions yet. Start the first one!";
+
+            container.appendChild(empty);
             return;
         }
 
         discussions.forEach(item => {
+
+            /* DISCUSSION CARD */
+
             const card = document.createElement("article");
             card.className = "discussion-card";
 
             const title = document.createElement("h3");
             title.textContent = item.title;
 
-            const category = document.createElement("p");
+            const category = document.createElement("span");
+            category.className = "discussion-category";
             category.textContent = "Category: " + item.category;
 
             const content = document.createElement("p");
@@ -452,307 +490,405 @@ async function loadDiscussions() {
             const date = document.createElement("p");
             date.className = "discussion-meta";
             date.textContent = new Date(item.created_at).toLocaleString();
-           
-const likeSection = document.createElement("div");
-likeSection.className = "like-section";
 
-const likeButton = document.createElement("button");
-likeButton.className = "like-button";
-likeButton.textContent = "👍 LIKE";
+            /* LIKE SECTION */
 
-const likeCount = document.createElement("span");
-likeCount.className = "like-count";
-likeCount.textContent = "Loading likes...";
+            const likeSection = document.createElement("div");
+            likeSection.className = "like-section";
 
-likeSection.append(likeButton, likeCount);
+            const likeButton = document.createElement("button");
+            likeButton.type = "button";
+            likeButton.className = "like-button";
+            likeButton.textContent = "👍 LIKE";
 
-async function loadLikes() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
+            const likeCount = document.createElement("span");
+            likeCount.className = "like-count";
+            likeCount.textContent = "Loading likes...";
 
-    const { data: likes, error } = await supabaseClient
-        .from("forum_likes")
-        .select("user_id")
-        .eq("discussion_id", item.id);
+            likeSection.append(likeButton, likeCount);
 
-    if (error) {
-        console.error("Likes loading error:", error);
-        likeCount.textContent = "Likes unavailable";
-        return;
-    }
+            /* LOAD LIKES */
 
-    const totalLikes = likes.length;
-    const userLiked = user && likes.some(like => like.user_id === user.id);
+            async function loadLikes() {
 
-    likeCount.textContent = totalLikes + (totalLikes === 1 ? " Like" : " Likes");
+                const {
+                    data: { user },
+                    error: userError
+                } = await supabaseClient.auth.getUser();
 
-    likeButton.textContent = userLiked ? "👍 LIKED" : "👍 LIKE";
-    likeButton.classList.toggle("liked", !!userLiked);
-    likeButton.dataset.liked = userLiked ? "true" : "false";
-}
+                if (userError) throw userError;
 
-likeButton.addEventListener("click", async () => {
-    const { data: { user }, error: userError } =
-        await supabaseClient.auth.getUser();
+                const { data: likes, error } = await supabaseClient
+                    .from("forum_likes")
+                    .select("user_id")
+                    .eq("discussion_id", item.id);
 
-    if (userError || !user) {
-        alert("Please sign in through the Partner Portal first.");
-        return;
-    }
+                if (error) throw error;
 
-    likeButton.disabled = true;
+                const totalLikes = likes.length;
 
-    try {
-        const isLiked = likeButton.dataset.liked === "true";
+                const userLiked = user &&
+                    likes.some(like => like.user_id === user.id);
 
-        if (isLiked) {
-            const { error } = await supabaseClient
-                .from("forum_likes")
-                .delete()
-                .eq("discussion_id", item.id)
-                .eq("user_id", user.id);
+                likeCount.textContent =
+                    totalLikes + (totalLikes === 1 ? " Like" : " Likes");
 
-            if (error) throw error;
-        } else {
-            const { error } = await supabaseClient
-                .from("forum_likes")
-                .insert([{
-                    discussion_id: item.id,
-                    user_id: user.id
-                }]);
+                likeButton.textContent =
+                    userLiked ? "👍 LIKED" : "👍 LIKE";
 
-            if (error) throw error;
-        }
+                likeButton.classList.toggle("liked", !!userLiked);
 
-        await loadLikes();
+                likeButton.dataset.liked = userLiked ? "true" : "false";
+            }
+
+            /* LIKE OR UNLIKE */
+
+            likeButton.addEventListener("click", async () => {
+
+                const {
+                    data: { user },
+                    error: userError
+                } = await supabaseClient.auth.getUser();
+
+                if (userError || !user) {
+                    alert("Please sign in through the Partner Portal first.");
+                    return;
+                }
+
+                likeButton.disabled = true;
+
+                try {
+
+                    const isLiked = likeButton.dataset.liked === "true";
+
+                    if (isLiked) {
+
+                        const { error } = await supabaseClient
+                            .from("forum_likes")
+                            .delete()
+                            .eq("discussion_id", item.id)
+                            .eq("user_id", user.id);
+
+                        if (error) throw error;
+
+                    } else {
+
+                        const { error } = await supabaseClient
+                            .from("forum_likes")
+                            .insert([{
+                                discussion_id: item.id,
+                                user_id: user.id
+                            }]);
+
+                        if (error) throw error;
+                    }
+
+                    await loadLikes();
+
+                } catch (error) {
+
+                    console.error("Like action error:", error);
+
+                    alert("Unable to update like. Please try again.");
+
+                } finally {
+
+                    likeButton.disabled = false;
+                }
+            });
+
+            loadLikes().catch(error => {
+                console.error("Likes loading error:", error);
+                likeCount.textContent = "Likes unavailable";
+            });
+
+            /* COMMENTS SECTION */
+
+            const commentSection = document.createElement("div");
+            commentSection.className = "comment-section";
+
+            const commentHeading = document.createElement("h4");
+            commentHeading.textContent = "💬 Comments and Replies";
+
+            const commentList = document.createElement("div");
+            commentList.className = "comment-list";
+            commentList.id = "comments-" + item.id;
+            commentList.textContent = "Loading comments...";
+
+            const commentForm = document.createElement("form");
+
+            const commentInput = document.createElement("textarea");
+            commentInput.placeholder = "Write your comment...";
+            commentInput.required = true;
+            commentInput.maxLength = 3000;
+
+            const commentButton = document.createElement("button");
+            commentButton.type = "submit";
+            commentButton.textContent = "POST COMMENT";
+
+            commentForm.append(commentInput, commentButton);
+
+            commentSection.append(
+                commentHeading,
+                commentList,
+                commentForm
+            );
+
+            /* ADD CARD TO PAGE ONCE */
+
+            card.append(
+                title,
+                category,
+                content,
+                date,
+                likeSection,
+                commentSection
+            );
+
+            container.appendChild(card);
+
+            /* LOAD COMMENTS */
+
+            loadDiscussionComments(item.id);
+
+            /* POST COMMENT */
+
+            commentForm.addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const commentText = commentInput.value.trim();
+
+                if (!commentText) return;
+
+                commentButton.disabled = true;
+
+                try {
+
+                    const {
+                        data: { user },
+                        error: userError
+                    } = await supabaseClient.auth.getUser();
+
+                    if (userError) throw userError;
+
+                    if (!user) {
+                        alert("Please sign in first.");
+                        return;
+                    }
+
+                    const { error } = await supabaseClient
+                        .from("forum_comments")
+                        .insert([{
+                            discussion_id: item.id,
+                            user_id: user.id,
+                            content: commentText
+                        }]);
+
+                    if (error) throw error;
+
+                    commentForm.reset();
+
+                    await loadDiscussionComments(item.id);
+
+                } catch (error) {
+
+                    console.error("Comment posting error:", error);
+
+                    alert("Unable to post comment. Please try again.");
+
+                } finally {
+
+                    commentButton.disabled = false;
+                }
+            });
+
+        });
 
     } catch (error) {
-        console.error("Like action error:", error);
-        alert("Unable to update like. Please try again.");
-    } finally {
-        likeButton.disabled = false;
+
+        console.error("Forum loading error:", error);
+
+        container.textContent = "Unable to load discussions. Check your partner access.";
     }
-});
-
-loadLikes();
- 
-         const commentSection = document.createElement("div");
-commentSection.className = "comment-section";
-
-const commentHeading = document.createElement("h4");
-commentHeading.textContent = "💬 Comments and Replies";
-
-const commentList = document.createElement("div");
-commentList.id = "comments-" + item.id;
-commentList.textContent = "Loading comments...";
-
-const commentForm = document.createElement("form");
-
-const commentInput = document.createElement("textarea");
-commentInput.placeholder = "Write your comment...";
-commentInput.required = true;
-
-const commentButton = document.createElement("button");
-commentButton.type = "submit";
-commentButton.textContent = "POST COMMENT";
-
-commentForm.append(commentInput, commentButton);
-
-commentSection.append(
-    commentHeading,
-    commentList,
-    commentForm
-);
+}
 
 
-card.append(
-    title,
-    category,
-    content,
-    date,
-    likeSection,
-    commentSection
-);
+/* =========================================
+   LOAD COMMENTS AND REPLIES
+========================================= */
 
-container.appendChild(card);
+async function loadDiscussionComments(discussionId) {
 
-loadDiscussionComments(item.id);
-commentForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+    const container = document.getElementById("comments-" + discussionId);
 
-    const commentText = commentInput.value.trim();
-
-    if (!commentText) return;
-
-    commentButton.disabled = true;
+    if (!container) return;
 
     try {
-        const { data: { user }, error: userError } =
-            await supabaseClient.auth.getUser();
 
-        if (userError) throw userError;
-        if (!user) throw new Error("Please sign in first.");
-
-        const { error } = await supabaseClient
+        const { data: comments, error } = await supabaseClient
             .from("forum_comments")
-            .insert([{
-                discussion_id: item.id,
-                user_id: user.id,
-                content: commentText
-            }]);
+            .select("*")
+            .eq("discussion_id", discussionId)
+            .order("created_at", { ascending: true });
 
         if (error) throw error;
 
-        commentForm.reset();
-        await loadDiscussionComments(item.id);
+        /* LOAD PARTNER NAMES */
 
-    } catch (error) {
-        console.error("Comment posting error:", error);
-        alert("Unable to post comment. Please try again.");
-    } finally {
-        commentButton.disabled = false;
-    }
-});
+        const userIds = [
+            ...new Set((comments || []).map(comment => comment.user_id))
+        ].filter(Boolean);
 
-            container.appendChild(card);
-        });
+        let profileMap = {};
 
-    } catch (error) {
-        console.error("Forum loading error:", error);
-        container.textContent = "Unable to load discussions.";
-    }
-}
+        if (userIds.length > 0) {
 
+            const { data: profiles, error: profileError } =
+                await supabaseClient
+                    .from("partner_profiles")
+                    .select("user_id, full_name")
+                    .in("user_id", userIds);
 
-async function loadDiscussionComments(discussionId) {
-    const container = document.getElementById("comments-" + discussionId);
+            if (profileError) {
 
-    try {
-       const { data: comments, error } = await supabaseClient
-    .from("forum_comments")
-    .select("*")
-    .eq("discussion_id", discussionId)
-    .order("created_at", { ascending: true });
+                console.error("Partner names loading error:", profileError);
 
-       if (error) throw error;
-       // FETCH PARTNER NAMES SEPARATELY
-const userIds = [
-    ...new Set((comments || []).map(comment => comment.user_id))
-].filter(Boolean);
+            } else {
 
-let profileMap = {};
+                (profiles || []).forEach(profile => {
 
-if (userIds.length > 0) {
-    const { data: profiles, error: profileError } =
-        await supabaseClient
-            .from("partner_profiles")
-            .select("user_id, full_name")
-            .in("user_id", userIds);
-console.log("PROFILES RETURNED:", profiles);
-    if (profileError) {
-        console.error("Partner names loading error:", profileError);
-    } else {
-        (profiles || []).forEach(profile => {
-            profileMap[profile.user_id] = profile.full_name;
-            console.log("PROFILE MAP:", profileMap);
-            console.log("Loaded partner profile:", profile);
-        });
-    }
-}
+                    profileMap[profile.user_id] = profile.full_name;
+
+                });
+            }
+        }
+
         container.replaceChildren();
 
         if (!comments || comments.length === 0) {
-            container.textContent = "No comments yet.";
+
+            const empty = document.createElement("p");
+            empty.className = "empty-message";
+            empty.textContent = "No comments yet.";
+
+            container.appendChild(empty);
             return;
         }
 
         const topLevel = comments.filter(comment => !comment.parent_id);
-        const replies = comments.filter(comment => comment.parent_id);
 
         topLevel.forEach(comment => {
+
+            /* MAIN COMMENT */
+
             const commentCard = document.createElement("div");
-          commentCard.className = "comment-card";  
-            commentCard.style.padding = "12px";
-            commentCard.style.margin = "10px 0";
-            commentCard.style.background = "#eef3fa";
-            commentCard.style.borderRadius = "8px";
+            commentCard.className = "comment-card";
 
-           const commentText = document.createElement("p");
+            const commentText = document.createElement("p");
+            commentText.className = "comment-text";
 
-const partnerName =
-    profileMap[comment.user_id] || "Brotherhood Partner";
+            const partnerName =
+                profileMap[comment.user_id] || "Brotherhood Partner";
 
-commentText.textContent =
-    partnerName + ": " + comment.content;
-const commentTime = document.createElement("small");
+            commentText.textContent =
+                partnerName + ": " + comment.content;
 
-commentTime.textContent = new Date(
-    comment.created_at
-).toLocaleString();
+            const commentTime = document.createElement("small");
+            commentTime.className = "comment-time";
 
-commentTime.style.display = "block";
-commentTime.style.color = "#D4AF37";
-commentTime.style.fontSize = "12px";
-commentTime.style.display = "block";
-commentTime.style.marginTop = "8px";
-commentTime.style.marginBottom = "10px";
-commentTime.style.paddingLeft = "2px";
-commentCard.appendChild(commentText);
-commentCard.appendChild(commentTime);
-console.log("COMMENT CARD ORDER:", commentCard.innerText);
-const repliesContainer = document.createElement("div");
-repliesContainer.className = "reply-container";
-repliesContainer.style.marginLeft = "20px";
+            commentTime.textContent =
+                new Date(comment.created_at).toLocaleString();
 
-            replies
-                .filter(reply => reply.parent_id === comment.id)
-                .forEach(reply => {
-                  const replyText = document.createElement("p");
+            commentCard.append(
+                commentText,
+                commentTime
+            );
 
-const replyName =
-    profileMap[reply.user_id] || "Brotherhood Partner";
+            /* REPLIES CONTAINER */
 
-replyText.textContent =
-    "↳ " + replyName + ": " + reply.content;
-    const replyTime = document.createElement("small");
+            const repliesContainer = document.createElement("div");
+            repliesContainer.className = "reply-container";
 
-replyTime.textContent = new Date(
-    reply.created_at
-).toLocaleString();
+            const replies = comments.filter(
+                reply => reply.parent_id === comment.id
+            );
 
-replyTime.style.display = "block";
-replyTime.style.color = "#0756a5";
-replyTime.style.fontSize = "11px";
-replyTime.style.marginLeft = "20px";
-replyTime.style.marginBottom = "8px";
-                    repliesContainer.appendChild(replyText);
-                  repliesContainer.appendChild(replyTime);  
-                });
+            replies.forEach(reply => {
+
+                const replyCard = document.createElement("div");
+                replyCard.className = "reply-card";
+
+                const replyText = document.createElement("p");
+                replyText.className = "comment-text";
+
+                const replyName =
+                    profileMap[reply.user_id] || "Brotherhood Partner";
+
+                replyText.textContent =
+                    "↳ " + replyName + ": " + reply.content;
+
+                const replyTime = document.createElement("small");
+                replyTime.className = "comment-time";
+
+                replyTime.textContent =
+                    new Date(reply.created_at).toLocaleString();
+
+                replyCard.append(
+                    replyText,
+                    replyTime
+                );
+
+                repliesContainer.appendChild(replyCard);
+
+            });
+
+            commentCard.appendChild(repliesContainer);
+
+            /* REPLY FORM */
 
             const replyForm = document.createElement("form");
+            replyForm.className = "reply-form";
+
             const replyInput = document.createElement("input");
             replyInput.placeholder = "Write a reply...";
             replyInput.required = true;
+            replyInput.maxLength = 3000;
 
             const replyButton = document.createElement("button");
             replyButton.type = "submit";
             replyButton.textContent = "REPLY";
 
-            replyForm.append(replyInput, replyButton);
+            replyForm.append(
+                replyInput,
+                replyButton
+            );
+
+            /* POST REPLY */
 
             replyForm.addEventListener("submit", async event => {
+
                 event.preventDefault();
 
                 const text = replyInput.value.trim();
+
                 if (!text) return;
 
                 replyButton.disabled = true;
 
                 try {
-                    const { data: { user }, error: userError } =
-                        await supabaseClient.auth.getUser();
+
+                    const {
+                        data: { user },
+                        error: userError
+                    } = await supabaseClient.auth.getUser();
 
                     if (userError) throw userError;
-                    if (!user) throw new Error("Please sign in first.");
+
+                    if (!user) {
+                        alert("Please sign in first.");
+                        return;
+                    }
 
                     const { error } = await supabaseClient
                         .from("forum_comments")
@@ -768,82 +904,119 @@ replyTime.style.marginBottom = "8px";
                     await loadDiscussionComments(discussionId);
 
                 } catch (error) {
+
                     console.error("Reply error:", error);
+
                     alert("Unable to post reply. Please try again.");
+
                 } finally {
+
                     replyButton.disabled = false;
                 }
             });
 
-            commentCard.append(repliesContainer, replyForm);
+            commentCard.appendChild(replyForm);
+
             container.appendChild(commentCard);
+
         });
 
     } catch (error) {
+
         console.error("Comment loading error:", error);
+
         container.textContent = "Unable to load comments.";
     }
 }
 
 
-// POST A NEW DISCUSSION
+/* =========================================
+   POST A NEW DISCUSSION
+========================================= */
+
 document.getElementById("discussionForm")
     .addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const message = document.getElementById("forumMessage");
-    const button = this.querySelector("button[type='submit']");
+        const message = document.getElementById("forumMessage");
 
-    try {
-        button.disabled = true;
-        message.textContent = "Publishing discussion...";
+        const button = this.querySelector("button[type='submit']");
 
-        const { data: { user }, error: userError } =
-            await supabaseClient.auth.getUser();
+        try {
 
-        if (userError) throw userError;
+            button.disabled = true;
 
-        if (!user) {
-            message.textContent = "Please sign in through the Partner Portal first.";
-            return;
+            message.textContent = "Publishing discussion...";
+
+            const {
+                data: { user },
+                error: userError
+            } = await supabaseClient.auth.getUser();
+
+            if (userError) throw userError;
+
+            if (!user) {
+
+                message.textContent =
+                    "Please sign in through the Partner Portal first.";
+
+                return;
+            }
+
+            const title =
+                document.getElementById("discussionTitle").value.trim();
+
+            const category =
+                document.getElementById("discussionCategory").value;
+
+            const content =
+                document.getElementById("discussionContent").value.trim();
+
+            if (!title || !content) {
+
+                message.textContent =
+                    "Please complete all required fields.";
+
+                return;
+            }
+
+            const { error } = await supabaseClient
+                .from("forum_discussions")
+                .insert([{
+                    user_id: user.id,
+                    title,
+                    category,
+                    content
+                }]);
+
+            if (error) throw error;
+
+            this.reset();
+
+            message.textContent =
+                "Discussion published successfully!";
+
+            await loadDiscussions();
+
+        } catch (error) {
+
+            console.error("Discussion posting error:", error);
+
+            message.textContent =
+                "Unable to publish. Check your partner access.";
+
+        } finally {
+
+            button.disabled = false;
         }
-
-        const title = document.getElementById("discussionTitle").value.trim();
-        const category = document.getElementById("discussionCategory").value;
-        const content = document.getElementById("discussionContent").value.trim();
-
-        if (!title || !content) {
-            message.textContent = "Please complete all required fields.";
-            return;
-        }
-
-        const { error } = await supabaseClient
-            .from("forum_discussions")
-            .insert([{
-                user_id: user.id,
-                title,
-                category,
-                content
-            }]);
-
-        if (error) throw error;
-
-        this.reset();
-        message.textContent = "Discussion published successfully!";
-
-        await loadDiscussions();
-
-    } catch (error) {
-        console.error("Discussion posting error:", error);
-        message.textContent = "Unable to publish. Check your partner access.";
-    } finally {
-        button.disabled = false;
-    }
-});
+    });
 
 
-// LOAD DISCUSSIONS WHEN PAGE OPENS
+/* =========================================
+   LOAD FORUM WHEN PAGE OPENS
+========================================= */
+
 loadDiscussions();
 
 </script>
