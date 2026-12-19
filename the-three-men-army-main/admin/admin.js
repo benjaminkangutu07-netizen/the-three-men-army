@@ -10,6 +10,7 @@ async function loadEventRegistrations() {
     // Safely escape text before inserting it into HTML.
     const safeText = (value) => {
         const text = String(value ?? "");
+
         return text.replace(/[&<>"']/g, (character) => {
             const entities = {
                 "&": "&amp;",
@@ -36,7 +37,7 @@ async function loadEventRegistrations() {
         return date.toLocaleString();
     };
 
-    // Show empty/error messages without relying on other functions.
+    // Display messages.
     const showMessage = (message) => {
         container.innerHTML = `
             <div class="management-card">
@@ -52,25 +53,19 @@ async function loadEventRegistrations() {
             </div>
         `;
 
-        // Fetch registrations.
+        // Fetch registration records from Supabase.
         const { data, error } = await db
             .from("event_registrations")
-            .select(`
-                id,
-                event_id,
-                user_id,
-                registered_at,
-                status,
-                attendance_status,
-                attendee_name,
-                attendee_email
-            `)
+            .select(
+                "id, event_id, user_id, registered_at, status, attendance_status, attendee_name, attendee_email"
+            )
             .order("registered_at", { ascending: false });
 
         if (error) {
             throw error;
         }
 
+        // Store records in the existing dashboard cache.
         registrationsCache = Array.isArray(data) ? data : [];
 
         if (registrationsCache.length === 0) {
@@ -92,7 +87,10 @@ async function loadEventRegistrations() {
         const eventLookup = {};
 
         if (eventIds.length > 0) {
-            const { data: events, error: eventsError } = await db
+            const {
+                data: events,
+                error: eventsError
+            } = await db
                 .from("events")
                 .select("id, title, event_date, location")
                 .in("id", eventIds);
@@ -121,7 +119,7 @@ async function loadEventRegistrations() {
 
             const eventDate =
                 event.event_date
-                    ? formatRegistrationDate(event.event_date)
+                    ? event.event_date
                     : "Not available";
 
             const eventLocation =
