@@ -3,7 +3,8 @@
 
 /* ==========================================
    THREE MEN ARMY AI ASSISTANT
-   Member authentication and AI chat
+   Secure Member Authentication and AI Chat
+   Markdown Formatting + Gemini Integration
 ========================================== */
 
 const chatMessages = document.getElementById("chatMessages");
@@ -14,9 +15,11 @@ const statusMessage = document.getElementById("statusMessage");
 
 let conversationHistory = [];
 let isSending = false;
+let memberVerified = false;
 
 /* ==========================================
    SAFE MESSAGE DISPLAY
+   Markdown is rendered only for AI responses
 ========================================== */
 
 function addMessage(text, sender) {
@@ -35,7 +38,27 @@ function addMessage(text, sender) {
             : "THREE MEN ARMY AI";
 
     const content = document.createElement("div");
-    content.textContent = text;
+    content.className = "message-content";
+
+    if (
+        sender === "assistant" &&
+        typeof marked !== "undefined" &&
+        typeof DOMPurify !== "undefined"
+    ) {
+        try {
+            const html = marked.parse(String(text));
+
+            content.innerHTML = DOMPurify.sanitize(html, {
+                USE_PROFILES: { html: true }
+            });
+        } catch (error) {
+            console.error("Markdown formatting failed:", error);
+            content.textContent = text;
+        }
+    } else {
+        // Plain text fallback if formatting libraries are unavailable.
+        content.textContent = text;
+    }
 
     message.appendChild(heading);
     message.appendChild(content);
@@ -49,6 +72,11 @@ function addMessage(text, sender) {
 ========================================== */
 
 async function checkMemberAccess() {
+    memberVerified = false;
+
+    userPrompt.disabled = true;
+    sendButton.disabled = true;
+
     try {
         if (typeof supabaseClient === "undefined") {
             throw new Error("Supabase client is not available.");
@@ -67,8 +95,6 @@ async function checkMemberAccess() {
             statusMessage.textContent =
                 "Please sign in through the THREE MEN ARMY Partner Portal.";
 
-            userPrompt.disabled = true;
-            sendButton.disabled = true;
             return;
         }
 
@@ -85,16 +111,17 @@ async function checkMemberAccess() {
             statusMessage.textContent =
                 "AI Assistant access is restricted to approved partners.";
 
-            userPrompt.disabled = true;
-            sendButton.disabled = true;
             return;
         }
+
+        memberVerified = true;
 
         statusMessage.textContent =
             "Member verified. THREE MEN ARMY AI is ready.";
 
         userPrompt.disabled = false;
         sendButton.disabled = false;
+
         userPrompt.focus();
 
     } catch (error) {
@@ -102,9 +129,6 @@ async function checkMemberAccess() {
 
         statusMessage.textContent =
             "Could not verify member access. Please sign in again or contact the administrator.";
-
-        userPrompt.disabled = true;
-        sendButton.disabled = true;
     }
 }
 
@@ -115,16 +139,27 @@ async function checkMemberAccess() {
 async function sendQuestion() {
     if (isSending) return;
 
+    if (!memberVerified) {
+        statusMessage.textContent =
+            "Please sign in through the THREE MEN ARMY Partner Portal first.";
+
+        return;
+    }
+
     const question = userPrompt.value.trim();
 
     if (!question) {
-        statusMessage.textContent = "Please enter a question first.";
+        statusMessage.textContent =
+            "Please enter a question first.";
+
+        userPrompt.focus();
         return;
     }
 
     if (question.length > 12000) {
         statusMessage.textContent =
             "Your question is too long. Please limit it to 12,000 characters.";
+
         return;
     }
 
@@ -150,8 +185,7 @@ async function sendQuestion() {
         const {
             data,
             error
-       
-} = await supabaseClient.functions.invoke(
+        } = await supabaseClient.functions.invoke(
             "gemini-assistant",
             {
                 body: {
@@ -159,7 +193,6 @@ async function sendQuestion() {
                 }
             }
         );
-
 
         if (error) {
             let details = "";
@@ -207,25 +240,33 @@ async function sendQuestion() {
     } catch (error) {
         console.error("AI assistant error:", error);
 
-        conversationHistory.pop();
+        // Remove the failed question from conversation history.
+        if (
+            conversationHistory.length > 0 &&
+            conversationHistory[conversationHistory.length - 1].role === "user"
+        ) {
+            conversationHistory.pop();
+        }
 
         addMessage(
             "Our THREE MEN ARMY AI Tutor is temporarily unavailable. " +
-            "The AI service may have reached its usage limit or experienced a connection problem. " +
-            "Please try again later.",
+            "Please check your internet connection and try again. " +
+            "If the problem continues, contact the administrator.",
             "assistant"
         );
 
-        // Keep technical API errors out of the member interface.
-        statusMessage.textContent = "";
+        statusMessage.textContent =
+            "AI connection failed. Please try again.";
 
     } finally {
         isSending = false;
 
-        userPrompt.disabled = false;
-        sendButton.disabled = false;
+        userPrompt.disabled = !memberVerified;
+        sendButton.disabled = !memberVerified;
 
-        userPrompt.focus();
+        if (memberVerified) {
+            userPrompt.focus();
+        }
     }
 }
 
@@ -234,6 +275,13 @@ async function sendQuestion() {
 ========================================== */
 
 clearButton.addEventListener("click", function () {
+    if (isSending) {
+        statusMessage.textContent =
+            "Please wait until the AI finishes answering before clearing the chat.";
+
+        return;
+    }
+
     conversationHistory = [];
     chatMessages.innerHTML = "";
 
@@ -270,7 +318,9 @@ userPrompt.addEventListener("keydown", function (event) {
 
 document.querySelectorAll("[data-prompt]").forEach(function (button) {
     button.addEventListener("click", function () {
-        userPrompt.value = button.getAttribute("data-prompt");
+        if (!memberVerified || isSending) return;
+
+        userPrompt.value = button.getAttribute("data-prompt") || "";
         userPrompt.focus();
     });
 });
