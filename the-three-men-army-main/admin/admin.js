@@ -929,14 +929,14 @@ async function saveEvent(event) {
 
     const id = getValue("eventId");
 
-    const eventData = {
-        title: getValue("eventTitle"),
-        description: getValue("eventDescription"),
-        location: getValue("eventLocation") || null,
-        event_date: getValue("eventDate"),
-        category: getValue("eventCategory") || "General",
-        status: "upcoming"
-    };
+  const eventData = {
+    title: getValue("eventTitle"),
+    description: getValue("eventDescription"),
+    location: getValue("eventLocation") || null,
+    event_date: getValue("eventDate"),
+    category: getValue("eventCategory") || "General",
+    status: "published"
+};
 
     if (!eventData.title || !eventData.description || !eventData.event_date) {
         showMessage("eventFormMessage",
