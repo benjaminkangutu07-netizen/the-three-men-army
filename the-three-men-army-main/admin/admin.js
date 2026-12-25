@@ -548,3 +548,61 @@
     window.refreshAdminDashboard = refreshAll;
 
 })();
+// ======================================
+// FIX ADMIN DASHBOARD SIDEBAR NAVIGATION
+// ======================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebarLinks = document.querySelectorAll(
+        ".sidebar a[href^='#'], nav a[href^='#']"
+    );
+
+    const dashboardSections = document.querySelectorAll(
+        "section[id], div[id]"
+    );
+
+    function showDashboardSection(sectionId) {
+
+        dashboardSections.forEach(function (section) {
+
+            if (
+                section.classList.contains("content-section") ||
+                section.classList.contains("dashboard-section")
+            ) {
+                section.style.display =
+                    section.id === sectionId ? "block" : "none";
+            }
+
+        });
+
+        sidebarLinks.forEach(function (link) {
+
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + sectionId
+            );
+
+        });
+
+    }
+
+    sidebarLinks.forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const sectionId = link.getAttribute("href").substring(1);
+
+            const target = document.getElementById(sectionId);
+
+            if (target) {
+                event.preventDefault();
+                showDashboardSection(sectionId);
+                history.replaceState(null, "", "#" + sectionId);
+            }
+
+        });
+
+    });
+
+});
