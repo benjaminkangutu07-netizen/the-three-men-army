@@ -758,4 +758,98 @@ body {
     box-shadow: 0 0 10px #0077cc66;
 }
 
+/* LATEST 10 WEBSITE VISITORS TABLE */
+
+.latest-visitors-panel {
+    background: #ffffff;
+    color: #14243a;
+    border: 1px solid #dce5ef;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 25px;
+    box-shadow: 0 8px 25px rgba(0, 40, 90, 0.07);
+}
+
+.latest-visitors-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.latest-visitors-heading h2 {
+    color: #06366b;
+    margin: 0 0 8px;
+}
+
+.latest-visitors-heading p {
+    color: #64748b;
+    margin: 0;
+    font-size: 13px;
+}
+
+.visitor-live-status {
+    color: #00875a;
+    background: #e8fff4;
+    border: 1px solid #b7f0d6;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.visitors-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.visitors-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.visitors-table thead {
+    background: #06366b;
+    color: #ffffff;
+}
+
+.visitors-table th,
+.visitors-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e5edf5;
+    font-size: 13px;
+}
+
+.visitors-table tbody tr:nth-child(even) {
+    background: #f3f8fc;
+}
+
+.visitors-table tbody tr:hover {
+    background: #e1f3ff;
+}
+
+.visitors-table tbody td {
+    color: #263b53;
+}
+
+.visitors-table tbody tr:first-child td {
+    font-weight: 600;
+}
+
+.visitors-table tbody tr:first-child td:first-child {
+    color: #0077cc;
+}
+
+@media (max-width: 600px) {
+    .latest-visitors-panel {
+        padding: 12px;
+    }
+}
+
+
 
