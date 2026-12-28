@@ -1376,48 +1376,7 @@ async function loadPartners() {
                     await loadEventRegistrations();
                 }
             }
-// PARTNER APPLICATION STATUS
-const partnerButton = target.closest(
-    "button[data-partner-status][data-partner-id]"
-);
-
-if (partnerButton) {
-    const status = partnerButton.dataset.partnerStatus;
-    const id = partnerButton.dataset.partnerId;
-
-    if (status !== "approved" && status !== "rejected") {
-        return;
-    }
-
-    partnerButton.disabled = true;
-    partnerButton.textContent = "Saving...";
-
-    try {
-        const success = await updateRecord(
-            "partner_applications",
-            id,
-            { status: status }
-        );
-
-        if (success) {
-            await loadPartners();
-            await updateStats();
-        } else {
-            partnerButton.disabled = false;
-            partnerButton.textContent =
-                status === "approved" ? "Approve" : "Reject";
-        }
-    } catch (error) {
-        console.error("Partner status update failed:", error);
-        partnerButton.disabled = false;
-        partnerButton.textContent =
-            status === "approved" ? "Approve" : "Reject";
-        alert("Could not update application status. Please try again.");
-    }
-
-    return;
-}
-            // RESOURCE DELETE
+       // RESOURCE DELETE
             if (target.dataset.deleteResource) {
                 if (!confirm("Delete this shared resource?")) return;
 
@@ -1462,7 +1421,67 @@ if (partnerButton) {
             }
         });
     }
+// -------------------------------------------------------
+// PARTNER APPLICATION STATUS
+// -------------------------------------------------------
 
+const partnerButton = target.closest(
+    "button[data-partner-status][data-partner-id]"
+);
+
+if (partnerButton) {
+    const status = partnerButton.dataset.partnerStatus;
+    const id = partnerButton.dataset.partnerId;
+
+    if (!["approved", "rejected"].includes(status)) {
+        alert("Invalid application status.");
+        return;
+    }
+
+    partnerButton.disabled = true;
+    partnerButton.textContent = "Saving...";
+
+    try {
+        const { data, error } = await db
+            .from("partner_applications")
+            .update({ status: status })
+            .eq("id", id)
+            .select();
+
+        if (error) {
+            console.error("Supabase partner update error:", error);
+            alert("Supabase error: " + error.message);
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            alert(
+                "No application was updated. Check the application ID and Supabase admin permissions."
+            );
+            return;
+        }
+
+        showMessage(
+            "Application successfully " + status + "."
+        );
+
+        await loadPartners();
+        await updateStats();
+
+    } catch (error) {
+        console.error("Partner status update failed:", error);
+
+        alert(
+            "Update failed: " +
+            (error.message || String(error))
+        );
+
+    } finally {
+        partnerButton.disabled = false;
+    }
+
+    return;
+}
     // -------------------------------------------------------
     // REFRESH ALL DASHBOARD SECTIONS
     // -------------------------------------------------------
