@@ -649,5 +649,48 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+    <!-- THREE MEN ARMY GALLERY IMAGE ZOOM -->
+<div id="galleryLightbox">
+    <button id="galleryLightboxClose" title="Close">&times;</button>
+    <img id="galleryLightboxImage" src="" alt="Zoomed gallery picture">
+</div>
+
+<script>
+(function () {
+    const lightbox = document.getElementById("galleryLightbox");
+    const zoomImage = document.getElementById("galleryLightboxImage");
+    const closeButton = document.getElementById("galleryLightboxClose");
+
+    // Works even for gallery images loaded later from Supabase
+    document.addEventListener("click", function (event) {
+        const image = event.target.closest("#galleryContent .gallery-photo");
+
+        if (image) {
+            zoomImage.src = image.src;
+            zoomImage.alt = image.alt || "Gallery image";
+            lightbox.style.display = "flex";
+        }
+    });
+
+    function closeZoom() {
+        lightbox.style.display = "none";
+        zoomImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeZoom);
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeZoom();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeZoom();
+        }
+    });
+})();
+</script>
 </body>
 </html>
