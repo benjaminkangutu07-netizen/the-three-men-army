@@ -1,67 +1,43 @@
-
 /* =========================================================
    THREE MEN ARMY — COMPLETE ADMIN DASHBOARD
-   Navigation | Supabase | Management | Event Registrations
-   Partner Applications | Website Analytics | Latest 10 Views
+   Authentication | Navigation | Content Management
+   Events | Registrations | Partners | Analytics | Feedback
 ========================================================= */
 
 (() => {
     "use strict";
 
-    // -------------------------------------------------------
-    // SUPABASE CLIENT
-    // -------------------------------------------------------
-
     const db = window.supabaseClient ||
         (typeof supabaseClient !== "undefined" ? supabaseClient : null);
-
     const $ = id => document.getElementById(id);
 
     if (!db) {
-        console.error("Supabase client not initialized.");
+        console.error("Supabase client not initialized. Check supabase-config.js.");
         return;
     }
 
-    const escapeHTML = value =>
-        String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
 
-    function showMessage(message, color = "#16a34a") {
+    function message(text, color = "#16a34a") {
         const box = $("adminMessage") || $("loginMessage");
-
         if (box) {
-            box.textContent = message;
+            box.textContent = text;
             box.style.color = color;
         }
-
-        console.log(message);
+        console.log(text);
     }
 
-    function showError(error, container = null) {
-        console.error("Admin Dashboard Error:", error);
-
-        const message = error?.message || String(error);
-
-        if (container) {
-            container.innerHTML =
-                `<p class="error-message">${escapeHTML(message)}</p>`;
-        } else {
-            showMessage(message, "#dc2626");
-        }
+    function errorMessage(error, container) {
+        console.error("Admin Dashboard:", error);
+        const text = error?.message || String(error);
+        if (container) container.innerHTML = `<p class="error-message">${esc(text)}</p>`;
+        else message(text, "#dc2626");
     }
-
-    // -------------------------------------------------------
-    // AUTHENTICATION
-    // -------------------------------------------------------
 
     async function verifyAdmin() {
         const { data, error } = await db.auth.getSession();
-
         if (error) throw error;
 
         if (!data.session) {
@@ -69,12 +45,10 @@
             return false;
         }
 
-        const { data: admin, error: adminError } =
-            await db.rpc("is_admin");
+        const result = await db.rpc("is_admin");
+        if (result.error) throw result.error;
 
-        if (adminError) throw adminError;
-
-        if (!admin) {
+        if (!result.data) {
             await db.auth.signOut();
             location.href = "login.html";
             return false;
@@ -85,90 +59,60 @@
 
     async function logout() {
         const { error } = await db.auth.signOut();
-
-        if (error) {
-            showError(error);
-            return;
-        }
-
+        if (error) return errorMessage(error);
         location.href = "login.html";
     }
 
-    // -------------------------------------------------------
-    // SIDEBAR NAVIGATION
-    // -------------------------------------------------------
-
     function setupNavigation() {
-        const links = document.querySelectorAll(
-            ".admin-navigation .nav-link"
-        );
-
-        const sections = document.querySelectorAll(
-            ".admin-main .admin-section"
-        );
+        const links = document.querySelectorAll(".admin-navigation .nav-link");
+        const sections = document.querySelectorAll(".admin-main .admin-section");
 
         function openSection(id) {
-            const section = document.getElementById(id);
-
-            if (!section || !section.classList.contains("admin-section")) {
+            if (!document.getElementById(id)?.classList.contains("admin-section")) {
                 id = "overview";
             }
 
-            sections.forEach(item => {
-                item.classList.toggle("active", item.id === id);
-            });
+            sections.forEach(section =>
+                section.classList.toggle("active", section.id === id)
+            );
 
-            links.forEach(link => {
-                link.classList.toggle(
-                    "active",
-                    link.getAttribute("href") === "#" + id
-                );
-            });
+            links.forEach(link =>
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id)
+            );
         }
 
-        links.forEach(link => {
-            link.addEventListener("click", event => {
-                event.preventDefault();
+        links.forEach(link => link.addEventListener("click", event => {
+            const href = link.getAttribute("href") || "";
+            if (!href.startsWith("#")) return;
 
-                const id = link.getAttribute("href").substring(1);
+            event.preventDefault();
+            const id = href.slice(1);
+            openSection(id);
+            history.replaceState(null, "", "#" + id);
+        }));
 
-                openSection(id);
-                history.replaceState(null, "", "#" + id);
-            });
-        });
-
-        openSection(location.hash.substring(1) || "overview");
+        openSection(location.hash.slice(1) || "overview");
     }
 
-    // -------------------------------------------------------
-    // DATABASE HELPERS
-    // -------------------------------------------------------
+    async function rows(table, order = "created_at") {
+        let request = db.from(table).select("*");
 
-    async function getRows(table, column = "created_at") {
-        let query = db.from(table).select("*");
-
-        if (column) {
-            query = query.order(column, { ascending: false });
+        if (order) {
+            request = request.order(order, { ascending: false });
         }
 
-        const { data, error } = await query;
-
+        const { data, error } = await request;
         if (error) throw error;
-
         return data || [];
     }
 
-    async function countRows(table) {
-        const { count, error } = await db
+    async function count(table) {
+        const { count: total, error } = await db
             .from(table)
-            .select("*", {
-                count: "exact",
-                head: true
-            });
+            .select("*", { count: "exact", head: true });
 
         if (error) throw error;
-
-        return count || 0;
+        return total || 0;
     }
 
     async function updateRecord(table, id, values) {
@@ -181,58 +125,42 @@
 
             if (error) throw error;
 
-            if (!data || data.length === 0) {
-                showMessage(
-                    "No record updated. Check record ID and permissions.",
-                    "#dc2626"
-                );
-
+            if (!data?.length) {
+                message("No record updated. Check its ID and Supabase permissions.", "#dc2626");
                 return false;
             }
 
-            showMessage("Record updated successfully.");
-
+            message("Record updated successfully.");
             return true;
-
         } catch (error) {
-            showError(error);
+            errorMessage(error);
             return false;
         }
     }
 
     async function deleteRecord(table, id) {
         try {
-            const { error } = await db
-                .from(table)
-                .delete()
-                .eq("id", id);
-
+            const { error } = await db.from(table).delete().eq("id", id);
             if (error) throw error;
 
-            showMessage("Record deleted successfully.");
-
+            message("Record deleted successfully.");
             return true;
-
         } catch (error) {
-            showError(error);
+            errorMessage(error);
             return false;
         }
     }
 
-    function renderRecords(container, rows, renderer, emptyText) {
-        if (!container) return;
-
-        container.innerHTML = rows.length
-            ? rows.map(renderer).join("")
-            : `<p>${escapeHTML(emptyText)}</p>`;
+    function render(box, list, renderer, empty = "No records found.") {
+        if (box) {
+            box.innerHTML = list.length
+                ? list.map(renderer).join("")
+                : `<p>${esc(empty)}</p>`;
+        }
     }
 
-    // -------------------------------------------------------
-    // OVERVIEW STATISTICS
-    // -------------------------------------------------------
-
     async function updateStats() {
-        const tables = {
+        const mapping = {
             totalTeam: "team_members",
             totalProjects: "member_projects",
             totalGallery: "member_gallery",
@@ -241,522 +169,290 @@
             totalVisits: "website_visits"
         };
 
-        for (const [id, table] of Object.entries(tables)) {
-            const element = $(id);
-
-            if (!element) continue;
+        await Promise.all(Object.entries(mapping).map(async ([id, table]) => {
+            if (!$(id)) return;
 
             try {
-                element.textContent = await countRows(table);
+                $(id).textContent = await count(table);
             } catch (error) {
-                element.textContent = "—";
-
-                console.error(
-                    "Statistics error:",
-                    table,
-                    error
-                );
+                $(id).textContent = "—";
+                console.warn("Count failed:", table, error);
             }
-        }
+        }));
     }
-
-    // -------------------------------------------------------
-    // TEAM MEMBERS
-    // -------------------------------------------------------
 
     async function loadTeam() {
         const box = $("teamContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("team_members");
+            const list = await rows("team_members");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.name)}</h3>
-                    <p>${escapeHTML(row.role)}</p>
-                    <p>${escapeHTML(row.bio)}</p>
-                    <p>Skills: ${escapeHTML(row.skills)}</p>
-                    <p>Achievements: ${escapeHTML(row.achievements)}</p>
-
-                    <button data-edit-team="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-team="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No team members found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.name)}</h3>
+                <p>${esc(r.role)}</p>
+                <p>${esc(r.bio)}</p>
+                <p>Skills: ${esc(r.skills)}</p>
+                <p>Achievements: ${esc(r.achievements)}</p>
+                <button data-edit-team="${esc(r.id)}">Edit</button>
+                <button data-delete-team="${esc(r.id)}">Delete</button>
+            </article>`, "No team members found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // ICT PROJECTS
-    // -------------------------------------------------------
 
     async function loadProjects() {
         const box = $("projectsContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("member_projects");
+            const list = await rows("member_projects");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.description)}</p>
-                    <p>Technologies: ${escapeHTML(row.technologies)}</p>
-
-                    ${row.project_url ? `
-                        <a href="${escapeHTML(row.project_url)}"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            View Project
-                        </a>
-                    ` : ""}
-
-                    <button data-edit-project="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-project="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No projects found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.description)}</p>
+                <p>Technologies: ${esc(r.technologies)}</p>
+                ${r.project_url ? `<a href="${esc(r.project_url)}" target="_blank" rel="noopener noreferrer">View Project</a>` : ""}
+                <button data-edit-project="${esc(r.id)}">Edit</button>
+                <button data-delete-project="${esc(r.id)}">Delete</button>
+            </article>`, "No projects found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // GALLERY
-    // -------------------------------------------------------
 
     async function loadGallery() {
         const box = $("galleryContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("member_gallery");
+            const list = await rows("member_gallery");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    ${row.image_url ? `
-                        <img src="${escapeHTML(row.image_url)}"
-                             alt="${escapeHTML(row.caption || row.title || "Gallery photo")}"
-                             style="max-width:100%;height:auto;">
-                    ` : ""}
-
-                    <h3>${escapeHTML(row.caption || row.title || "Photo")}</h3>
-                    <p>${escapeHTML(row.description || "")}</p>
-
-                    <button data-delete-gallery="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No gallery photos found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                ${r.image_url ? `<img src="${esc(r.image_url)}" alt="${esc(r.caption || r.title || "Gallery photo")}" style="max-width:100%;height:auto">` : ""}
+                <h3>${esc(r.caption || r.title || "Photo")}</h3>
+                <p>${esc(r.description)}</p>
+                <button data-delete-gallery="${esc(r.id)}">Delete</button>
+            </article>`, "No gallery photos found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // NEWS
-    // -------------------------------------------------------
 
     async function loadNews() {
         const box = $("newsContentList");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("news");
+            const list = await rows("news");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.content)}</p>
-                    <p>Status: ${row.published ? "Published" : "Draft"}</p>
-
-                    <button data-edit-news="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-news="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No news articles found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.content)}</p>
+                <p>Status: ${r.published ? "Published" : "Draft"}</p>
+                <button data-edit-news="${esc(r.id)}">Edit</button>
+                <button data-delete-news="${esc(r.id)}">Delete</button>
+            </article>`, "No news articles found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // ACHIEVEMENTS
-    // -------------------------------------------------------
 
     async function loadAchievements() {
         const box = $("achievementsContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("achievements");
+            const list = await rows("achievements");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.description)}</p>
-                    <p>Date: ${escapeHTML(row.date || "")}</p>
-
-                    <button data-edit-achievement="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-achievement="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No achievements found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.description)}</p>
+                <p>Date: ${esc(r.date)}</p>
+                <button data-edit-achievement="${esc(r.id)}">Edit</button>
+                <button data-delete-achievement="${esc(r.id)}">Delete</button>
+            </article>`, "No achievements found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // EVENTS
-    // -------------------------------------------------------
 
     async function loadEvents() {
         const box = $("eventsContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("events", "event_date");
+            const list = await rows("events", "event_date");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.description)}</p>
-                    <p>Date: ${escapeHTML(row.event_date)}</p>
-                    <p>Location: ${escapeHTML(row.location)}</p>
-                    <p>Category: ${escapeHTML(row.category)}</p>
-                    <p>Status: ${escapeHTML(row.status)}</p>
-
-                    <button data-edit-event="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-event="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No events found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.description)}</p>
+                <p>Date: ${esc(r.event_date)}</p>
+                <p>Location: ${esc(r.location)}</p>
+                <p>Category: ${esc(r.category)}</p>
+                <p>Status: ${esc(r.status)}</p>
+                <button data-edit-event="${esc(r.id)}">Edit</button>
+                <button data-delete-event="${esc(r.id)}">Delete</button>
+            </article>`, "No events found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // EVENT REGISTRATIONS
-    // -------------------------------------------------------
 
     async function loadEventRegistrations() {
         const box = $("eventRegistrationsContent");
-
         if (!box) return;
 
         try {
-            const { data: registrations, error } = await db
+            const { data, error } = await db
                 .from("event_registrations")
-                .select(`
-                    id,event_id,user_id,registered_at,status,
-                    attendance_status,attendee_name,attendee_email
-                `)
-                .order("registered_at", {
-                    ascending: false
-                });
+                .select("id,event_id,user_id,registered_at,status,attendance_status,attendee_name,attendee_email")
+                .order("registered_at", { ascending: false });
 
             if (error) throw error;
 
-            const rows = registrations || [];
+            const registrations = data || [];
+            const ids = [...new Set(registrations.map(r => r.event_id).filter(Boolean))];
 
-            const eventIds = [
-                ...new Set(
-                    rows.map(row => row.event_id).filter(Boolean)
-                )
-            ];
+            let eventRows = [];
 
-            let events = [];
-
-            if (eventIds.length) {
+            if (ids.length) {
                 const result = await db
                     .from("events")
                     .select("id,title,event_date,location")
-                    .in("id", eventIds);
+                    .in("id", ids);
 
                 if (result.error) throw result.error;
-
-                events = result.data || [];
+                eventRows = result.data || [];
             }
 
-            const eventLookup = {};
+            const eventMap = Object.fromEntries(eventRows.map(e => [e.id, e]));
 
-            events.forEach(event => {
-                eventLookup[event.id] = event;
-            });
+            render(box, registrations, r => {
+                const ev = eventMap[r.event_id] || {};
 
-            renderRecords(box, rows, row => {
-                const event = eventLookup[row.event_id] || {};
-
-                return `
-                    <article class="record-card">
-                        <h3>${escapeHTML(row.attendee_name || "Name unavailable")}</h3>
-
-                        <p>Email: ${escapeHTML(row.attendee_email || "Not provided")}</p>
-                        <p>Event: ${escapeHTML(event.title || "Unknown event")}</p>
-                        <p>Date: ${escapeHTML(event.event_date || "")}</p>
-                        <p>Location: ${escapeHTML(event.location || "")}</p>
-                        <p>Registration: ${escapeHTML(row.status || "registered")}</p>
-                        <p>Attendance: ${escapeHTML(row.attendance_status || "pending")}</p>
-
-                        <p>Registered: ${escapeHTML(
-                            row.registered_at
-                                ? new Date(row.registered_at).toLocaleString()
-                                : ""
-                        )}</p>
-
-                        <button data-attendance="attended"
-                                data-registration="${escapeHTML(row.id)}">
-                            Mark Attended
-                        </button>
-
-                        <button data-attendance="absent"
-                                data-registration="${escapeHTML(row.id)}">
-                            Mark Absent
-                        </button>
-
-                        <button data-attendance="pending"
-                                data-registration="${escapeHTML(row.id)}">
-                            Reset Attendance
-                        </button>
-                    </article>
-                `;
+                return `<article class="record-card">
+                    <h3>${esc(r.attendee_name || "Name unavailable")}</h3>
+                    <p>Email: ${esc(r.attendee_email || "Not provided")}</p>
+                    <p>Event: ${esc(ev.title || "Unknown event")}</p>
+                    <p>Date: ${esc(ev.event_date)}</p>
+                    <p>Location: ${esc(ev.location)}</p>
+                    <p>Registration: ${esc(r.status || "registered")}</p>
+                    <p>Attendance: ${esc(r.attendance_status || "pending")}</p>
+                    <p>Registered: ${esc(r.registered_at ? new Date(r.registered_at).toLocaleString() : "")}</p>
+                    <button data-attendance="attended" data-registration="${esc(r.id)}">Mark Attended</button>
+                    <button data-attendance="absent" data-registration="${esc(r.id)}">Mark Absent</button>
+                    <button data-attendance="pending" data-registration="${esc(r.id)}">Reset Attendance</button>
+                </article>`;
             }, "No event registrations found.");
-
-        } catch (error) {
-            showError(error, box);
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // PARTNER APPLICATIONS
-    // -------------------------------------------------------
 
     async function loadPartners() {
         const box = $("partnersContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("partner_applications");
+            const list = await rows("partner_applications");
+            const states = { pending: 0, approved: 0, rejected: 0 };
 
-            const pending = rows.filter(row =>
-                String(row.status || "pending").toLowerCase() === "pending"
-            ).length;
+            list.forEach(r => {
+                const s = String(r.status || "pending").toLowerCase();
+                if (states[s] !== undefined) states[s]++;
+            });
 
-            const approved = rows.filter(row =>
-                String(row.status || "pending").toLowerCase() === "approved"
-            ).length;
+            if ($("pendingApplications")) $("pendingApplications").textContent = states.pending;
+            if ($("approvedApplications")) $("approvedApplications").textContent = states.approved;
+            if ($("rejectedApplications")) $("rejectedApplications").textContent = states.rejected;
 
-            const rejected = rows.filter(row =>
-                String(row.status || "pending").toLowerCase() === "rejected"
-            ).length;
+            render(box, list, r => {
+                const status = String(r.status || "pending").toLowerCase();
 
-            if ($("pendingApplications")) {
-                $("pendingApplications").textContent = pending;
-            }
+                const actions = status === "pending" ? `
+                    <button class="approve-btn" data-partner-status="approved" data-partner-id="${esc(r.id)}">Approve</button>
+                    <button class="reject-btn" data-partner-status="rejected" data-partner-id="${esc(r.id)}">Reject</button>` :
+                    `<span class="application-status ${esc(status)}">${esc(status.toUpperCase())}</span>`;
 
-            if ($("approvedApplications")) {
-                $("approvedApplications").textContent = approved;
-            }
-
-            if ($("rejectedApplications")) {
-                $("rejectedApplications").textContent = rejected;
-            }
-
-            renderRecords(box, rows, row => {
-                const status = String(row.status || "pending").toLowerCase();
-
-                let actionButtons = "";
-
-                if (status === "pending") {
-                    actionButtons = `
-                        <button class="approve-btn"
-                            data-partner-status="approved"
-                            data-partner-id="${escapeHTML(row.id)}">
-                            Approve
-                        </button>
-
-                        <button class="reject-btn"
-                            data-partner-status="rejected"
-                            data-partner-id="${escapeHTML(row.id)}">
-                            Reject
-                        </button>
-                    `;
-                } else if (status === "approved") {
-                    actionButtons = `
-                        <span class="application-status approved">
-                            APPROVED
-                        </span>
-                    `;
-                } else if (status === "rejected") {
-                    actionButtons = `
-                        <span class="application-status rejected">
-                            REJECTED
-                        </span>
-                    `;
-                }
-
-                return `
-                    <article class="record-card">
-                        <h3>${escapeHTML(row.full_name || row.name || "Applicant")}</h3>
-                        <p>Email: ${escapeHTML(row.email || "")}</p>
-                        <p>Status: ${escapeHTML(status.toUpperCase())}</p>
-
-                        <div class="partner-actions">
-                            ${actionButtons}
-                        </div>
-                    </article>
-                `;
+                return `<article class="record-card">
+                    <h3>${esc(r.full_name || r.name || "Applicant")}</h3>
+                    <p>Email: ${esc(r.email)}</p>
+                    <p>Status: ${esc(status.toUpperCase())}</p>
+                    <div class="partner-actions">${actions}</div>
+                </article>`;
             }, "No partner applications found.");
-
-        } catch (error) {
-            showError(error, box);
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // SHARED RESOURCES
-    // -------------------------------------------------------
 
     async function loadResources() {
         const box = $("resourcesContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("shared_resources");
+            const list = await rows("shared_resources");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.description)}</p>
-
-                    <a href="${escapeHTML(row.url || "#")}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Open Resource
-                    </a>
-
-                    <button data-edit-resource="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-resource="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No shared resources found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.description)}</p>
+                <a href="${esc(r.url || "#")}" target="_blank" rel="noopener noreferrer">Open Resource</a>
+                <button data-edit-resource="${esc(r.id)}">Edit</button>
+                <button data-delete-resource="${esc(r.id)}">Delete</button>
+            </article>`, "No shared resources found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // ANNOUNCEMENTS
-    // -------------------------------------------------------
 
     async function loadAnnouncements() {
         const box = $("announcementsContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("announcements");
+            const list = await rows("announcements");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.title)}</h3>
-                    <p>${escapeHTML(row.content)}</p>
-
-                    <button data-edit-announcement="${escapeHTML(row.id)}">
-                        Edit
-                    </button>
-
-                    <button data-delete-announcement="${escapeHTML(row.id)}">
-                        Delete
-                    </button>
-                </article>
-            `, "No announcements found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.title)}</h3>
+                <p>${esc(r.content)}</p>
+                <button data-edit-announcement="${esc(r.id)}">Edit</button>
+                <button data-delete-announcement="${esc(r.id)}">Delete</button>
+            </article>`, "No announcements found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
-
-    // -------------------------------------------------------
-    // WEBSITE FEEDBACK
-    // -------------------------------------------------------
 
     async function loadFeedback() {
         const box = $("feedbackContent");
-
         if (!box) return;
 
         try {
-            const rows = await getRows("feedback");
+            const list = await rows("feedback");
 
-            renderRecords(box, rows, row => `
-                <article class="record-card">
-                    <h3>${escapeHTML(row.name || row.subject || "Feedback")}</h3>
-                    <p>Email: ${escapeHTML(row.email || "")}</p>
-                    <p>${escapeHTML(row.message || row.content || "")}</p>
-                </article>
-            `, "No website feedback found.");
-
-        } catch (error) {
-            showError(error, box);
+            render(box, list, r => `<article class="record-card">
+                <h3>${esc(r.name || r.subject || "Feedback")}</h3>
+                <p>Email: ${esc(r.email)}</p>
+                <p>${esc(r.message || r.content)}</p>
+            </article>`, "No website feedback found.");
+        } catch (e) {
+            errorMessage(e, box);
         }
     }
 
-    // -------------------------------------------------------
-    // WEBSITE ANALYTICS
-    // -------------------------------------------------------
+    // =========================================================
+    // ANALYTICS
+    // =========================================================
 
-    let digitalAnalyticsChart = null;
-    let analyticsVisitsData = [];
-    let analyticsCurrentSlide = 0;
-    let analyticsRealtimeChannel = null;
-    let analyticsSlideTimer = null;
+    let chart = null;
+    let visits = [];
+    let slideIndex = 0;
+    let realtimeChannel = null;
+    let slideTimer = null;
 
-    const analyticsSlides = [
+    const slides = [
         {
             title: "DAILY VISITOR TRAFFIC",
             number: "01 / 03",
@@ -780,120 +476,90 @@
         }
     ];
 
-    function dateKeyLocal(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const day = String(date.getDate()).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
+    function visitDate(value) {
+        const d = new Date(value);
+        return Number.isNaN(d.getTime()) ? null : d;
     }
 
-    function getVisitDate(value) {
-        const date = new Date(value);
-
-        return Number.isNaN(date.getTime()) ? null : date;
+    function dayKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function getAnalyticsChartData(slideIndex) {
+    function chartData(index) {
         const labels = [];
         const values = [];
 
-        if (slideIndex === 0) {
-            for (let offset = 6; offset >= 0; offset--) {
-                const date = new Date();
+        if (index === 0) {
+            for (let n = 6; n >= 0; n--) {
+                const d = new Date();
+                d.setDate(d.getDate() - n);
 
-                date.setDate(date.getDate() - offset);
-
-                const key = dateKeyLocal(date);
-
-                labels.push(date.toLocaleDateString(undefined, {
+                labels.push(d.toLocaleDateString(undefined, {
                     weekday: "short",
                     month: "short",
                     day: "numeric"
                 }));
 
-                values.push(analyticsVisitsData.filter(row => {
-                    const visitDate = getVisitDate(row.visited_at);
-
-                    return visitDate &&
-                        dateKeyLocal(visitDate) === key;
+                values.push(visits.filter(r => {
+                    const v = visitDate(r.visited_at);
+                    return v && dayKey(v) === dayKey(d);
                 }).length);
             }
+        } else if (index === 1) {
+            for (let n = 5; n >= 0; n--) {
+                const d = new Date();
+                d.setDate(1);
+                d.setMonth(d.getMonth() - n);
 
-        } else if (slideIndex === 1) {
-            for (let offset = 5; offset >= 0; offset--) {
-                const date = new Date();
-
-                date.setDate(1);
-                date.setMonth(date.getMonth() - offset);
-
-                const year = date.getFullYear();
-                const month = date.getMonth();
-
-                labels.push(date.toLocaleDateString(undefined, {
+                labels.push(d.toLocaleDateString(undefined, {
                     month: "short",
                     year: "2-digit"
                 }));
 
-                values.push(analyticsVisitsData.filter(row => {
-                    const visitDate = getVisitDate(row.visited_at);
-
-                    return visitDate &&
-                        visitDate.getFullYear() === year &&
-                        visitDate.getMonth() === month;
+                values.push(visits.filter(r => {
+                    const v = visitDate(r.visited_at);
+                    return v && v.getFullYear() === d.getFullYear() &&
+                        v.getMonth() === d.getMonth();
                 }).length);
             }
-
         } else {
             const years = [
                 ...new Set(
-                    analyticsVisitsData
-                        .map(row => getVisitDate(row.visited_at))
+                    visits.map(r => visitDate(r.visited_at))
                         .filter(Boolean)
-                        .map(date => date.getFullYear())
+                        .map(d => d.getFullYear())
                 )
             ].sort((a, b) => a - b);
 
-            if (!years.length) {
-                years.push(new Date().getFullYear());
-            }
+            if (!years.length) years.push(new Date().getFullYear());
 
-            years.forEach(year => {
-                labels.push(String(year));
-
-                values.push(analyticsVisitsData.filter(row => {
-                    const visitDate = getVisitDate(row.visited_at);
-
-                    return visitDate &&
-                        visitDate.getFullYear() === year;
-                }).length);
-            }
+            years.forEach(y => {
+                labels.push(String(y));
+                values.push(visits.filter(r =>
+                    visitDate(r.visited_at)?.getFullYear() === y
+                ).length);
+            });
         }
 
         return { labels, values };
     }
 
-    function showAnalyticsSlide(slideIndex) {
+    function showSlide(index) {
         const stage = $("analyticsChartStage");
         const canvas = $("digitalAnalyticsChart");
 
         if (!stage || !canvas || typeof Chart === "undefined") {
-            console.warn("Analytics carousel HTML or Chart.js is missing.");
+            console.warn("Analytics chart area or Chart.js missing.");
             return;
         }
 
-        analyticsCurrentSlide =
-            (slideIndex + analyticsSlides.length) % analyticsSlides.length;
-
-        const slide = analyticsSlides[analyticsCurrentSlide];
+        slideIndex = (index + slides.length) % slides.length;
+        const slide = slides[slideIndex];
 
         stage.classList.add("switching");
+        clearTimeout(slideTimer);
 
-        if (analyticsSlideTimer) {
-            clearTimeout(analyticsSlideTimer);
-        }
-
-        analyticsSlideTimer = setTimeout(() => {
+        slideTimer = setTimeout(() => {
             if ($("analyticsSlideNumber")) {
                 $("analyticsSlideNumber").textContent = slide.number;
             }
@@ -910,389 +576,247 @@
                 $("analyticsPeriod").textContent = slide.period;
             }
 
-            document.querySelectorAll(".analytics-dot").forEach((dot, index) => {
-                dot.classList.toggle(
-                    "active",
-                    index === analyticsCurrentSlide
-                );
-
-                dot.setAttribute(
-                    "aria-pressed",
-                    String(index === analyticsCurrentSlide)
-                );
+            document.querySelectorAll(".analytics-dot").forEach((dot, i) => {
+                dot.classList.toggle("active", i === slideIndex);
+                dot.setAttribute("aria-pressed", String(i === slideIndex));
             });
 
-            if (digitalAnalyticsChart) {
-                digitalAnalyticsChart.destroy();
-                digitalAnalyticsChart = null;
-            }
+            if (chart) chart.destroy();
 
-            const { labels, values } =
-                getAnalyticsChartData(analyticsCurrentSlide);
-
+            const { labels, values } = chartData(slideIndex);
             const ctx = canvas.getContext("2d");
-
             const gradient = ctx.createLinearGradient(
-                0,
-                0,
-                0,
-                stage.clientHeight || 350
+                0, 0, 0, stage.clientHeight || 350
             );
 
-            gradient.addColorStop(0, "rgba(0, 119, 204, 0.28)");
-            gradient.addColorStop(1, "rgba(0, 119, 204, 0.02)");
+            gradient.addColorStop(0, "rgba(0,119,204,.28)");
+            gradient.addColorStop(1, "rgba(0,119,204,.02)");
 
-            const palette = [
-                "#0877d1",
-                "#16a3e0",
-                "#5b7cfa",
-                "#13a89e",
-                "#e5a11a",
-                "#845ef7"
+            const colors = [
+                "#0877d1", "#16a3e0", "#5b7cfa",
+                "#13a89e", "#e5a11a", "#845ef7"
             ];
 
-            const barColors = labels.map((_, index) =>
-                palette[index % palette.length]
-            );
-
-            digitalAnalyticsChart = new Chart(ctx, {
+            chart = new Chart(ctx, {
                 type: slide.type,
-
                 data: {
                     labels,
-
                     datasets: [{
                         label: "Website Views",
                         data: values,
                         borderColor: "#0877d1",
-                        backgroundColor:
-                            slide.type === "line" ? gradient : barColors,
+                        backgroundColor: slide.type === "line"
+                            ? gradient
+                            : labels.map((_, i) => colors[i % colors.length]),
                         borderWidth: 3,
                         borderRadius: slide.type === "bar" ? 7 : 0,
-                        tension: 0.35,
+                        tension: .35,
                         fill: slide.type === "line",
-                        pointBackgroundColor: "#ffffff",
+                        pointBackgroundColor: "#fff",
                         pointBorderColor: "#0877d1",
                         pointBorderWidth: 3,
                         pointRadius: 5,
                         pointHoverRadius: 8
                     }]
                 },
-
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-
                     animation: {
-                        duration: 850,
+                        duration: 700,
                         easing: "easeOutQuart"
                     },
-
                     interaction: {
                         intersect: false,
                         mode: "index"
                     },
-
                     plugins: {
                         legend: {
-                            display: true,
-
                             labels: {
                                 color: "#243b53",
-                                usePointStyle: true,
-                                font: {
-                                    size: 12,
-                                    weight: "600"
-                                }
+                                usePointStyle: true
                             }
                         },
-
                         tooltip: {
-                            backgroundColor: "#ffffff",
+                            backgroundColor: "#fff",
                             titleColor: "#06366b",
                             bodyColor: "#243b53",
                             borderColor: "#cbdbea",
                             borderWidth: 1,
-                            padding: 12,
-                            displayColors: true
+                            padding: 12
                         }
                     },
-
                     scales: {
                         x: {
-                            ticks: {
-                                color: "#526579"
-                            },
-
-                            grid: {
-                                color: "rgba(100, 130, 160, 0.10)"
-                            },
-
-                            border: {
-                                color: "#dbe5ef"
-                            }
+                            ticks: { color: "#526579" },
+                            grid: { color: "rgba(100,130,160,.10)" }
                         },
-
                         y: {
                             beginAtZero: true,
-
                             ticks: {
                                 color: "#526579",
                                 precision: 0
                             },
-
-                            grid: {
-                                color: "rgba(100, 130, 160, 0.14)"
-                            },
-
-                            border: {
-                                color: "#dbe5ef"
-                            }
+                            grid: { color: "rgba(100,130,160,.14)" }
                         }
                     }
                 }
             });
 
             stage.classList.remove("switching");
-
-        }, 180);
+        }, 150);
     }
 
-    // -------------------------------------------------------
-    // LATEST 10 VISITORS
-    // -------------------------------------------------------
+    function renderVisitors() {
+        const tbody = $("recentWebsiteVisitors");
+        if (!tbody) return;
 
-    function renderLatestVisitors() {
-        const container = $("recentWebsiteVisitors");
-
-        if (!container) return;
-
-        const latest = [...analyticsVisitsData]
-            .filter(row => row.visited_at)
-            .sort((a, b) =>
-                new Date(b.visited_at) - new Date(a.visited_at)
-            )
+        const latest = [...visits]
+            .filter(r => r.visited_at)
+            .sort((a, b) => new Date(b.visited_at) - new Date(a.visited_at))
             .slice(0, 10);
 
         if (!latest.length) {
-            container.innerHTML = `
-                <tr>
-                    <td colspan="5">
-                        No website views have been recorded yet.
-                    </td>
-                </tr>
-            `;
-
+            tbody.innerHTML = `<tr><td colspan="5">No website views have been recorded yet.</td></tr>`;
             return;
         }
 
-        container.innerHTML = latest.map((visitor, index) => {
-            const date = getVisitDate(visitor.visited_at);
+        tbody.innerHTML = latest.map((r, i) => {
+            const d = visitDate(r.visited_at);
 
-            const formattedDate = date
-                ? date.toLocaleString(undefined, {
-                    year: "numeric",
-                    month: "2-digit",
-                    day: "2-digit",
-                    hour: "numeric",
-                    minute: "2-digit",
-                    second: "2-digit"
-                })
-                : "Unknown date";
-
-            return `
-                <tr>
-                    <td>${index + 1}</td>
-                    <td>${escapeHTML(visitor.location_city || "Unknown City")}</td>
-                    <td>${escapeHTML(visitor.location_country || "Unknown Country")}</td>
-                    <td>${escapeHTML(visitor.device_type || "Unknown Device")}</td>
-                    <td>${escapeHTML(formattedDate)}</td>
-                </tr>
-            `;
+            return `<tr>
+                <td>${i + 1}</td>
+                <td>${esc(r.location_city || "Unknown City")}</td>
+                <td>${esc(r.location_country || "Unknown Country")}</td>
+                <td>${esc(r.device_type || "Unknown Device")}</td>
+                <td>${esc(d ? d.toLocaleString() : "Unknown date")}</td>
+            </tr>`;
         }).join("");
     }
 
-    async function loadWebsiteAnalytics() {
+    async function loadAnalytics() {
         const { data, error } = await db
             .from("website_visits")
             .select("*")
-            .order("visited_at", {
-                ascending: false
-            });
+            .order("visited_at", { ascending: false });
 
         if (error) {
-            console.error("Website analytics failed:", error.message);
+            console.error("Analytics query failed:", error);
 
-            const visitorTable = $("recentWebsiteVisitors");
-
-            if (visitorTable) {
-                visitorTable.innerHTML = `
-                    <tr>
-                        <td colspan="5">
-                            Unable to load visitor data.
-                            Check Supabase access and table policies.
-                        </td>
-                    </tr>
-                `;
+            if ($("recentWebsiteVisitors")) {
+                $("recentWebsiteVisitors").innerHTML =
+                    `<tr><td colspan="5">Unable to load visitor data. Check Supabase policies.</td></tr>`;
             }
 
             return;
         }
 
-        analyticsVisitsData = data || [];
+        visits = data || [];
 
-        const todayKey = dateKeyLocal(new Date());
+        const today = dayKey(new Date());
 
-        const todayCount = analyticsVisitsData.filter(row => {
-            const visitDate = getVisitDate(row.visited_at);
-
-            return visitDate &&
-                dateKeyLocal(visitDate) === todayKey;
+        const todayTotal = visits.filter(r => {
+            const d = visitDate(r.visited_at);
+            return d && dayKey(d) === today;
         }).length;
 
         if ($("analyticsTotalVisits")) {
-            $("analyticsTotalVisits").textContent =
-                analyticsVisitsData.length.toLocaleString();
+            $("analyticsTotalVisits").textContent = visits.length.toLocaleString();
         }
 
         if ($("analyticsTodayVisits")) {
-            $("analyticsTodayVisits").textContent =
-                todayCount.toLocaleString();
+            $("analyticsTodayVisits").textContent = todayTotal.toLocaleString();
         }
 
-        renderLatestVisitors();
-        showAnalyticsSlide(analyticsCurrentSlide);
+        renderVisitors();
+        showSlide(slideIndex);
     }
 
-    // -------------------------------------------------------
-    // ANALYTICS CAROUSEL CONTROLS
-    // -------------------------------------------------------
+    function setupAnalyticsControls() {
+        $("analyticsPrev")?.addEventListener("click", () =>
+            showSlide(slideIndex - 1)
+        );
 
-    function setupAnalyticsCarousel() {
-        $("analyticsPrev")?.addEventListener("click", () => {
-            showAnalyticsSlide(analyticsCurrentSlide - 1);
-        });
-
-        $("analyticsNext")?.addEventListener("click", () => {
-            showAnalyticsSlide(analyticsCurrentSlide + 1);
-        });
+        $("analyticsNext")?.addEventListener("click", () =>
+            showSlide(slideIndex + 1)
+        );
 
         document.querySelectorAll(".analytics-dot").forEach(dot => {
             dot.addEventListener("click", () => {
-                const index = Number(dot.dataset.slide);
-
-                if (Number.isInteger(index)) {
-                    showAnalyticsSlide(index);
-                }
+                const n = Number(dot.dataset.slide);
+                if (Number.isInteger(n)) showSlide(n);
             });
         });
 
         const stage = $("analyticsChartStage");
 
         if (stage) {
-            let touchStartX = 0;
+            let startX = 0;
 
-            stage.addEventListener("touchstart", event => {
-                touchStartX = event.changedTouches[0].screenX;
-            }, {
-                passive: true
-            });
+            stage.addEventListener("touchstart", e => {
+                startX = e.changedTouches[0].screenX;
+            }, { passive: true });
 
-            stage.addEventListener("touchend", event => {
-                const touchEndX = event.changedTouches[0].screenX;
-                const difference = touchEndX - touchStartX;
+            stage.addEventListener("touchend", e => {
+                const diff = e.changedTouches[0].screenX - startX;
 
-                if (Math.abs(difference) > 55) {
-                    showAnalyticsSlide(
-                        analyticsCurrentSlide +
-                        (difference < 0 ? 1 : -1)
-                    );
+                if (Math.abs(diff) > 55) {
+                    showSlide(slideIndex + (diff < 0 ? 1 : -1));
                 }
-            }, {
-                passive: true
-            });
+            }, { passive: true });
         }
     }
 
-    // -------------------------------------------------------
-    // REALTIME WEBSITE VISITS
-    // -------------------------------------------------------
+    function startRealtime() {
+        if (realtimeChannel) return;
 
-    function startWebsiteVisitsRealtime() {
-        if (analyticsRealtimeChannel) return;
-
-        analyticsRealtimeChannel = db
-            .channel("admin-live-website-visits")
-
+        realtimeChannel = db.channel("admin-live-website-visits")
             .on("postgres_changes", {
                 event: "INSERT",
                 schema: "public",
                 table: "website_visits"
             }, payload => {
+                if (!payload?.new) return;
 
-                if (payload?.new) {
-                    analyticsVisitsData.unshift(payload.new);
+                visits.unshift(payload.new);
+                visits.sort((a, b) =>
+                    new Date(b.visited_at) - new Date(a.visited_at)
+                );
 
-                    analyticsVisitsData = analyticsVisitsData
-                        .sort((a, b) =>
-                            new Date(b.visited_at) - new Date(a.visited_at)
-                        );
+                renderVisitors();
+                showSlide(slideIndex);
 
-                    renderLatestVisitors();
-                    showAnalyticsSlide(analyticsCurrentSlide);
-
-                    if ($("analyticsTotalVisits")) {
-                        $("analyticsTotalVisits").textContent =
-                            analyticsVisitsData.length.toLocaleString();
-                    }
-
-                    const visitDate =
-                        getVisitDate(payload.new.visited_at);
-
-                    if (
-                        visitDate &&
-                        dateKeyLocal(visitDate) === dateKeyLocal(new Date())
-                    ) {
-                        if ($("analyticsTodayVisits")) {
-                            const current = Number(
-                                $("analyticsTodayVisits")
-                                    .textContent
-                                    .replace(/,/g, "")
-                            ) || 0;
-
-                            $("analyticsTodayVisits").textContent =
-                                (current + 1).toLocaleString();
-                        }
-                    }
-
-                } else {
-                    loadWebsiteAnalytics();
+                if ($("analyticsTotalVisits")) {
+                    $("analyticsTotalVisits").textContent = visits.length.toLocaleString();
                 }
 
-            })
+                const d = visitDate(payload.new.visited_at);
 
+                if (d && dayKey(d) === dayKey(new Date()) && $("analyticsTodayVisits")) {
+                    const n = Number(
+                        $("analyticsTodayVisits").textContent.replace(/,/g, "")
+                    ) || 0;
+
+                    $("analyticsTodayVisits").textContent = (n + 1).toLocaleString();
+                }
+            })
             .subscribe(status => {
                 if (status === "SUBSCRIBED") {
                     console.log("Live website visit updates connected.");
-                } else if (
-                    status === "CHANNEL_ERROR" ||
-                    status === "TIMED_OUT"
-                ) {
-                    console.warn(
-                        "Realtime visitor updates unavailable:",
-                        status
-                    );
+                }
+
+                if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                    console.warn("Realtime visitor updates unavailable:", status);
                 }
             });
     }
 
-    // -------------------------------------------------------
-    // GENERIC FORM SAVE HELPER
-    // -------------------------------------------------------
+    // =========================================================
+    // FORMS
+    // =========================================================
 
     function setupSaveForm(formId, table, fields, idField) {
         const form = $(formId);
-
         if (!form) return;
 
         form.addEventListener("submit", async event => {
@@ -1302,10 +826,12 @@
                 const record = {};
 
                 fields.forEach(([column, elementId]) => {
-                    const element = $(elementId);
+                    const el = $(elementId);
 
-                    if (element) {
-                        record[column] = element.value.trim();
+                    if (el) {
+                        record[column] = el.type === "checkbox"
+                            ? el.checked
+                            : el.value.trim();
                     }
                 });
 
@@ -1323,19 +849,13 @@
                     $(idField).value = "";
                 }
 
-                showMessage("Record saved successfully.");
-
+                message("Record saved successfully.");
                 await refreshAll();
-
-            } catch (error) {
-                showError(error);
+            } catch (e) {
+                errorMessage(e);
             }
         });
     }
-
-    // -------------------------------------------------------
-    // EDIT RECORD HELPER
-    // -------------------------------------------------------
 
     async function editRecord(table, id, mapping) {
         try {
@@ -1348,21 +868,22 @@
             if (error) throw error;
 
             mapping.forEach(([column, elementId]) => {
-                if ($(elementId)) {
-                    $(elementId).value = data[column] ?? "";
+                const el = $(elementId);
+
+                if (el) {
+                    if (el.type === "checkbox") {
+                        el.checked = Boolean(data[column]);
+                    } else {
+                        el.value = data[column] ?? "";
+                    }
                 }
             });
 
-            showMessage("Record loaded for editing.");
-
-        } catch (error) {
-            showError(error);
+            message("Record loaded for editing.");
+        } catch (e) {
+            errorMessage(e);
         }
     }
-
-    // -------------------------------------------------------
-    // FORM SETUP
-    // -------------------------------------------------------
 
     function setupForms() {
         setupSaveForm("teamForm", "team_members", [
@@ -1409,24 +930,18 @@
             ["content", "announcementContent"]
         ], "announcementId");
 
-        // NEWS FORM
-        const newsForm = $("newsForm");
+        const form = $("newsForm");
 
-        if (newsForm) {
-            newsForm.addEventListener("submit", async event => {
+        if (form) {
+            form.addEventListener("submit", async event => {
                 event.preventDefault();
 
                 try {
                     const record = {
                         title: $("newsTitle")?.value.trim() || "",
-
-                        content:
-                            $("newsContentInput")?.value.trim() ||
-                            $("newsContent")?.value.trim() ||
-                            "",
-
+                        content: $("newsContentInput")?.value.trim() ||
+                            $("newsContent")?.value.trim() || "",
                         image_url: $("newsImage")?.value.trim() || "",
-
                         published: $("newsPublished")?.checked || false
                     };
 
@@ -1438,198 +953,91 @@
 
                     if (result.error) throw result.error;
 
-                    newsForm.reset();
+                    form.reset();
 
                     if ($("newsId")) {
                         $("newsId").value = "";
                     }
 
-                    showMessage("News article saved successfully.");
-
+                    message("News article saved successfully.");
                     await refreshAll();
-
-                } catch (error) {
-                    showError(error);
+                } catch (e) {
+                    errorMessage(e);
                 }
             });
         }
     }
 
-    // -------------------------------------------------------
-    // ACTION HANDLERS
-    // -------------------------------------------------------
+    // =========================================================
+    // EDIT / DELETE / PARTNER / ATTENDANCE ACTIONS
+    // =========================================================
 
     function setupActions() {
         document.addEventListener("click", async event => {
-
             const target = event.target.closest("button");
-
             if (!target) return;
 
-            // TEAM DELETE
-            if (target.dataset.deleteTeam) {
-                if (!confirm("Delete this team member?")) return;
+            const deleteActions = [
+                ["deleteTeam", "team_members", loadTeam],
+                ["deleteProject", "member_projects", loadProjects],
+                ["deleteGallery", "member_gallery", loadGallery],
+                ["deleteNews", "news", loadNews],
+                ["deleteAchievement", "achievements", loadAchievements],
+                ["deleteEvent", "events", loadEvents],
+                ["deleteResource", "shared_resources", loadResources],
+                ["deleteAnnouncement", "announcements", loadAnnouncements]
+            ];
 
-                if (await deleteRecord(
-                    "team_members",
-                    target.dataset.deleteTeam
-                )) {
-                    await loadTeam();
-                    await updateStats();
+            for (const [key, table, reload] of deleteActions) {
+                if (target.dataset[key]) {
+                    if (!confirm("Delete this record? This action cannot be undone.")) {
+                        return;
+                    }
+
+                    if (await deleteRecord(table, target.dataset[key])) {
+                        await reload();
+                        await updateStats();
+
+                        if (table === "events") {
+                            await loadEventRegistrations();
+                        }
+                    }
+
+                    return;
                 }
-
-                return;
             }
 
-            // TEAM EDIT
-            if (target.dataset.editTeam) {
-                await editRecord("team_members", target.dataset.editTeam, [
+            const editActions = [
+                ["editTeam", "team_members", [
                     ["name", "teamName"],
                     ["role", "teamRole"],
                     ["bio", "teamBio"],
                     ["skills", "teamSkills"],
                     ["achievements", "teamAchievements"],
                     ["image_url", "teamImage"]
-                ]);
+                ], "teamMemberId"],
 
-                if ($("teamMemberId")) {
-                    $("teamMemberId").value = target.dataset.editTeam;
-                }
-
-                return;
-            }
-
-            // PROJECT DELETE
-            if (target.dataset.deleteProject) {
-                if (!confirm("Delete this project?")) return;
-
-                if (await deleteRecord(
-                    "member_projects",
-                    target.dataset.deleteProject
-                )) {
-                    await loadProjects();
-                    await updateStats();
-                }
-
-                return;
-            }
-
-            // PROJECT EDIT
-            if (target.dataset.editProject) {
-                await editRecord("member_projects", target.dataset.editProject, [
+                ["editProject", "member_projects", [
                     ["title", "projectTitle"],
                     ["description", "projectDescription"],
                     ["technologies", "projectTechnologies"],
                     ["project_url", "projectLink"]
-                ]);
+                ], "projectId"],
 
-                if ($("projectId")) {
-                    $("projectId").value = target.dataset.editProject;
-                }
-
-                return;
-            }
-
-            // GALLERY DELETE
-            if (target.dataset.deleteGallery) {
-                if (!confirm("Delete this gallery item?")) return;
-
-                if (await deleteRecord(
-                    "member_gallery",
-                    target.dataset.deleteGallery
-                )) {
-                    await loadGallery();
-                    await updateStats();
-                }
-
-                return;
-            }
-
-            // NEWS DELETE
-            if (target.dataset.deleteNews) {
-                if (!confirm("Delete this news article?")) return;
-
-                if (await deleteRecord(
-                    "news",
-                    target.dataset.deleteNews
-                )) {
-                    await loadNews();
-                    await updateStats();
-                }
-
-                return;
-            }
-
-            // NEWS EDIT
-            if (target.dataset.editNews) {
-                await editRecord("news", target.dataset.editNews, [
+                ["editNews", "news", [
                     ["title", "newsTitle"],
                     ["content", "newsContentInput"],
                     ["image_url", "newsImage"],
                     ["published", "newsPublished"]
-                ]);
+                ], "newsId"],
 
-                if ($("newsId")) {
-                    $("newsId").value = target.dataset.editNews;
-                }
+                ["editAchievement", "achievements", [
+                    ["title", "achievementTitle"],
+                    ["description", "achievementDescription"],
+                    ["date", "achievementDate"]
+                ], "achievementId"],
 
-                return;
-            }
-
-            // ACHIEVEMENT DELETE
-            if (target.dataset.deleteAchievement) {
-                if (!confirm("Delete this achievement?")) return;
-
-                if (await deleteRecord(
-                    "achievements",
-                    target.dataset.deleteAchievement
-                )) {
-                    await loadAchievements();
-                    await updateStats();
-                }
-
-                return;
-            }
-
-            // ACHIEVEMENT EDIT
-            if (target.dataset.editAchievement) {
-                await editRecord(
-                    "achievements",
-                    target.dataset.editAchievement,
-                    [
-                        ["title", "achievementTitle"],
-                        ["description", "achievementDescription"],
-                        ["date", "achievementDate"]
-                    ]
-                );
-
-                if ($("achievementId")) {
-                    $("achievementId").value =
-                        target.dataset.editAchievement;
-                }
-
-                return;
-            }
-
-            // EVENT DELETE
-            if (target.dataset.deleteEvent) {
-                if (!confirm("Delete this event?")) return;
-
-                if (await deleteRecord(
-                    "events",
-                    target.dataset.deleteEvent
-                )) {
-                    await loadEvents();
-                    await loadEventRegistrations();
-                    await updateStats();
-                }
-
-                return;
-            }
-
-            // EVENT EDIT
-            if (target.dataset.editEvent) {
-                await editRecord("events", target.dataset.editEvent, [
+                ["editEvent", "events", [
                     ["title", "eventTitle"],
                     ["description", "eventDescription"],
                     ["location", "eventLocation"],
@@ -1638,34 +1046,44 @@
                     ["end_time", "eventEndTime"],
                     ["category", "eventCategory"],
                     ["status", "eventStatus"]
-                ]);
+                ], "eventId"],
 
-                if ($("eventId")) {
-                    $("eventId").value = target.dataset.editEvent;
+                ["editResource", "shared_resources", [
+                    ["title", "resourceTitle"],
+                    ["description", "resourceDescription"],
+                    ["url", "resourceURL"],
+                    ["category", "resourceCategory"]
+                ], "resourceId"],
+
+                ["editAnnouncement", "announcements", [
+                    ["title", "announcementTitle"],
+                    ["content", "announcementContent"]
+                ], "announcementId"]
+            ];
+
+            for (const [key, table, mapping, idField] of editActions) {
+                if (target.dataset[key]) {
+                    await editRecord(table, target.dataset[key], mapping);
+
+                    if ($(idField)) {
+                        $(idField).value = target.dataset[key];
+                    }
+
+                    return;
                 }
-
-                return;
             }
 
-            // EVENT ATTENDANCE
-            if (
-                target.dataset.attendance &&
-                target.dataset.registration
-            ) {
+            if (target.dataset.attendance && target.dataset.registration) {
                 const status = target.dataset.attendance;
-                const registrationId = target.dataset.registration;
 
                 if (!["attended", "absent", "pending"].includes(status)) {
-                    alert("Invalid attendance status.");
-                    return;
+                    return alert("Invalid attendance status.");
                 }
 
                 if (await updateRecord(
                     "event_registrations",
-                    registrationId,
-                    {
-                        attendance_status: status
-                    }
+                    target.dataset.registration,
+                    { attendance_status: status }
                 )) {
                     await loadEventRegistrations();
                 }
@@ -1673,87 +1091,17 @@
                 return;
             }
 
-            // RESOURCE DELETE
-            if (target.dataset.deleteResource) {
-                if (!confirm("Delete this shared resource?")) return;
-
-                if (await deleteRecord(
-                    "shared_resources",
-                    target.dataset.deleteResource
-                )) {
-                    await loadResources();
-                }
-
-                return;
-            }
-
-            // RESOURCE EDIT
-            if (target.dataset.editResource) {
-                await editRecord(
-                    "shared_resources",
-                    target.dataset.editResource,
-                    [
-                        ["title", "resourceTitle"],
-                        ["description", "resourceDescription"],
-                        ["url", "resourceURL"],
-                        ["category", "resourceCategory"]
-                    ]
-                );
-
-                if ($("resourceId")) {
-                    $("resourceId").value = target.dataset.editResource;
-                }
-
-                return;
-            }
-
-            // ANNOUNCEMENT DELETE
-            if (target.dataset.deleteAnnouncement) {
-                if (!confirm("Delete this announcement?")) return;
-
-                if (await deleteRecord(
-                    "announcements",
-                    target.dataset.deleteAnnouncement
-                )) {
-                    await loadAnnouncements();
-                }
-
-                return;
-            }
-
-            // ANNOUNCEMENT EDIT
-            if (target.dataset.editAnnouncement) {
-                await editRecord(
-                    "announcements",
-                    target.dataset.editAnnouncement,
-                    [
-                        ["title", "announcementTitle"],
-                        ["content", "announcementContent"]
-                    ]
-                );
-
-                if ($("announcementId")) {
-                    $("announcementId").value =
-                        target.dataset.editAnnouncement;
-                }
-
-                return;
-            }
-
-            // PARTNER APPROVE / REJECT
-            if (
-                target.dataset.partnerStatus &&
-                target.dataset.partnerId
-            ) {
+            if (target.dataset.partnerStatus && target.dataset.partnerId) {
                 const status = target.dataset.partnerStatus;
                 const id = target.dataset.partnerId;
 
                 if (!["approved", "rejected"].includes(status)) {
-                    alert("Invalid application status.");
-                    return;
+                    return alert("Invalid application status.");
                 }
 
                 target.disabled = true;
+
+                const oldText = target.textContent;
                 target.textContent = "Saving...";
 
                 try {
@@ -1765,41 +1113,26 @@
 
                     if (error) throw error;
 
-                    if (!data || data.length === 0) {
-                        alert(
-                            "No application was updated. Check the ID and Supabase admin permissions."
-                        );
-
-                        return;
+                    if (!data?.length) {
+                        throw new Error("No application updated. Check ID and admin RLS permissions.");
                     }
 
-                    showMessage(
-                        "Application successfully " + status + "."
-                    );
-
+                    message(`Application successfully ${status}.`);
                     await loadPartners();
                     await updateStats();
-
-                } catch (error) {
-                    console.error(
-                        "Partner status update failed:",
-                        error
-                    );
-
-                    alert("Supabase error: " + error.message);
-
+                } catch (e) {
+                    alert("Partner application update failed: " + (e.message || e));
                 } finally {
                     target.disabled = false;
+                    target.textContent = oldText;
                 }
-
-                return;
             }
         });
     }
 
-    // -------------------------------------------------------
-    // REFRESH ALL DASHBOARD SECTIONS
-    // -------------------------------------------------------
+    // =========================================================
+    // REFRESH AND STARTUP
+    // =========================================================
 
     async function refreshAll() {
         await Promise.allSettled([
@@ -1815,54 +1148,37 @@
             loadResources(),
             loadAnnouncements(),
             loadFeedback(),
-            loadWebsiteAnalytics()
+            loadAnalytics()
         ]);
     }
 
-    // -------------------------------------------------------
-    // INITIALIZE ADMIN DASHBOARD
-    // -------------------------------------------------------
-
     async function initializeDashboard() {
         try {
-            const verified = await verifyAdmin();
-
-            if (!verified) return;
+            if (!await verifyAdmin()) return;
 
             setupNavigation();
-            setupAnalyticsCarousel();
+            setupAnalyticsControls();
             setupForms();
             setupActions();
 
-            const logoutButton =
-                $("logoutButton") ||
+            const logoutButton = $("logoutButton") ||
                 document.querySelector("[data-admin-logout]");
 
-            if (logoutButton) {
-                logoutButton.addEventListener("click", logout);
-            }
+            logoutButton?.addEventListener("click", logout);
 
             await refreshAll();
+            startRealtime();
 
-            startWebsiteVisitsRealtime();
-
-            console.log(
-                "THREE MEN ARMY Admin Dashboard initialized."
-            );
-
-        } catch (error) {
-            showError(error);
-
-            console.error(
-                "Dashboard initialization failed:",
-                error
-            );
+            console.log("THREE MEN ARMY Admin Dashboard initialized.");
+        } catch (e) {
+            errorMessage(e);
+            console.error("Dashboard initialization failed:", e);
         }
     }
 
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeDashboard
-    );
-
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeDashboard, { once: true });
+    } else {
+        initializeDashboard();
+    }
 })();
