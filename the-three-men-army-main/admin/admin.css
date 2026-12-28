@@ -523,21 +523,43 @@ body {
     position: relative;
     z-index: 10;
 }
-/* ADMIN GALLERY PHOTOS */
+/* =========================================
+   THREE MEN ARMY ADMIN GALLERY — CIRCULAR
+========================================= */
 
 #galleryContent .gallery-photo {
     display: block !important;
-    width: 100% !important;
-    max-width: 400px;
-    height: 240px !important;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid #d4af37;
-    margin: 12px auto;
+
+    width: 160px !important;
+    height: 160px !important;
+
+    min-width: 160px !important;
+    max-width: 160px !important;
+
+    min-height: 160px !important;
+    max-height: 160px !important;
+
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+
+    border-radius: 50% !important;
+    border: 4px solid #d4af37 !important;
+
+    margin: 15px auto !important;
+
+    cursor: zoom-in !important;
     opacity: 1 !important;
     visibility: visible !important;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease !important;
 }
 
+#galleryContent .gallery-photo:hover {
+    transform: scale(1.12) !important;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.7) !important;
+}
 /* DIGITAL ANALYTICS CAROUSEL */
 
 .digital-analytics {
