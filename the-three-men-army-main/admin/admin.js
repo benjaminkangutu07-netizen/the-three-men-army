@@ -1324,18 +1324,18 @@
                     await loadEventRegistrations();
                 }
             }
+// PARTNER APPLICATION STATUS
+if (target.dataset.partnerStatus && target.dataset.partnerId) {
+    const status = target.dataset.partnerStatus;
+    const id = target.dataset.partnerId;
 
-            // PARTNER APPLICATION STATUS
-            if (target.dataset.partnerStatus && target.dataset.partnerId) {
-                const status = target.dataset.partnerStatus;
-                const id = target.dataset.partnerId;
+    if (await updateRecord("partner_applications", id, { status })) {
+        await loadPartners();
+        await updateStats();
+    }
 
-                if (await updateRecord("partner_applications", id, { status })) {
-                    await loadPartners();
-                    await updateStats();
-                }
-            }
-
+    return;
+}
             // RESOURCE DELETE
             if (target.dataset.deleteResource) {
                 if (!confirm("Delete this shared resource?")) return;
