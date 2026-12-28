@@ -979,3 +979,37 @@ body {
     transform: scale(1.08) !important;
     box-shadow: 0 0 22px rgba(212, 175, 55, 0.65) !important;
 }
+/* GALLERY CLICK-TO-ZOOM LIGHTBOX */
+
+#galleryLightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(3, 10, 25, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+#galleryLightboxImage {
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 4px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+#galleryLightboxClose {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 45px;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
