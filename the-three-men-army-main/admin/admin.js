@@ -1421,67 +1421,99 @@ async function loadPartners() {
             }
         });
     }
-// -------------------------------------------------------
-// PARTNER APPLICATION STATUS
-// -------------------------------------------------------
-
-const partnerButton = target.closest(
-    "button[data-partner-status][data-partner-id]"
-);
-
-if (partnerButton) {
-    const status = partnerButton.dataset.partnerStatus;
-    const id = partnerButton.dataset.partnerId;
-
-    if (!["approved", "rejected"].includes(status)) {
-        alert("Invalid application status.");
-        return;
-    }
-
-    partnerButton.disabled = true;
-    partnerButton.textContent = "Saving...";
-
-    try {
-        const { data, error } = await db
-            .from("partner_applications")
-            .update({ status: status })
-            .eq("id", id)
-            .select();
-
-        if (error) {
-            console.error("Supabase partner update error:", error);
-            alert("Supabase error: " + error.message);
-            return;
-        }
-
-        if (!data || data.length === 0) {
-            alert(
-                "No application was updated. Check the application ID and Supabase admin permissions."
+               // PARTNER APPLICATION APPROVAL / REJECTION
+            const partnerButton = target.closest(
+                "button[data-partner-status][data-partner-id]"
             );
-            return;
+
+            if (partnerButton) {
+                const status = partnerButton.dataset.partnerStatus;
+                const id = partnerButton.dataset.partnerId;
+
+                if (!["approved", "rejected"].includes(status)) {
+                    alert("Invalid application status.");
+                    return;
+                }
+
+                partnerButton.disabled = true;
+                partnerButton.textContent = "Saving...";
+
+                try {
+                    const { data, error } = await db
+                        .from("partner_applications")
+                        .update({ status })
+                        .eq("id", id)
+                        .select();
+
+                    if (error) throw error;
+
+                    if (!data || data.length === 0) {
+                        alert(
+                            "No application was updated. Check the ID and Supabase admin permissions."
+                        );
+                        return;
+                    }
+
+                    showMessage("Application successfully " + status + ".");
+
+                    await loadPartners();
+                    await updateStats();
+
+                } catch (error) {
+                    console.error("Partner status update failed:", error);
+                    alert("Supabase error: " + error.message);
+                } finally {
+                    partnerButton.disabled = false;
+                }
+
+                return;
+            }
+    // UPDATE A DATABASE RECORD
+    async function updateRecord(table, id, values) {
+        try {
+            const { data, error } = await db
+                .from(table)
+                .update(values)
+                .eq("id", id)
+                .select();
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                showMessage(
+                    "No record was updated. Check permissions and record ID.",
+                    "#dc2626"
+                );
+                return false;
+            }
+
+            showMessage("Record updated successfully.");
+            return true;
+
+        } catch (error) {
+            showError(error);
+            return false;
         }
-
-        showMessage(
-            "Application successfully " + status + "."
-        );
-
-        await loadPartners();
-        await updateStats();
-
-    } catch (error) {
-        console.error("Partner status update failed:", error);
-
-        alert(
-            "Update failed: " +
-            (error.message || String(error))
-        );
-
-    } finally {
-        partnerButton.disabled = false;
     }
 
-    return;
-}
+    // DELETE A DATABASE RECORD
+    async function deleteRecord(table, id) {
+        try {
+            const { error } = await db
+                .from(table)
+                .delete()
+                .eq("id", id);
+
+            if (error) throw error;
+
+            showMessage("Record deleted successfully.");
+            return true;
+
+        } catch (error) {
+            showError(error);
+            return false;
+        }
+    }
     // -------------------------------------------------------
     // REFRESH ALL DASHBOARD SECTIONS
     // -------------------------------------------------------
