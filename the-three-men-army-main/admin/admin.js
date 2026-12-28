@@ -521,38 +521,90 @@
         }
     }
 
-    // -------------------------------------------------------
-    // PARTNER APPLICATIONS
-    // -------------------------------------------------------
+ // -------------------------------------------------------
+// PARTNER APPLICATIONS
+// -------------------------------------------------------
 
-    async function loadPartners() {
-        const box = $("partnersContent");
-        if (!box) return;
+async function loadPartners() {
+    const box = $("partnersContent");
+    if (!box) return;
 
-        try {
-            const rows = await getRows("partner_applications");
-            const pending = rows.filter(row => row.status === "pending").length;
-            const approved = rows.filter(row => row.status === "approved").length;
-            const rejected = rows.filter(row => row.status === "rejected").length;
+    try {
+        const rows = await getRows("partner_applications");
 
-            if ($("pendingApplications")) $("pendingApplications").textContent = pending;
-            if ($("approvedApplications")) $("approvedApplications").textContent = approved;
-            if ($("rejectedApplications")) $("rejectedApplications").textContent = rejected;
+        const pending = rows.filter(row =>
+            String(row.status || "pending").toLowerCase() === "pending"
+        ).length;
 
-            renderRecords(box, rows, row => `
+        const approved = rows.filter(row =>
+            String(row.status || "pending").toLowerCase() === "approved"
+        ).length;
+
+        const rejected = rows.filter(row =>
+            String(row.status || "pending").toLowerCase() === "rejected"
+        ).length;
+
+        if ($("pendingApplications"))
+            $("pendingApplications").textContent = pending;
+
+        if ($("approvedApplications"))
+            $("approvedApplications").textContent = approved;
+
+        if ($("rejectedApplications"))
+            $("rejectedApplications").textContent = rejected;
+
+        renderRecords(box, rows, row => {
+            const status = String(row.status || "pending").toLowerCase();
+
+            let actionButtons = "";
+
+            if (status === "pending") {
+                actionButtons = `
+                    <button class="approve-btn"
+                        data-partner-status="approved"
+                        data-partner-id="${escapeHTML(row.id)}">
+                        Approve
+                    </button>
+
+                    <button class="reject-btn"
+                        data-partner-status="rejected"
+                        data-partner-id="${escapeHTML(row.id)}">
+                        Reject
+                    </button>
+                `;
+            } else if (status === "approved") {
+                actionButtons = `
+                    <span class="application-status approved">
+                        APPROVED
+                    </span>
+                `;
+            } else if (status === "rejected") {
+                actionButtons = `
+                    <span class="application-status rejected">
+                        REJECTED
+                    </span>
+                `;
+            }
+
+            return `
                 <article class="record-card">
                     <h3>${escapeHTML(row.full_name || row.name || "Applicant")}</h3>
-                    <p>Email: ${escapeHTML(row.email || "")}</p>
-                    <p>Status: ${escapeHTML(row.status || "pending")}</p>
-                    <button data-partner-status="approved" data-partner-id="${escapeHTML(row.id)}">Approve</button>
-                    <button data-partner-status="rejected" data-partner-id="${escapeHTML(row.id)}">Reject</button>
-                </article>
-            `, "No partner applications found.");
-        } catch (error) {
-            showError(error, box);
-        }
-    }
 
+                    <p>Email: ${escapeHTML(row.email || "")}</p>
+
+                    <p>Status: ${escapeHTML(status.toUpperCase())}</p>
+
+                    <div class="partner-actions">
+                        ${actionButtons}
+                    </div>
+                </article>
+            `;
+        }, "No partner applications found.");
+
+    } catch (error) {
+        showError(error, box);
+    }
+}
     // -------------------------------------------------------
     // SHARED RESOURCES
     // -------------------------------------------------------
