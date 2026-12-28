@@ -717,3 +717,44 @@ body {
         font-size: 11px;
     }
 }
+
+/* WHITE ANALYTICS CHART BACKGROUND */
+
+.analytics-carousel {
+    background: #ffffff !important;
+    border: 1px solid #dbe4ee;
+}
+
+.analytics-chart-stage {
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.carousel-top {
+    color: #0077cc;
+}
+
+.analytics-caption {
+    color: #526579;
+}
+
+.carousel-controls button {
+    background: #eef6ff;
+    color: #0077cc;
+    border: 1px solid #c8dff5;
+}
+
+.carousel-controls button:hover {
+    background: #0077cc;
+    color: #ffffff;
+}
+
+.carousel-dots .analytics-dot {
+    background: #cbd5e1;
+}
+
+.carousel-dots .analytics-dot.active {
+    background: #0077cc;
+    box-shadow: 0 0 10px #0077cc66;
+}
+
