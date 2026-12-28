@@ -1377,13 +1377,42 @@ async function loadPartners() {
                 }
             }
 // PARTNER APPLICATION STATUS
-if (target.dataset.partnerStatus && target.dataset.partnerId) {
-    const status = target.dataset.partnerStatus;
-    const id = target.dataset.partnerId;
+const partnerButton = target.closest(
+    "button[data-partner-status][data-partner-id]"
+);
 
-    if (await updateRecord("partner_applications", id, { status })) {
-        await loadPartners();
-        await updateStats();
+if (partnerButton) {
+    const status = partnerButton.dataset.partnerStatus;
+    const id = partnerButton.dataset.partnerId;
+
+    if (status !== "approved" && status !== "rejected") {
+        return;
+    }
+
+    partnerButton.disabled = true;
+    partnerButton.textContent = "Saving...";
+
+    try {
+        const success = await updateRecord(
+            "partner_applications",
+            id,
+            { status: status }
+        );
+
+        if (success) {
+            await loadPartners();
+            await updateStats();
+        } else {
+            partnerButton.disabled = false;
+            partnerButton.textContent =
+                status === "approved" ? "Approve" : "Reject";
+        }
+    } catch (error) {
+        console.error("Partner status update failed:", error);
+        partnerButton.disabled = false;
+        partnerButton.textContent =
+            status === "approved" ? "Approve" : "Reject";
+        alert("Could not update application status. Please try again.");
     }
 
     return;
