@@ -603,728 +603,310 @@
     }
 
   
-    // -------------------------------------------------------
-    // THREE MEN ARMY — FUTURISTIC DIGITAL WEBSITE ANALYTICS
-    // -------------------------------------------------------
+  
+/* DIGITAL ANALYTICS CAROUSEL */
 
-    let dailyChart = null;
-    let monthlyChart = null;
-    let annualChart = null;
+let digitalAnalyticsChart = null;
+let analyticsVisitsData = [];
 
-    const DIGITAL = {
-        blue: "#168BFF",
-        cyan: "#00E5FF",
-        gold: "#FFD700",
-        green: "#00FFA3",
-        red: "#FF5577",
-        background: "#071426",
-        grid: "rgba(0,229,255,0.09)",
-        text: "#B8D7F2"
-    };
+let analyticsCurrentSlide = 0;
 
-    function digitalGradient(ctx, color1, color2) {
-        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-        gradient.addColorStop(0, color1);
-        gradient.addColorStop(1, color2);
-        return gradient;
+const analyticsSlides = [
+    {
+        title: "VISITOR TRAFFIC",
+        number: "01 / 03",
+        caption: "Daily visitor traffic over the last seven days.",
+        period: "7 DAYS",
+        type: "line"
+    },
+    {
+        title: "MONTHLY PERFORMANCE",
+        number: "02 / 03",
+        caption: "Website traffic performance across the last six months.",
+        period: "6 MONTHS",
+        type: "bar"
+    },
+    {
+        title: "ANNUAL OVERVIEW",
+        number: "03 / 03",
+        caption: "Yearly visitor traffic comparison.",
+        period: "YEARLY",
+        type: "bar"
+    }
+];
+
+async function loadWebsiteAnalytics() {
+    const db = typeof supabaseClient !== "undefined"
+        ? supabaseClient
+        : window.supabaseClient;
+
+    if (!db) {
+        console.error("Supabase client unavailable for analytics.");
+        return;
     }
 
-    function digitalChartOptions(title) {
-        return {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: {
-                intersect: false,
-                mode: "index"
-            },
-            animation: {
-                duration: 1600,
-                easing: "easeOutQuart"
-            },
-            plugins: {
-                legend: {
-                    labels: {
-                        color: DIGITAL.text,
-                        usePointStyle: true,
-                        padding: 20,
-                        font: {
-                            family: "monospace",
-                            size: 12
-                        }
-                    }
-                },
-                title: {
-                    display: false,
-                    text: title
-                },
-                tooltip: {
-                    backgroundColor: "#06101F",
-                    titleColor: DIGITAL.cyan,
-                    bodyColor: "#FFFFFF",
-                    borderColor: DIGITAL.cyan,
-                    borderWidth: 1,
-                    padding: 14,
-                    displayColors: true,
-                    titleFont: {
-                        family: "monospace",
-                        size: 13
-                    },
-                    bodyFont: {
-                        family: "monospace",
-                        size: 12
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: {
-                        color: DIGITAL.grid,
-                        drawBorder: false
-                    },
-                    ticks: {
-                        color: DIGITAL.text,
-                        font: {
-                            family: "monospace",
-                            size: 11
-                        }
-                    },
-                    border: {
-                        display: false
-                    }
-                },
-                y: {
-                    beginAtZero: true,
-                    grid: {
-                        color: DIGITAL.grid,
-                        drawBorder: false
-                    },
-                    ticks: {
-                        color: DIGITAL.text,
-                        precision: 0,
-                        font: {
-                            family: "monospace",
-                            size: 11
-                        }
-                    },
-                    border: {
-                        display: false
-                    }
-                }
-            }
-        };
+    const { data, error } = await db
+        .from("website_visits")
+        .select("*")
+        .order("visited_at", { ascending: true });
+
+    if (error) {
+        console.error("Analytics loading failed:", error.message);
+        return;
     }
 
-    function digitalLineDataset(label, values, color, ctx) {
-        return {
-            label,
-            data: values,
-            borderColor: color,
-            backgroundColor: digitalGradient(
-                ctx,
-                color + "55",
-                color + "00"
-            ),
-            fill: true,
-            tension: 0.42,
-            borderWidth: 3,
-            pointRadius: 4,
-            pointHoverRadius: 8,
-            pointBackgroundColor: color,
-            pointBorderColor: "#071426",
-            pointBorderWidth: 2,
-            pointHoverBackgroundColor: DIGITAL.gold,
-            pointHoverBorderColor: "#FFFFFF",
-            pointHoverBorderWidth: 2
-        };
+    analyticsVisitsData = data || [];
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    const todayVisits = analyticsVisitsData.filter(item =>
+        String(item.visited_at || "").slice(0, 10) === today
+    ).length;
+
+    document.getElementById("analyticsTotalVisits").textContent =
+        analyticsVisitsData.length.toLocaleString();
+
+    document.getElementById("analyticsTodayVisits").textContent =
+        todayVisits.toLocaleString();
+
+    showAnalyticsSlide(analyticsCurrentSlide);
+
+    // Keep existing recent visitors area populated.
+    const recentContainer =
+        document.getElementById("recentWebsiteVisitors");
+
+    if (recentContainer) {
+        const recent = [...analyticsVisitsData]
+            .sort((a, b) =>
+                new Date(b.visited_at) - new Date(a.visited_at)
+            )
+            .slice(0, 10);
+
+        recentContainer.innerHTML = recent.map(visitor => `
+            <div class="visitor-card">
+                <strong>${escapeAnalyticsText(visitor.location_city || "Unknown City")}</strong>
+                <span>${escapeAnalyticsText(visitor.location_country || "Unknown Country")}</span>
+                <span>${escapeAnalyticsText(visitor.device_type || "Unknown Device")}</span>
+                <small>${new Date(visitor.visited_at).toLocaleString()}</small>
+            </div>
+        `).join("");
     }
+}
 
-    async function loadWebsiteAnalytics() {
-        const visitorBox = $("recentWebsiteVisitors");
+function escapeAnalyticsText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
 
-        try {
-            if (typeof Chart === "undefined") {
-                throw new Error(
-                    "Chart.js is not loaded. Check the Chart.js script in dashboard.html."
-                );
-            }
+function showAnalyticsSlide(slideIndex) {
+    analyticsCurrentSlide =
+        (slideIndex + analyticsSlides.length) % analyticsSlides.length;
 
-            const { data, error } = await db
-                .from("website_visits")
-                .select("*")
-                .order("visited_at", { ascending: false });
+    const slide = analyticsSlides[analyticsCurrentSlide];
 
-            if (error) throw error;
+    const stage = document.getElementById("analyticsChartStage");
 
-            const rows = data || [];
-            const now = new Date();
+    stage.classList.add("switching");
 
-            // ---------------------------------------------------
-            // ANALYTICS DATA PROCESSING
-            // ---------------------------------------------------
+    setTimeout(() => {
+        document.getElementById("analyticsSlideNumber").textContent =
+            slide.number;
 
-            const dailyMap = {};
-            const monthlyMap = {};
-            const annualMap = {};
-            const deviceMap = {};
-            const browserMap = {};
-            const countryMap = {};
-            const pageMap = {};
+        document.getElementById("analyticsSlideTitle").textContent =
+            slide.title;
 
-            rows.forEach(row => {
-                if (row.visited_at) {
-                    const date = new Date(row.visited_at);
+        document.getElementById("analyticsCaption").textContent =
+            slide.caption;
 
-                    const dayKey = [
-                        date.getFullYear(),
-                        String(date.getMonth() + 1).padStart(2, "0"),
-                        String(date.getDate()).padStart(2, "0")
-                    ].join("-");
+        document.getElementById("analyticsPeriod").textContent =
+            slide.period;
 
-                    const monthKey =
-                        date.getFullYear() + "-" +
-                        String(date.getMonth() + 1).padStart(2, "0");
+        document.querySelectorAll(".analytics-dot").forEach((dot, index) => {
+            dot.classList.toggle("active", index === analyticsCurrentSlide);
+        });
 
-                    const yearKey = String(date.getFullYear());
+        const ctx = document
+            .getElementById("digitalAnalyticsChart")
+            .getContext("2d");
 
-                    dailyMap[dayKey] = (dailyMap[dayKey] || 0) + 1;
-                    monthlyMap[monthKey] = (monthlyMap[monthKey] || 0) + 1;
-                    annualMap[yearKey] = (annualMap[yearKey] || 0) + 1;
-                }
+        if (digitalAnalyticsChart) {
+            digitalAnalyticsChart.destroy();
+        }
 
-                const device = row.device_type || "Unknown";
-                const browser = row.browser || "Unknown";
-                const country = row.location_country || "Unknown";
-                const page = row.page_path || "Homepage";
+        let labels = [];
+        let values = [];
 
-                deviceMap[device] = (deviceMap[device] || 0) + 1;
-                browserMap[browser] = (browserMap[browser] || 0) + 1;
-                countryMap[country] = (countryMap[country] || 0) + 1;
-                pageMap[page] = (pageMap[page] || 0) + 1;
-            });
-
-            // ---------------------------------------------------
-            // DAILY TRAFFIC — LAST 7 DAYS
-            // ---------------------------------------------------
-
-            const dailyLabels = [];
-            const dailyValues = [];
-
+        if (analyticsCurrentSlide === 0) {
             for (let i = 6; i >= 0; i--) {
-                const date = new Date(now);
-                date.setDate(now.getDate() - i);
+                const date = new Date();
+                date.setDate(date.getDate() - i);
 
-                const key = [
-                    date.getFullYear(),
-                    String(date.getMonth() + 1).padStart(2, "0"),
-                    String(date.getDate()).padStart(2, "0")
-                ].join("-");
+                const key = date.toISOString().slice(0, 10);
 
-                dailyLabels.push(
-                    date.toLocaleDateString("en-KE", {
-                        weekday: "short",
-                        day: "2-digit"
-                    })
-                );
+                labels.push(date.toLocaleDateString("en", {
+                    weekday: "short"
+                }));
 
-                dailyValues.push(dailyMap[key] || 0);
-            }
-
-            // ---------------------------------------------------
-            // MONTHLY TRAFFIC — LAST 6 MONTHS
-            // ---------------------------------------------------
-
-            const monthlyLabels = [];
-            const monthlyValues = [];
-
-            for (let i = 5; i >= 0; i--) {
-                const date = new Date(
-                    now.getFullYear(),
-                    now.getMonth() - i,
-                    1
-                );
-
-                const key =
-                    date.getFullYear() + "-" +
-                    String(date.getMonth() + 1).padStart(2, "0");
-
-                monthlyLabels.push(
-                    date.toLocaleDateString("en-KE", {
-                        month: "short",
-                        year: "2-digit"
-                    })
-                );
-
-                monthlyValues.push(monthlyMap[key] || 0);
-            }
-
-            // ---------------------------------------------------
-            // ANNUAL TRAFFIC
-            // ---------------------------------------------------
-
-            const years = Object.keys(annualMap)
-                .map(Number)
-                .sort((a, b) => a - b);
-
-            if (!years.includes(now.getFullYear())) {
-                years.push(now.getFullYear());
-            }
-
-            const annualLabels = years.map(String);
-
-            const annualValues = years.map(year =>
-                annualMap[String(year)] || 0
-            );
-
-            // ---------------------------------------------------
-            // DAILY DIGITAL LINE CHART
-            // ---------------------------------------------------
-
-            const dailyCanvas = $("dailyWebsiteVisitsChart");
-
-            if (dailyCanvas) {
-                if (dailyChart) dailyChart.destroy();
-
-                const ctx = dailyCanvas.getContext("2d");
-
-                dailyChart = new Chart(dailyCanvas, {
-                    type: "line",
-                    data: {
-                        labels: dailyLabels,
-                        datasets: [
-                            digitalLineDataset(
-                                "VISITOR ACTIVITY",
-                                dailyValues,
-                                DIGITAL.cyan,
-                                ctx
-                            )
-                        ]
-                    },
-                    options: digitalChartOptions("DAILY TRAFFIC")
-                });
-            }
-
-            // ---------------------------------------------------
-            // MONTHLY DIGITAL BAR CHART
-            // ---------------------------------------------------
-
-            const monthlyCanvas = $("monthlyWebsiteVisitsChart");
-
-            if (monthlyCanvas) {
-                if (monthlyChart) monthlyChart.destroy();
-
-                const ctx = monthlyCanvas.getContext("2d");
-
-                monthlyChart = new Chart(monthlyCanvas, {
-                    type: "bar",
-                    data: {
-                        labels: monthlyLabels,
-                        datasets: [{
-                            label: "MONTHLY VISITORS",
-                            data: monthlyValues,
-                            backgroundColor: monthlyValues.map((_, index) =>
-                                index === monthlyValues.length - 1
-                                    ? DIGITAL.gold
-                                    : digitalGradient(
-                                        ctx,
-                                        DIGITAL.blue,
-                                        DIGITAL.cyan + "66"
-                                    )
-                            ),
-                            borderColor: DIGITAL.cyan,
-                            borderWidth: 1,
-                            borderRadius: 8,
-                            hoverBackgroundColor: DIGITAL.gold,
-                            barPercentage: 0.65,
-                            categoryPercentage: 0.75
-                        }]
-                    },
-                    options: digitalChartOptions("MONTHLY TRAFFIC")
-                });
-            }
-
-            // ---------------------------------------------------
-            // ANNUAL DIGITAL PERFORMANCE CHART
-            // ---------------------------------------------------
-
-            const annualCanvas = $("annualWebsiteVisitsChart");
-
-            if (annualCanvas) {
-                if (annualChart) annualChart.destroy();
-
-                const ctx = annualCanvas.getContext("2d");
-
-                annualChart = new Chart(annualCanvas, {
-                    type: "line",
-                    data: {
-                        labels: annualLabels,
-                        datasets: [
-                            digitalLineDataset(
-                                "ANNUAL WEBSITE PERFORMANCE",
-                                annualValues,
-                                DIGITAL.gold,
-                                ctx
-                            ),
-                            {
-                                label: "ANNUAL TRAFFIC TREND",
-                                data: annualValues,
-                                borderColor: DIGITAL.blue,
-                                backgroundColor: DIGITAL.blue,
-                                borderWidth: 2,
-                                borderDash: [6, 5],
-                                fill: false,
-                                tension: 0.3,
-                                pointRadius: 3
-                            }
-                        ]
-                    },
-                    options: digitalChartOptions("ANNUAL TRAFFIC")
-                });
-            }
-
-            // ---------------------------------------------------
-            // DIGITAL ANALYTICS SUMMARY + VISITOR MONITOR
-            // ---------------------------------------------------
-
-            if (visitorBox) {
-                const todayKey = [
-                    now.getFullYear(),
-                    String(now.getMonth() + 1).padStart(2, "0"),
-                    String(now.getDate()).padStart(2, "0")
-                ].join("-");
-
-                const todayVisits = dailyMap[todayKey] || 0;
-
-                const thisMonthKey =
-                    now.getFullYear() + "-" +
-                    String(now.getMonth() + 1).padStart(2, "0");
-
-                const thisMonthVisits = monthlyMap[thisMonthKey] || 0;
-
-                const thisYearVisits =
-                    annualMap[String(now.getFullYear())] || 0;
-
-                const previousDay = new Date(now);
-                previousDay.setDate(now.getDate() - 1);
-
-                const previousDayKey = [
-                    previousDay.getFullYear(),
-                    String(previousDay.getMonth() + 1).padStart(2, "0"),
-                    String(previousDay.getDate()).padStart(2, "0")
-                ].join("-");
-
-                const yesterdayVisits = dailyMap[previousDayKey] || 0;
-
-                const dailyChange = yesterdayVisits
-                    ? ((todayVisits - yesterdayVisits) / yesterdayVisits) * 100
-                    : 0;
-
-                const dailyTrend = yesterdayVisits
-                    ? `${dailyChange >= 0 ? "+" : ""}${dailyChange.toFixed(1)}%`
-                    : "NO BASELINE";
-
-                const trendColor = dailyChange >= 0
-                    ? DIGITAL.green
-                    : DIGITAL.red;
-
-                const topDevices = Object.entries(deviceMap)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 5);
-
-                const topBrowsers = Object.entries(browserMap)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 5);
-
-                const topCountries = Object.entries(countryMap)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 5);
-
-                const topPages = Object.entries(pageMap)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 5);
-
-                const renderBreakdown = entries => {
-                    if (!entries.length) {
-                        return `<p class="digital-muted">No recorded data</p>`;
-                    }
-
-                    return entries.map(([name, count]) => {
-                        const percentage = rows.length
-                            ? (count / rows.length) * 100
-                            : 0;
-
-                        return `
-                            <div style="
-                                margin:12px 0;
-                                font-family:monospace;
-                            ">
-                                <div style="
-                                    display:flex;
-                                    justify-content:space-between;
-                                    gap:10px;
-                                    color:#B8D7F2;
-                                    font-size:12px;
-                                    margin-bottom:5px;
-                                ">
-                                    <span>${escapeHTML(name)}</span>
-                                    <span>${count} | ${percentage.toFixed(1)}%</span>
-                                </div>
-
-                                <div style="
-                                    height:7px;
-                                    background:#14283F;
-                                    border-radius:20px;
-                                    overflow:hidden;
-                                ">
-                                    <div style="
-                                        width:${percentage}%;
-                                        height:100%;
-                                        background:linear-gradient(90deg,#168BFF,#00E5FF);
-                                        border-radius:20px;
-                                        box-shadow:0 0 12px #00E5FF66;
-                                    "></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join("");
-                };
-
-                visitorBox.innerHTML = `
-                    <div style="
-                        background:linear-gradient(135deg,#06101F,#0B2340);
-                        border:1px solid #00E5FF44;
-                        border-radius:16px;
-                        padding:22px;
-                        color:#FFFFFF;
-                        font-family:monospace;
-                        box-shadow:0 0 25px #00E5FF12;
-                    ">
-                        <div style="
-                            display:flex;
-                            align-items:center;
-                            justify-content:space-between;
-                            gap:12px;
-                            flex-wrap:wrap;
-                            margin-bottom:22px;
-                        ">
-                            <div>
-                                <h2 style="
-                                    color:#00E5FF;
-                                    margin:0 0 8px;
-                                    letter-spacing:2px;
-                                ">
-                                    DIGITAL TRAFFIC COMMAND
-                                </h2>
-
-                                <p style="
-                                    color:#86A9C9;
-                                    margin:0;
-                                    font-size:12px;
-                                ">
-                                    THREE MEN ARMY | WEBSITE INTELLIGENCE
-                                </p>
-                            </div>
-
-                            <div style="
-                                border:1px solid #00FFA355;
-                                color:#00FFA3;
-                                padding:8px 12px;
-                                border-radius:20px;
-                                font-size:11px;
-                            ">
-                                ● DATABASE CONNECTED
-                            </div>
-                        </div>
-
-                        <div style="
-                            display:grid;
-                            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-                            gap:14px;
-                        ">
-                            ${[
-                                ["TOTAL VISITS", rows.length, DIGITAL.cyan],
-                                ["TODAY", todayVisits, DIGITAL.green],
-                                ["THIS MONTH", thisMonthVisits, DIGITAL.blue],
-                                ["THIS YEAR", thisYearVisits, DIGITAL.gold]
-                            ].map(([label, value, color]) => `
-                                <div style="
-                                    background:#0A1B30;
-                                    border:1px solid ${color}55;
-                                    border-radius:12px;
-                                    padding:18px;
-                                    box-shadow:inset 0 0 18px ${color}0D;
-                                ">
-                                    <div style="
-                                        color:#86A9C9;
-                                        font-size:11px;
-                                        letter-spacing:1px;
-                                        margin-bottom:10px;
-                                    ">
-                                        ${label}
-                                    </div>
-
-                                    <div style="
-                                        color:${color};
-                                        font-size:28px;
-                                        font-weight:bold;
-                                        text-shadow:0 0 12px ${color}55;
-                                    ">
-                                        ${Number(value).toLocaleString()}
-                                    </div>
-                                </div>
-                            `).join("")}
-                        </div>
-
-                        <div style="
-                            margin-top:16px;
-                            padding:14px;
-                            background:#0A1B30;
-                            border:1px solid #168BFF33;
-                            border-radius:10px;
-                            display:flex;
-                            justify-content:space-between;
-                            flex-wrap:wrap;
-                            gap:10px;
-                        ">
-                            <span style="color:#86A9C9;">
-                                DAILY CHANGE VS YESTERDAY
-                            </span>
-
-                            <strong style="color:${trendColor};">
-                                ${dailyTrend}
-                            </strong>
-                        </div>
-
-                        <div style="
-                            display:grid;
-                            grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-                            gap:20px;
-                            margin-top:25px;
-                        ">
-                            <div>
-                                <h3 style="color:#00E5FF;">
-                                    DEVICE INTELLIGENCE
-                                </h3>
-                                ${renderBreakdown(topDevices)}
-                            </div>
-
-                            <div>
-                                <h3 style="color:#FFD700;">
-                                    BROWSER INTELLIGENCE
-                                </h3>
-                                ${renderBreakdown(topBrowsers)}
-                            </div>
-
-                            <div>
-                                <h3 style="color:#00FFA3;">
-                                    GEOGRAPHIC TRAFFIC
-                                </h3>
-                                ${renderBreakdown(topCountries)}
-                            </div>
-
-                            <div>
-                                <h3 style="color:#168BFF;">
-                                    MOST VISITED PAGES
-                                </h3>
-                                ${renderBreakdown(topPages)}
-                            </div>
-                        </div>
-
-                        <div style="
-                            margin-top:30px;
-                            border-top:1px solid #00E5FF22;
-                            padding-top:20px;
-                        ">
-                            <h3 style="
-                                color:#00E5FF;
-                                letter-spacing:1px;
-                            ">
-                                RECENT VISITOR ACTIVITY
-                            </h3>
-
-                            <p style="color:#86A9C9;font-size:12px;">
-                                Latest recorded website visits from Supabase
-                            </p>
-                        </div>
-                    </div>
-                `;
-
-                rows.slice(0, 10).forEach((row, index) => {
-                    const card = document.createElement("article");
-
-                    card.className = "record-card";
-
-                    card.style.cssText = `
-                        background:#071426;
-                        border:1px solid #168BFF44;
-                        border-left:3px solid #00E5FF;
-                        border-radius:10px;
-                        padding:16px;
-                        margin:12px 0;
-                        color:#B8D7F2;
-                        box-shadow:0 0 14px #00E5FF0D;
-                    `;
-
-                    const details = [
-                        ["VISITOR", `SESSION ${String(index + 1).padStart(3, "0")}`],
-                        ["VISITED", row.visited_at
-                            ? new Date(row.visited_at).toLocaleString()
-                            : "Unknown"],
-                        ["PAGE", row.page_path || "Website"],
-                        ["LOCATION", [
-                            row.location_city,
-                            row.location_region,
-                            row.location_country
-                        ].filter(Boolean).join(", ") || "Unknown"],
-                        ["DEVICE", row.device_type || "Unknown"],
-                        ["BROWSER", row.browser || "Unknown"]
-                    ];
-
-                    card.innerHTML = `
-                        <div style="
-                            color:#00E5FF;
-                            font-family:monospace;
-                            margin-bottom:12px;
-                            letter-spacing:1px;
-                        ">
-                            ● VISITOR TRACE
-                        </div>
-
-                        ${details.map(([label, value]) => `
-                            <p style="font-family:monospace;font-size:12px;">
-                                <strong style="color:#168BFF;">
-                                    ${escapeHTML(label)}:
-                                </strong>
-                                ${escapeHTML(value)}
-                            </p>
-                        `).join("")}
-                    `;
-
-                    visitorBox.appendChild(card);
-                });
-            }
-
-            console.log("Digital website analytics loaded successfully.");
-
-        } catch (error) {
-            console.error("Website Analytics Error:", error);
-
-            if (visitorBox) {
-                visitorBox.innerHTML = `
-                    <p class="error-message">
-                        ${escapeHTML(error.message)}
-                    </p>
-                `;
+                values.push(analyticsVisitsData.filter(item =>
+                    String(item.visited_at || "").slice(0, 10) === key
+                ).length);
             }
         }
-    }
-</escape>
-## One important design detail
 
-This code changes the graphs and adds digital analytics panels without changing your database tables. The device, browser, country, and page breakdowns use the columns already referenced in your current script.
+        if (analyticsCurrentSlide === 1) {
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date();
+                date.setMonth(date.getMonth() - i);
 
-**To complete the futuristic appearance, your graph containers should have a dark background and enough height** (around 300–350px each). If your existing CSS makes them too short or white, the new chart styling won't look as impressive as intended.
+                const year = date.getFullYear();
+                const month = date.getMonth();
 
-I can also provide a matching futuristic `admin.css` analytics theme that gives the whole analytics section a glowing digital command-centre appearance.
+                labels.push(date.toLocaleDateString("en", {
+                    month: "short",
+                    year: "2-digit"
+                }));
+
+                values.push(analyticsVisitsData.filter(item => {
+                    const visitDate = new Date(item.visited_at);
+
+                    return visitDate.getFullYear() === year &&
+                        visitDate.getMonth() === month;
+                }).length);
+            }
+        }
+
+        if (analyticsCurrentSlide === 2) {
+            const years = [...new Set(
+                analyticsVisitsData.map(item =>
+                    new Date(item.visited_at).getFullYear()
+                )
+            )].sort();
+
+            years.forEach(year => {
+                labels.push(String(year));
+
+                values.push(analyticsVisitsData.filter(item =>
+                    new Date(item.visited_at).getFullYear() === year
+                ).length);
+            });
+
+            if (labels.length === 0) {
+                labels.push(String(new Date().getFullYear()));
+                values.push(0);
+            }
+        }
+
+        const gradient = ctx.createLinearGradient(0, 0, 0, 350);
+        gradient.addColorStop(0, "rgba(0,229,255,0.55)");
+        gradient.addColorStop(1, "rgba(0,229,255,0.02)");
+
+        digitalAnalyticsChart = new Chart(ctx, {
+            type: slide.type,
+
+            data: {
+                labels,
+
+                datasets: [{
+                    label: "Website Visits",
+                    data: values,
+
+                    borderColor: "#00e5ff",
+                    backgroundColor: slide.type === "line"
+                        ? gradient
+                        : ["#00e5ff", "#168dff", "#8b5cf6", "#f5c542", "#00ffb3", "#ff4d9d"],
+
+                    borderWidth: 3,
+                    borderRadius: 8,
+                    tension: 0.4,
+
+                    fill: slide.type === "line",
+
+                    pointBackgroundColor: "#ffffff",
+                    pointBorderColor: "#00e5ff",
+                    pointRadius: 5,
+                    pointHoverRadius: 9
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                animation: {
+                    duration: 1200,
+                    easing: "easeOutQuart"
+                },
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#c7e8ff",
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+
+                    tooltip: {
+                        backgroundColor: "#06101f",
+                        borderColor: "#00e5ff",
+                        borderWidth: 1,
+                        titleColor: "#00e5ff",
+                        bodyColor: "#ffffff",
+                        padding: 14
+                    }
+                },
+
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#8ca9c2"
+                        },
+                        grid: {
+                            color: "rgba(100,160,200,0.08)"
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            color: "#8ca9c2",
+                            precision: 0
+                        },
+
+                        grid: {
+                            color: "rgba(100,160,200,0.12)"
+                        }
+                    }
+                }
+            }
+        });
+
+        stage.classList.remove("switching");
+
+    }, 200);
+}
+
+document.getElementById("analyticsPrev")?.addEventListener("click", () => {
+    showAnalyticsSlide(analyticsCurrentSlide - 1);
+});
+
+document.getElementById("analyticsNext")?.addEventListener("click", () => {
+    showAnalyticsSlide(analyticsCurrentSlide + 1);
+});
+
+document.querySelectorAll(".analytics-dot").forEach(dot => {
+    dot.addEventListener("click", () => {
+        showAnalyticsSlide(Number(dot.dataset.slide));
+    });
+});
+
     // -------------------------------------------------------
     // FORM SAVE HELPER
     // -------------------------------------------------------
