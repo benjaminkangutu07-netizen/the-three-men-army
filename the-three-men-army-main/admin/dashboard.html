@@ -609,6 +609,45 @@
 
 <!-- ADMIN DASHBOARD JAVASCRIPT -->
 <script src="admin.js?v=4"></script>
+<!-- THREE MEN ARMY IMAGE ZOOM -->
+<div id="galleryZoom" class="gallery-zoom">
+    <span class="gallery-zoom-close">&times;</span>
+    <img id="galleryZoomImage" src="" alt="Enlarged gallery image">
+</div>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const zoomBox = document.getElementById("galleryZoom");
+    const zoomImage = document.getElementById("galleryZoomImage");
+    const closeButton = document.querySelector(".gallery-zoom-close");
 
+    document.querySelectorAll(
+        ".gallery-item img, .gallery-card img, .gallery img"
+    ).forEach(function (image) {
+        image.addEventListener("click", function () {
+            zoomImage.src = image.src;
+            zoomBox.style.display = "flex";
+        });
+    });
+
+    closeButton.addEventListener("click", function () {
+        zoomBox.style.display = "none";
+        zoomImage.src = "";
+    });
+
+    zoomBox.addEventListener("click", function (event) {
+        if (event.target === zoomBox || event.target === zoomImage) {
+            zoomBox.style.display = "none";
+            zoomImage.src = "";
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            zoomBox.style.display = "none";
+            zoomImage.src = "";
+        }
+    });
+});
+</script>
 </body>
 </html>
