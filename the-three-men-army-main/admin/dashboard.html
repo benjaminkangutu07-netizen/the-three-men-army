@@ -9,14 +9,14 @@
 
     <link rel="stylesheet" href="admin.css">
 
-<!-- SUPABASE LIBRARY -->
-<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
-<!-- CHART.JS LIBRARY -->
-<script src="https://unpkg.com/chart.js@4.4.7/dist/chart.umd.js"></script>
+    <!-- CHART.JS LIBRARY -->
+    <script src="https://unpkg.com/chart.js@4.4.7/dist/chart.umd.js"></script>
 
-<!-- SUPABASE CONFIGURATION -->
-<script src="../js/supabase-config.js"></script>
+    <!-- SUPABASE CONFIGURATION -->
+    <script src="../js/supabase-config.js"></script>
 </head>
 
 <body>
@@ -32,7 +32,6 @@
         </div>
 
         <nav class="admin-navigation">
-
             <a href="#overview" class="nav-link active">Overview</a>
             <a href="#team" class="nav-link">Team Members</a>
             <a href="#projects" class="nav-link">ICT Projects</a>
@@ -45,7 +44,6 @@
             <a href="#announcements" class="nav-link">Announcements</a>
             <a href="#feedback" class="nav-link">Feedback</a>
             <a href="#analytics" class="nav-link">Website Analytics</a>
-
         </nav>
 
         <div class="sidebar-bottom">
@@ -183,52 +181,38 @@
 
                 <h3 id="projectFormTitle">Add New ICT Project</h3>
 
-            
-<form id="projectForm" class="admin-form">
+                <form id="projectForm" class="admin-form">
 
-    <input type="hidden" id="projectId">
+                    <input type="hidden" id="projectId">
 
-    <label for="projectTitle">Project Title</label>
-    <input
-        type="text"
-        id="projectTitle"
-        placeholder="Enter project title"
-        required
-    >
+                    <label for="projectTitle">Project Title</label>
+                    <input type="text" id="projectTitle"
+                           placeholder="Enter project title" required>
 
-    <label for="projectDescription">Project Description</label>
-    <textarea
-        id="projectDescription"
-        placeholder="Describe the project"
-        rows="4"
-    ></textarea>
+                    <label for="projectDescription">Project Description</label>
+                    <textarea id="projectDescription"
+                              placeholder="Describe the project"
+                              rows="4"></textarea>
 
-    <label for="projectTechnologies">Technology Used</label>
-    <input
-        type="text"
-        id="projectTechnologies"
-        placeholder="e.g. HTML, CSS, JavaScript"
-    >
+                    <label for="projectTechnologies">Technology Used</label>
+                    <input type="text" id="projectTechnologies"
+                           placeholder="e.g. HTML, CSS, JavaScript">
 
-    <label for="projectLink">Project URL</label>
-    <input
-        type="url"
-        id="projectLink"
-        placeholder="https://example.com"
-    >
+                    <label for="projectLink">Project URL</label>
+                    <input type="url" id="projectLink"
+                           placeholder="https://example.com">
 
-    <button type="submit" id="saveProjectButton">
-        Save Project
-    </button>
+                    <button type="submit" id="saveProjectButton">
+                        Save Project
+                    </button>
 
-    <button type="button" id="cancelProjectEdit">
-        Cancel Edit
-    </button>
+                    <button type="button" id="cancelProjectEdit">
+                        Cancel Edit
+                    </button>
 
-    <p id="projectFormMessage"></p>
+                    <p id="projectFormMessage"></p>
 
-</form>
-
+                </form>
 
             </div>
 
@@ -253,12 +237,9 @@
 
                     <label for="galleryTitle">Photo Title</label>
                     <input type="text" id="galleryTitle" required>
-<label for="galleryImage">Select Photo</label>
-<input
-    type="file"
-    id="galleryImage"
-    accept="image/*"
->
+
+                    <label for="galleryImage">Select Photo</label>
+                    <input type="file" id="galleryImage" accept="image/*">
 
                     <label for="galleryDescription">Description</label>
                     <textarea id="galleryDescription"></textarea>
@@ -289,8 +270,8 @@
                     <label for="newsTitle">News Title</label>
                     <input type="text" id="newsTitle" required>
 
-                    <label for="newsContent">News Content</label>
-                    <textarea id="newsContent" rows="6" required></textarea>
+                    <label for="newsContentInput">News Content</label>
+                    <textarea id="newsContentInput" rows="6" required></textarea>
 
                     <label for="newsImage">Image URL</label>
                     <input type="url" id="newsImage">
@@ -389,40 +370,37 @@
 
         </section>
 
-     
-<!-- PARTNER APPLICATIONS -->
-<section id="partners" class="admin-section management-section">
+        <!-- PARTNER APPLICATIONS -->
+        <section id="partners" class="admin-section management-section">
 
-    <h2>Partner Applications</h2>
-    <p>Review and manage partner applications.</p>
+            <h2>Partner Applications</h2>
+            <p>Review and manage partner applications.</p>
 
-    <!-- APPLICATION STATISTICS -->
-    <div class="stats-grid partner-stats-grid">
+            <div class="stats-grid partner-stats-grid">
 
-        <div class="stat-card">
-            <p>PENDING</p>
-            <h3 id="pendingApplications">0</h3>
-        </div>
+                <div class="stat-card">
+                    <p>PENDING</p>
+                    <h3 id="pendingApplications">0</h3>
+                </div>
 
-        <div class="stat-card">
-            <p>APPROVED</p>
-            <h3 id="approvedApplications">0</h3>
-        </div>
+                <div class="stat-card">
+                    <p>APPROVED</p>
+                    <h3 id="approvedApplications">0</h3>
+                </div>
 
-        <div class="stat-card">
-            <p>REJECTED</p>
-            <h3 id="rejectedApplications">0</h3>
-        </div>
+                <div class="stat-card">
+                    <p>REJECTED</p>
+                    <h3 id="rejectedApplications">0</h3>
+                </div>
 
-    </div>
+            </div>
 
-    <div class="admin-content-card">
-        <h3>Applications</h3>
-        <div id="partnersContent">Loading applications...</div>
-    </div>
+            <div class="admin-content-card">
+                <h3>Applications</h3>
+                <div id="partnersContent">Loading applications...</div>
+            </div>
 
-</section>
-
+        </section>
 
         <!-- SHARED RESOURCES -->
         <section id="resources" class="admin-section management-section">
@@ -500,110 +478,125 @@
         <!-- ANALYTICS -->
         <section id="analytics" class="admin-section management-section">
 
-<div class="digital-analytics">
+            <div class="digital-analytics">
 
-    <div class="analytics-heading">
-        <div>
-            <span class="analytics-tag">● LIVE SYSTEM ANALYTICS</span>
-            <h2>Website Intelligence</h2>
-            <p>Explore your website performance data</p>
-        </div>
+                <div class="analytics-heading">
+                    <div>
+                        <span class="analytics-tag">● LIVE SYSTEM ANALYTICS</span>
+                        <h2>Website Intelligence</h2>
+                        <p>Explore your website performance data</p>
+                    </div>
 
-        <div class="analytics-live">
-            <span class="live-dot"></span>
-            ANALYTICS ACTIVE
-        </div>
-    </div>
+                    <div class="analytics-live">
+                        <span class="live-dot"></span>
+                        ANALYTICS ACTIVE
+                    </div>
+                </div>
 
-    <div class="analytics-carousel">
+                <!-- ANALYTICS CAROUSEL -->
+                <div class="analytics-carousel">
 
-        <div class="carousel-top">
-            <span id="analyticsSlideNumber">01 / 03</span>
-            <span id="analyticsSlideTitle">VISITOR TRAFFIC</span>
-        </div>
+                    <div class="carousel-top">
+                        <span id="analyticsSlideNumber">01 / 03</span>
+                        <span id="analyticsSlideTitle">VISITOR TRAFFIC</span>
+                    </div>
 
-        <div class="analytics-chart-stage" id="analyticsChartStage">
-            <canvas id="digitalAnalyticsChart"></canvas>
-        </div>
+                    <div class="analytics-chart-stage" id="analyticsChartStage">
+                        <canvas id="digitalAnalyticsChart"></canvas>
+                    </div>
 
-        <div class="carousel-controls">
-            <button type="button" id="analyticsPrev">← PREVIOUS</button>
+                    <div class="carousel-controls">
 
-            <div class="carousel-dots">
-                <button class="analytics-dot active" data-slide="0"></button>
-                <button class="analytics-dot" data-slide="1"></button>
-                <button class="analytics-dot" data-slide="2"></button>
+                        <button type="button" id="analyticsPrev">
+                            ← PREVIOUS
+                        </button>
+
+                        <div class="carousel-dots">
+                            <button type="button" class="analytics-dot active" data-slide="0"></button>
+                            <button type="button" class="analytics-dot" data-slide="1"></button>
+                            <button type="button" class="analytics-dot" data-slide="2"></button>
+                        </div>
+
+                        <button type="button" id="analyticsNext">
+                            NEXT →
+                        </button>
+
+                    </div>
+
+                    <div class="analytics-caption" id="analyticsCaption">
+                        Daily visitor traffic over the last seven days.
+                    </div>
+
+                </div>
+
+                <!-- ANALYTICS SUMMARY -->
+                <div class="analytics-summary">
+
+                    <div class="analytics-metric">
+                        <span>TOTAL VISITS</span>
+                        <strong id="analyticsTotalVisits">0</strong>
+                    </div>
+
+                    <div class="analytics-metric">
+                        <span>VISITS TODAY</span>
+                        <strong id="analyticsTodayVisits">0</strong>
+                    </div>
+
+                    <div class="analytics-metric">
+                        <span>ACTIVE PERIOD</span>
+                        <strong id="analyticsPeriod">7 DAYS</strong>
+                    </div>
+
+                </div>
+
             </div>
 
-            <button type="button" id="analyticsNext">NEXT →</button>
-        </div>
+            <!-- LATEST 10 WEBSITE VISITORS -->
+            <div class="latest-visitors-panel">
 
-        <div class="analytics-caption" id="analyticsCaption">
-            Daily visitor traffic over the last seven days.
-        </div>
+                <div class="latest-visitors-heading">
 
-    </div>
+                    <div>
+                        <h2>Latest 10 Website Views</h2>
+                        <p>Newest visitor activity appears first</p>
+                    </div>
 
-    <div class="analytics-summary">
-        <div class="analytics-metric">
-            <span>TOTAL VISITS</span>
-            <strong id="analyticsTotalVisits">0</strong>
-        </div>
+                    <span class="visitor-live-status">
+                        <span class="live-dot"></span>
+                        LIVE VISITOR LOG
+                    </span>
 
-        <div class="analytics-metric">
-            <span>VISITS TODAY</span>
-            <strong id="analyticsTodayVisits">0</strong>
-        </div>
+                </div>
 
-        <div class="analytics-metric">
-            <span>ACTIVE PERIOD</span>
-            <strong id="analyticsPeriod">7 DAYS</strong>
-        </div>
-    </div>
+                <div class="visitors-table-wrapper">
 
-</div>
+                    <table class="visitors-table">
 
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Location</th>
+                                <th>Country</th>
+                                <th>Device</th>
+                                <th>Date &amp; Time</th>
+                            </tr>
+                        </thead>
 
-    <div id="recentWebsiteVisitors"></div>
+                        <tbody id="recentWebsiteVisitors">
+                            <tr>
+                                <td colspan="5">Loading latest visitors...</td>
+                            </tr>
+                        </tbody>
 
-<div class="latest-visitors-panel">
-    <div class="latest-visitors-heading">
-        <div>
-            <h2>Latest 10 Website Views</h2>
-            <p>Newest visitor activity appears first</p>
-        </div>
+                    </table>
 
-        <span class="visitor-live-status">
-            <span class="live-dot"></span> LIVE VISITOR LOG
-        </span>
-    </div>
+                </div>
 
-    <div class="visitors-table-wrapper">
-        <table class="visitors-table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Location</th>
-                    <th>Country</th>
-                    <th>Device</th>
-                    <th>Date & Time</th>
-                </tr>
-            </thead>
-
-            <tbody id="recentWebsiteVisitors">
-                <tr>
-                    <td colspan="5">Loading latest visitors...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-
-</div>
             </div>
 
         </section>
 
+        <!-- FOOTER -->
         <footer class="admin-footer">
             © 2026 THREE MEN ARMY |
             STRENGTH. UNITY. PURPOSE.
