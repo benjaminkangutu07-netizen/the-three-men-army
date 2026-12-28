@@ -917,3 +917,43 @@ body {
     font-size: 45px;
     cursor: pointer;
 }
+/* =========================================
+   THREE MEN ARMY ADMIN GALLERY — ROUND IMAGES
+========================================= */
+
+#galleryContent img,
+#galleryImages img,
+#galleryGrid img,
+.gallery-grid img,
+.gallery-item img,
+.gallery-card img {
+    width: 160px !important;
+    height: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+    min-height: 160px !important;
+    max-height: 160px !important;
+
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+
+    border-radius: 50% !important;
+    display: block !important;
+
+    margin: 15px auto !important;
+    border: 4px solid #D4AF37 !important;
+
+    cursor: zoom-in !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+#galleryContent img:hover,
+#galleryImages img:hover,
+#galleryGrid img:hover,
+.gallery-grid img:hover,
+.gallery-item img:hover,
+.gallery-card img:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.65) !important;
+}
