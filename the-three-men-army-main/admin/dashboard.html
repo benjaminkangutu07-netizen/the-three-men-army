@@ -500,26 +500,69 @@
         <!-- ANALYTICS -->
         <section id="analytics" class="admin-section management-section">
 
-            <h2>Website Analytics</h2>
+<div class="digital-analytics">
 
-            <div class="admin-content-card">
-                <h3>Website Visits and Visitor Information</h3>
-                <div id="analyticsContent">
+    <div class="analytics-heading">
+        <div>
+            <span class="analytics-tag">● LIVE SYSTEM ANALYTICS</span>
+            <h2>Website Intelligence</h2>
+            <p>Explore your website performance data</p>
+        </div>
 
-    <div class="analytics-chart">
-        <h3>Daily Website Visits (Last 7 Days)</h3>
-        <canvas id="dailyWebsiteVisitsChart"></canvas>
+        <div class="analytics-live">
+            <span class="live-dot"></span>
+            ANALYTICS ACTIVE
+        </div>
     </div>
 
-    <div class="analytics-chart">
-        <h3>Monthly Website Visits (Last 6 Months)</h3>
-        <canvas id="monthlyWebsiteVisitsChart"></canvas>
+    <div class="analytics-carousel">
+
+        <div class="carousel-top">
+            <span id="analyticsSlideNumber">01 / 03</span>
+            <span id="analyticsSlideTitle">VISITOR TRAFFIC</span>
+        </div>
+
+        <div class="analytics-chart-stage" id="analyticsChartStage">
+            <canvas id="digitalAnalyticsChart"></canvas>
+        </div>
+
+        <div class="carousel-controls">
+            <button type="button" id="analyticsPrev">← PREVIOUS</button>
+
+            <div class="carousel-dots">
+                <button class="analytics-dot active" data-slide="0"></button>
+                <button class="analytics-dot" data-slide="1"></button>
+                <button class="analytics-dot" data-slide="2"></button>
+            </div>
+
+            <button type="button" id="analyticsNext">NEXT →</button>
+        </div>
+
+        <div class="analytics-caption" id="analyticsCaption">
+            Daily visitor traffic over the last seven days.
+        </div>
+
     </div>
 
-    <div class="analytics-chart">
-        <h3>Annual Website Visits</h3>
-        <canvas id="annualWebsiteVisitsChart"></canvas>
+    <div class="analytics-summary">
+        <div class="analytics-metric">
+            <span>TOTAL VISITS</span>
+            <strong id="analyticsTotalVisits">0</strong>
+        </div>
+
+        <div class="analytics-metric">
+            <span>VISITS TODAY</span>
+            <strong id="analyticsTodayVisits">0</strong>
+        </div>
+
+        <div class="analytics-metric">
+            <span>ACTIVE PERIOD</span>
+            <strong id="analyticsPeriod">7 DAYS</strong>
+        </div>
     </div>
+
+</div>
+
 
     <div id="recentWebsiteVisitors"></div>
 
