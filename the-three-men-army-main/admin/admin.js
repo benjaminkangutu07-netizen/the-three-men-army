@@ -277,28 +277,47 @@
             errorMessage(e, box);
         }
     }
+async function loadEvents() {
+    const box = $("eventsContent");
+    if (!box) return;
 
-    async function loadEvents() {
-        const box = $("eventsContent");
-        if (!box) return;
+    try {
+        const list = await rows("events", "event_date");
 
-        try {
-            const list = await rows("events", "event_date");
+        render(box, list, r => {
+            const status = String(r.status || "draft").toLowerCase();
+            const isPublished = status === "published";
 
-            render(box, list, r => `<article class="record-card">
+            return `<article class="record-card">
                 <h3>${esc(r.title)}</h3>
                 <p>${esc(r.description)}</p>
                 <p>Date: ${esc(r.event_date)}</p>
                 <p>Location: ${esc(r.location)}</p>
                 <p>Category: ${esc(r.category)}</p>
-                <p>Status: ${esc(r.status)}</p>
+
+                <p>
+                    Status:
+                    <span class="event-status ${isPublished ? "published" : "draft"}">
+                        ${isPublished ? "PUBLISHED" : "DRAFT"}
+                    </span>
+                </p>
+
+                <button
+                    data-toggle-event="${esc(r.id)}"
+                    data-new-status="${isPublished ? "draft" : "published"}"
+                    class="${isPublished ? "unpublish-button" : "publish-button"}">
+                    ${isPublished ? "Unpublish" : "Publish"}
+                </button>
+
                 <button data-edit-event="${esc(r.id)}">Edit</button>
                 <button data-delete-event="${esc(r.id)}">Delete</button>
-            </article>`, "No events found.");
-        } catch (e) {
-            errorMessage(e, box);
-        }
+            </article>`;
+        }, "No events found.");
+
+    } catch (e) {
+        errorMessage(e, box);
     }
+}
 
     async function loadEventRegistrations() {
         const box = $("eventRegistrationsContent");
@@ -976,6 +995,40 @@
         document.addEventListener("click", async event => {
             const target = event.target.closest("button");
             if (!target) return;
+           // PUBLISH / UNPUBLISH EVENT
+if (target.dataset.toggleEvent) {
+    const eventId = target.dataset.toggleEvent;
+    const newStatus = target.dataset.newStatus;
+
+    const actionName = newStatus === "published"
+        ? "Publish this event?"
+        : "Unpublish this event?";
+
+    if (!confirm(actionName)) return;
+
+    try {
+        const { error } = await db
+            .from("events")
+            .update({ status: newStatus })
+            .eq("id", eventId);
+
+        if (error) throw error;
+
+        alert(
+            newStatus === "published"
+                ? "Event published successfully!"
+                : "Event returned to draft successfully!"
+        );
+
+        await loadEvents();
+        await updateStats();
+
+    } catch (e) {
+        errorMessage(e);
+    }
+
+    return;
+}
 
             const deleteActions = [
                 ["deleteTeam", "team_members", loadTeam],
