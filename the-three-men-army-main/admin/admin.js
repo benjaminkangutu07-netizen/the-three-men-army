@@ -292,9 +292,14 @@ async function loadEvents() {
                 <h3>${esc(r.title)}</h3>
                 <p>${esc(r.description)}</p>
                 <p>Date: ${esc(r.event_date)}</p>
-                <p>Location: ${esc(r.location)}</p>
-                <p>Category: ${esc(r.category)}</p>
 
+<p>
+    Time: ${esc(r.start_time || "Not specified")}
+    ${r.end_time ? " - " + esc(r.end_time) : ""}
+</p>
+
+<p>Location: ${esc(r.location)}</p>
+<p>Category: ${esc(r.category)}</p>
                 <p>
                     Status:
                     <span class="event-status ${isPublished ? "published" : "draft"}">
