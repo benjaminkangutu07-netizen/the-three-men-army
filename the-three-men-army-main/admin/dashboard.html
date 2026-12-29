@@ -325,71 +325,75 @@
 
         </section>
 
-        <!-- EVENTS -->
-        <section id="events" class="admin-section management-section">
+     
+<!-- EVENTS -->
+<section id="events" class="admin-section management-section">
 
-            <h2>Events Management</h2>
+    <h2>Events Management</h2>
 
-            <div class="admin-content-card">
-                <h3>Add Event</h3>
+    <!-- ADD EVENT FORM -->
+    <div class="admin-content-card">
+        <h3>Add Event</h3>
 
-                <form id="eventForm">
-                    <input type="hidden" id="eventId">
+        <form id="eventForm">
 
-                    <label for="eventTitle">Event Title</label>
-                    <input type="text" id="eventTitle" required>
+            <input type="hidden" id="eventId">
 
-                    <label for="eventDescription">Description</label>
-                    <textarea id="eventDescription"></textarea>
+            <label for="eventTitle">Event Title</label>
+            <input type="text" id="eventTitle" required>
 
-                    <label for="eventLocation">Location</label>
-                    <input type="text" id="eventLocation">
+            <label for="eventDescription">Description</label>
+            <textarea id="eventDescription"></textarea>
 
-                   <label for="eventDate">Event Date</label>
-<input type="date" id="eventDate">
+            <label for="eventLocation">Location</label>
+            <input type="text" id="eventLocation">
 
-<label for="eventStartTime">Event Start Time</label>
-<input type="time" id="eventStartTime">
+            <label for="eventDate">Event Date</label>
+            <input type="date" id="eventDate" required>
 
-<label for="eventEndTime">Event End Time</label>
-<input type="time" id="eventEndTime">
+            <label for="eventStartTime">Event Start Time</label>
+            <input
+                type="time"
+                id="eventStartTime"
+                name="start_time"
+            >
 
-<label for="eventCategory">Category</label>
-<input type="text" id="eventCategory">
+            <label for="eventEndTime">Event End Time</label>
+            <input
+                type="time"
+                id="eventEndTime"
+                name="end_time"
+            >
 
-<button type="submit">SAVE EVENT</button>
-                    <p id="eventFormMessage" role="status"></p>
-                    <label for="eventStartTime">Event Start Time</label>
-<input
-    type="time"
-    id="eventStartTime"
-    name="start_time"
-    required
->
+            <label for="eventCategory">Category</label>
+            <input type="text" id="eventCategory">
 
-<label for="eventEndTime">Event End Time</label>
-<input
-    type="time"
-    id="eventEndTime"
-    name="end_time"
->
-                </form>
-                
-            </div>
+            <button type="submit">SAVE EVENT</button>
 
-            <div class="admin-content-card">
-                <h3>Existing Events</h3>
-                <div id="eventsContent">Loading events...</div>
-            </div>
+            <p id="eventFormMessage" role="status"></p>
 
-            <div class="admin-content-card">
-                <h3>Event Registrations</h3>
-                <div id="eventRegistrationsContent">
-                    Loading registrations...
-                </div>
-            </div>
+        </form>
+    </div>
 
-        </section>
+    <!-- EXISTING EVENTS -->
+    <div class="admin-content-card">
+        <h3>Existing Events</h3>
+
+        <div id="eventsContent">
+            Loading events...
+        </div>
+    </div>
+
+    <!-- EVENT REGISTRATIONS -->
+    <div class="admin-content-card">
+        <h3>Event Registrations</h3>
+
+        <div id="eventRegistrationsContent">
+            Loading registrations...
+        </div>
+    </div>
+
+</section>
 
         <!-- PARTNER APPLICATIONS -->
         <section id="partners" class="admin-section management-section">
